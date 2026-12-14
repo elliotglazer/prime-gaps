@@ -1,0 +1,144 @@
+\subsection{Bounds for the shifted integrals}\label{rat:r5}
+
+We give the separation argument as well as the size estimates.
+All subpower losses below are uniform at fixed $\delta$.
+A coefficient depending only on a row on one side and bounded
+in absolute value by one may be incorporated into that side's
+$\beta_i$ without increasing its norm. A unit phase on the
+reduced fraction inside one squared side norm is equally harmless.
+
+First consider a fixed stratum in \eqref{rat:short} on the new line.
+The finite product in $Z$ splits into products for $s_1$, $s_2$
+and $A_1 A_2 f h D$, of size $\preccurlyeq1$ each. Use this same
+expression off the coprime locus in applying the detectors of
+\S\ref{rat:r2}. Extra terms there cancel. On $(ab,D)=1$
+we have the product of $[a,b]_{\phi_1,t_1}$ with the conjugate
+of $[a,b]_{\phi_2,t_2}$. Cauchy in reduced pairs, discarding the
+common restriction in the resulting squares, bounds the form by
+the product of the two dual norms at $(R_i,K_i,T,Y)$ times the
+two row norms. Here the dual norm is the square root of
+$\mathcal D$ and $|(ab)^{-s}|\le1$. More explicitly, for each
+choice of detector indices the two absolute squared sums over
+$a,b$ are bounded by
+\[
+ \mathcal D(R_i,K_i,T,Y)
+    \sum_{s_i,\ \text{characters}}\int |b_i(t_i)|^2 dt_i ,
+\]
+where $b_i$ is the original row function restricted to the
+chosen indices and multiplied by the separated weights.
+The map into the dual family is injective by \eqref{rat:family}.
+For the coprimality detector sum by Cauchy over its divisor
+index, using the count following \eqref{rat:detect}. For
+\eqref{rat:detect} use its coefficient variation. By
+\eqref{rat:mass}, \eqref{rat:P} with $U=T$, the hypothesis
+$\mathcal A(\lambda)$ and integrability of
+$\widehat w(s)\zeta(2s)$ on this line, the total is
+\begin{equation}\label{rat:shorterror}
+              \preccurlyeq N^\delta(F+Y^\lambda)\|\beta\|^2 .
+\end{equation}
+
+For \eqref{rat:dualint} take an annulus or the central cutoff
+of Lemma~\ref{rat:time}, so $1\le U\ll T$ on the nonempty pieces.
+Take a block $(H/2,H]$ of reduced products. For $H>Y$ the
+endpoints are $H=2^jY$, $j\ge1$. Use
+$\sigma=\Re s\in\{\delta,1/2-\delta,2\}$. Expand the numerator
+of the Euler quotient finitely and its denominator by absolutely
+convergent geometric series. The sum of absolute scalar weights is
+at most
+\begin{equation}\label{rat:omitted}
+ \prod_{p\mid D}
+       \frac{(1+p^{\sigma-1})^2}{(1-p^{-\sigma})^2}
+          \ll_{\sigma,\eta} D^{\,2\max(\sigma-1,0)+\eta}
+                  \qquad(\eta>0).
+\end{equation}
+For $\sigma>1$ take out $\prod_{p\mid D}p^{2(\sigma-1)}$
+first. The remaining factors are bounded at each prime and
+their product costs a subpower as in \eqref{rat:supported}.
+All twists arising here separate since
+$\phi(p)p^{i\tau}=\phi_1(p)p^{it_1}
+ \overline{\phi_2(p)p^{it_2}}$ for $p\mid D$.
+Use \eqref{rat:cond} for $C^{2s-1}$, with the actual product
+of the factors $s_i A_i\sqrt{fh}$. After removing the size
+$(P/U)^{2\sigma-1}$, each real power of $s_i/R_i$ is bounded
+and all imaginary powers give phases. The arithmetic restrictions
+and the remaining factors in $Z$ separate as above.
+
+Partition each time variable into half-open intervals of length
+$U$. Keep all interval pairs meeting the support of
+$\omega_U(t_1-t_2)$ before Fourier inversion. Each interval has
+a bounded number of partners since the support lies in
+$|t_1-t_2|\ll U$. Fourier inversion separates the time factors at
+a cost $\ll_\sigma(1+|\Im s|)^{c_\sigma}U^{2\sigma-1}$ by
+Lemma~\ref{rat:time}. For each frequency the new row phases have
+modulus one. Translate each interval to the origin inside its
+own dual norm. This adds a column phase and permits time parameter
+$U$ in \eqref{rat:norm}. Summing products of row norms over
+interval pairs by Cauchy costs only the bounded multiplicity.
+This estimates both signs of the time difference also when a
+pair meets the edge of an annulus.
+
+Consequently, apart from the two restricted row norms, the cost
+for a stratum, time scale and height block is bounded by
+\begin{equation}\label{rat:block}
+ C_{\sigma,\eta}\, W^{c\eta}(1+H)^\eta
+ \frac{N}{P}\left(\frac{P^2}{NH}\right)^\sigma
+ D^{2\max(\sigma-1,0)} (P+H^\lambda).
+\end{equation}
+Here and below $c$ can be an absolute constant enlarged to absorb
+a fixed number of divisor estimates. Indeed the prefactor before
+the Euler and sieve bounds is
+$N^{1-\sigma}(P/U)^{2\sigma-1}U^{2\sigma-1}H^{-\sigma}$.
+The two family sizes are at most $P$ by \eqref{rat:P}.
+Apply $\mathcal A(\lambda)$ with loss
+$(2R_iK_i U H)^\eta$ to the two squared norms, and integrate
+the remaining polynomial in $\Im s$ against rapid Mellin decay.
+In particular, above $Y$ there is no fixed upper bound on $H$.
+We keep $(1+H)^\eta$ from this recursive loss in the infinite
+sum in case (iii).
+All expansions on the line 2 are absolutely convergent. Below $Y$
+the contour shifts are made before any of the absolute estimates.
+
+We compare \eqref{rat:block}, omitting the arbitrary small powers,
+with $N+(N/F)Y^\lambda$. The following three ranges are disjoint.
+\begin{enumerate}[label=(\roman*)]
+\item If $H\le Y$ and $H\le P^2/N$, use $\sigma=\delta$.
+The parenthesis costs at most $W^{O(\delta)}$. The first term
+then costs $N$ and the second is bounded by
+\[
+      \frac N P H^\lambda
+      \le \frac N F Y^\lambda(P/F)^{2\lambda-1}
+      \ll \frac N F Y^\lambda .
+\]
+\item If $P^2/N<H\le Y$, use $\sigma=1/2-\delta$.
+Up to $W^{O(\delta)}$ the bound becomes
+\[
+       \sqrt{N/H}(P+H^\lambda)
+             \le N+\sqrt N\,Y^{\lambda-1/2}
+             = N+(N/F)Y^\lambda .
+\]
+\item For $H>Y$ keep $\sigma=2$. The bounds
+$(P/F)^4 D^2\ll1$ and $(P/F)^3D^2\ll1$ follow from $PD\ll F$.
+The resulting two terms are
+\[
+          \ll N(Y/H)^2 + (N/F)Y^\lambda(Y/H)^{2-\lambda}.
+\]
+The dyadic sum converges with the additional factor $(1+H)^\eta$
+for $\eta<1/4$, since $\lambda\le3/2$. Its extra cost
+$O(Y^\eta)$ is admissible.
+\end{enumerate}
+The number of time scales and of blocks below $Y$ costs logarithms.
+Sum the remaining row norms by \eqref{rat:mass}. Use
+\eqref{rat:common}, the diagonal estimate, and \eqref{rat:shorterror}
+with $N>2F$, and take $\delta,\eta$ sufficiently small for the
+desired loss. This proves
+\begin{equation}\label{rat:heightstep}
+ \mathcal D_{(N/2,N]}\preccurlyeq
+                N+(N/F)(F^2/N)^\lambda \qquad(2F<N<F^2).
+\end{equation}
+
+When $N\ge F^{2-1/\lambda}$ the right side in
+\eqref{rat:heightstep} is at most $2N$. For any $N$ apply
+Lemma~\ref{rat:lift} with $B=\max(N,4F^{2-1/\lambda})$.
+If $pN\ge F^2$ use \eqref{rat:start} directly at that height.
+Otherwise \eqref{rat:heightstep} applies there. In either case
+$pN\ll B\log W$ yields \eqref{rat:ab} after summing over blocks.

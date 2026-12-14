@@ -1,0 +1,34 @@
+\subsection{Iteration and the estimate in Section~\ref{hybrid}}
+\label{rat:r9}
+
+\begin{theorem}\label{rat:result}
+The norm in \eqref{rat:norm} satisfies \eqref{rat:goal}, uniformly
+for all positive integers $k$ and all $Q,T,N\ge1$.
+\end{theorem}
+\begin{proof}
+Start with \eqref{rat:start} and alternate \eqref{rat:ba} and
+\eqref{rat:ab}. The first steps are
+\[
+   \mathcal B(2)\ \Longrightarrow\ \mathcal A(3/2)\
+     \Longrightarrow\ \mathcal B(4/3)\
+     \Longrightarrow\ \mathcal A(5/4).
+\]
+Since $2-1/(1+1/j)=1+1/(j+1)$, induction gives
+$\mathcal B(1+1/j)$ for odd positive $j$ and
+$\mathcal A(1+1/j)$ for even positive $j$. Each exponent is
+in the indicated range when used. For any prescribed
+$\epsilon>0$, choose a finite even $j$ with $1/j\le\epsilon/2$.
+Apply $\mathcal A(1+1/j)$ with loss $W^{\epsilon/2}$ and use
+$N^{1/j}\le W^{\epsilon/2}$. This gives
+$\mathcal D\ll_\epsilon W^\epsilon(F+N)$ without a uniformity
+requirement on the constants as $j$ varies.
+\end{proof}
+
+Take $(Q,k,T,N)=(V,k_0,T,L)$, identify $(u,v)$ with its reduced
+ratio and divide the integral by $T$. In the range of
+\eqref{hybrid:young}, $W\le2x^{4A}$, so an arbitrary small
+power of $W$ gives the allowed $x^\varepsilon$ by choosing
+the exponent accordingly. Fixed enlargements of the modulus
+range are covered by finitely many dyadic blocks with upper
+endpoints $\ll V$, dropping empty ones. This proves precisely
+\eqref{hybrid:young}.

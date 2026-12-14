@@ -1,0 +1,165 @@
+\section{A large sieve for reduced fractions}\label{rat:appendix}
+
+This appendix proves \eqref{hybrid:young}. The method is due to
+Young~\cite[\S\S2, 4, 5]{Young}. We give the argument here without
+invoking any estimate for the rational large sieve from that paper.
+On the functional-equation side we keep the local omissions in a
+single quotient and use the same cutoff in both residues. On the
+divisor-switching side we take the cutoff on a product that includes
+the M\"obius divisor. These choices let us compare the main terms
+for each pair of indices before estimating the remainders.
+
+\subsection{The norm and the two implications}\label{rat:r1}
+
+Notation is local to this appendix. Let $k$ be a positive integer,
+$Q,T,N\ge1$ real, and put
+\[
+ F=Q^2kT,\qquad W=2QkTN.
+\]
+Write $A\preccurlyeq B$ if $|A|\le C_\epsilon W^\epsilon B$
+for every $\epsilon>0$, uniformly in these parameters. The constant
+may also depend on a fixed exponent in an implication or on one of
+our fixed smooth functions. A product of finitely many losses of this
+kind is allowed, by taking smaller exponents in the individual
+bounds. At a recursive use of an estimate we specify the four new
+parameters. When they are bounded by fixed powers of $W$, an
+arbitrarily small power of their product is again admissible. We
+keep track separately of any unbounded tails.
+
+For a Dirichlet character $\psi$, including the character of modulus
+one, write
+\[
+ [a,b]_{\psi,t}=\psi(a)\overline{\psi(b)}(a/b)^{it}
+                   \qquad (a,b\ge1).
+\]
+Both entries must be units for a nonzero value. All coefficients
+below are complex. Define $\mathcal D(Q,k,T,N)$ as the least constant
+in
+\begin{equation}\label{rat:norm}
+ \sum_{\substack{Q/2<q\le Q\\(q,k)=1}}\ \sum_{\chi\bmod q}^{*}
+ \ \sum_{\theta\bmod k}\int_{-T}^{T}
+ \left|\sum_{\substack{ab\le N\\(a,b)=1}}
+       \alpha_{a,b}[a,b]_{\chi\theta,t}\right|^2dt
+ \ \le\ \mathcal D(Q,k,T,N)\sum_{a,b}|\alpha_{a,b}|^2 .
+\end{equation}
+The star means primitive, with the modulus-one character primitive.
+Write $\mathcal D_I$ for the version restricted to $ab\in I$.
+The objective is
+\begin{equation}\label{rat:goal}
+             \mathcal D(Q,k,T,N)\preccurlyeq F+N .
+\end{equation}
+We do not divide the time measure by $T$ until the application.
+
+We will use the following elementary character conventions. The
+reduction from units modulo $m$ to units modulo a divisor $d$
+is onto, by the prime-power decomposition. A character descends
+to $d$ exactly when it is trivial on the kernel. For each prime
+power the possible exponents of descent form a final interval,
+whose least element determines that part of the conductor.
+Taking their product gives the unique primitive inducing character
+at its conductor. On lifting, retain the zero on every nonunit
+of the larger modulus.
+
+A translated time interval of length at most $2T$ costs no more.
+Twist each coefficient by the unit phase corresponding to the
+translation and use positivity. The dual inequality has the same
+constant. In the latter we sum the squared absolute values over
+$(a,b)$ of
+\begin{equation}\label{rat:dual}
+ \sum_{q,\chi,\theta}\int_{-T}^T
+        \beta(q,\chi,\theta,t)[a,b]_{\chi\theta,t}\,dt
+\end{equation}
+and use $\|\beta\|^2=\sum_{q,\chi,\theta}\int|\beta|^2dt$ on the
+right. This orientation follows by conjugating the adjoint
+inequality. The row set has finite measure and the column set is
+finite. In particular the integral expressions below may first be
+formed with bounded row functions and then extended by density.
+
+Let $\mathcal A(\lambda)$ and $\mathcal B(\nu)$ respectively mean
+the uniform assertions
+\[
+ \mathcal D\preccurlyeq F+N^\lambda,\qquad
+ \mathcal D\preccurlyeq F^\nu+N .
+\]
+We will establish
+\begin{align}
+ \mathcal B(2),&                                                     \label{rat:start}\\
+ \mathcal A(\lambda)&\ \Longrightarrow\ \mathcal B(2-1/\lambda)
+          &&(1<\lambda\le3/2),                                      \label{rat:ab}\\
+ \mathcal B(\nu)&\ \Longrightarrow\ \mathcal A(2-1/\nu)
+          &&(1<\nu\le2).                                            \label{rat:ba}
+\end{align}
+The two implications use the dual and the original form,
+respectively. Either conclusion for the block $N/2<ab\le N$ suffices
+for the corresponding full assertion. Partition into disjoint
+blocks $(N/2^{j+1},N/2^j]$ with $N/2^j\ge1$, use Cauchy over the
+blocks and sum the disjoint coefficient norms. The right sides
+increase with the upper endpoint. A further partition into dyadic
+boxes for $a,b$ costs at most two more logarithms by the same
+argument.
+
+\paragraph{Divisor estimates.}
+For fixed $\eta>0$ one has $\tau(m)\ll_\eta m^\eta$ by applying
+$j+1\le p^{\eta j}$ for all sufficiently large primes and bounding
+the ratios separately at the finitely many others. The same reasoning
+bounds any fixed constant to the power of the number of prime
+divisors. Write $u\mid m^\infty$ when every prime dividing $u$
+divides $m$. For $R\ge1$,
+\begin{equation}\label{rat:supported}
+ \#\{u\le R:u\mid m^\infty\}
+ \le R^\eta\prod_{p\mid m}(1-p^{-\eta})^{-1}\ll_\eta(Rm)^\eta .
+\end{equation}
+Indeed every large-prime factor in the product is at most $p^\eta$.
+We use these estimates also for $m=1$ with empty products.
+
+\paragraph{The starting bound.}
+For $L\ge1$ and $n$ in a fixed dyadic interval of size $L$ we have
+\begin{equation}\label{rat:integer}
+ \sum_{q,\chi,\theta}\int_{-T}^T
+       \left|\sum_{n\asymp L}c_n(\chi\theta)(n)n^{it}\right|^2 dt
+       \ll (F+L)\sum_n|c_n|^2 ,
+\end{equation}
+where the outer indices are as in \eqref{rat:norm}.
+To see this, apply Plancherel to the function
+\[
+        u\longmapsto \sum_n c_n(\chi\theta)(n)\mathbf1_{[\log n-1/T,\log n]}(u).
+\]
+This bounds
+the left side by a constant times $T^2$ times the corresponding
+integral of the squares in $u$. The transform of the interval has
+absolute value $\gg1/T$ for $|t|\le T$. For fixed $u$ the integers
+lie in an interval of length $O(L/T)$. Orthogonality modulo $k$
+costs $\varphi(k)$ and leaves the sum of squares over unit residue
+classes. On one such class write $n=r+km$.
+
+For a primitive $\chi\bmod q$, the Gauss sum identity
+(cf.~\cite[Theorem~9.7]{MV}) expresses
+$\chi(n)$ by the additive characters $e(jn/q)$ for units $j$, with
+coefficients $\overline{\chi(j)}/\tau(\bar\chi)$, where
+$e(y)=\exp(2\pi i y)$ and $|\tau(\bar\chi)|=\sqrt q$.
+Indeed the finite Fourier sum vanishes at a nonunit by multiplying
+the summation variable by a unit trivial modulo $q/(n,q)$ on
+which $\chi$ is nontrivial. Such a unit exists by primitivity.
+The unit case is a change of variables and Parseval gives the
+magnitude. For $q=1$ the single term already gives the identity. Enlarge the resulting character sum
+to all characters by positivity after replacing the squared
+normalization by $1/q$. Orthogonality costs at most one in total
+and leaves additive squares at $jk/q\bmod1$. These points for all
+$q,j$ are distinct and separated by at least $Q^{-2}$ on the
+circle. For a polynomial $P$ supported on an interval of $D+1$
+integer frequencies, remove the initial frequency by modulation.
+Integrate $|P|^2$ on disjoint arcs of length $Q^{-2}$ about the
+points. The sum of point values of $|P|^2$ is at most
+$Q^2\|P\|_2^2+2\|P\|_2\|P'\|_2\ll(Q^2+D)\|P\|_2^2$ by the
+fundamental theorem of calculus and Parseval. Here $D\ll L/(kT)+1$.
+Each coefficient occurs on a set of $u$ of length $1/T$. This
+proves \eqref{rat:integer}.
+
+On a box of products $\asymp N$, fix the shorter coordinate of
+size $A\ll\sqrt N$ and pay $O(A)$ by Cauchy. Apply
+\eqref{rat:integer} to the other coordinate, of size $\ll N/A$,
+for each fixed value. Factors belonging to the fixed coordinate
+have modulus at most one and may be removed from its square.
+The conjugated version follows by conjugation and reversing time.
+This gives $\mathcal D\preccurlyeq F\sqrt N+N\ll F^2+N$, proving
+\eqref{rat:start}.

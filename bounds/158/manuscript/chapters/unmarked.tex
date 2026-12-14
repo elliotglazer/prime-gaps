@@ -1,0 +1,300 @@
+\section{The comparison before the common restriction}\label{unmarked}
+
+The two averages in a product of trial functions require only two
+distinguished sites. After we sum over their positions, even the
+erased terms can be integrated in one real variable. We use the
+fragment cap throughout this calculation.
+
+\begin{proposition}\label{unmarked:bound}
+With the arrays of \S\ref{intro:trial} and the prices of
+\S\ref{prices}, the functional in \eqref{intro:trade} satisfies
+\[
+             \mathcal P(F,U)-\|F\|^2>-.008867 .
+\]
+\end{proposition}
+
+\subsection{A density for the two averages}
+Write $b_* = .14825$. By \eqref{probes:diagonal} the capped density
+at one site, restricted to the totals needed here, is
+$d(t)=1-\log\max(1,t/b_*)$ for $0\le t\le Y$, zero elsewhere.
+Indeed $Y<2b_*$. For indices $0\le a,b'\le3$ put
+\[
+ A_{ab'}(z)=\int_0^Y e^{-zt}g(t)^2d(t)\phi_a(t)\phi_{b'}(t)\,dt .
+\]
+Let $\rho_{K,ab'}$ be the density of the sum of $K$ site totals
+with product measure $\prod_i g(t_i)^2d(t_i)\,dt_i$, weighted by
+the product of the two means of $\phi_a$ and $\phi_{b'}$ on those
+sites. Equal and unequal choices of the distinguished sites give
+the Laplace transform
+\begin{equation}\label{unmarked:density}
+ \widehat\rho_{K,ab'}=
+ A_{00}^{K-2}\frac{A_{ab'} A_{00}+(K-1)A_{a0}A_{0b'}}K .
+\end{equation}
+In particular $\phi_0=1$ accounts also for a missing mean.
+
+Use $z_\nu=34+2\pi i\nu$. For $31\le K\le35$ and $s\le Y$
+replace $\rho_K(s)$ by
+\begin{equation}\label{unmarked:inverse}
+ D_K(s)=e^{34s}\Re\sum_{\nu=0}^{800}(2-\mathbf1_{\nu=0})
+                       e^{2\pi i\nu s}\widehat\rho_K(z_\nu).
+\end{equation}
+The absolute error per entry is less than $3\cdot10^{-12}$.
+To see this, the one-site integration below gives $A_{00}(0)<1.01$.
+The densities are continuous by convolution, with absolute values
+at most $576\cdot1.01^{K-1}$ since $g\le24$ and $|\phi_a|\le1$.
+The full Fourier series gives the periodization with period one
+of the density damped by $e^{-34s}$, by the circle argument
+after \eqref{kernel:wiener} and the absolute convergence below. After multiplication by
+$e^{34s}$ only translates $s+j$, $j\ge1$, can contribute an error,
+even for $s<0$. Their total is at most
+$576\cdot1.01^{34}/(e^{34}-1)$. The function
+$e^{-34t}g(t)^2d(t)$ decreases on $[0,\infty)$ and its extension by
+zero has variation at most $1152$. Thus
+$|A_{00}(z_\nu)|\le1152/(2\pi\nu)$ for $\nu>0$.
+There are at least $29$ such factors in \eqref{unmarked:density}.
+This gives absolute convergence and bounds the omitted tail by
+\[
+ 2\cdot1.01^2 e^{34Y}\frac{800}{28}
+           \left(\frac{1152}{2\pi\cdot800}\right)^{29}.
+\]
+The sum of the two errors gives the assertion.
+
+\subsection{Removing a site}
+For $H=F,U$ let $\mathbf H=(H_0,H_1,H_2,H_3)^t$ denote its column
+of profiles. Put $v_i(t)=g(t)d(t)\phi_i(t)$ and
+$H_{ai}(s)=\int_0^Y H_a(s+t)v_i(t)\,dt$. In the mean of a
+nonconstant $\phi_a$, the erased site contributes one term and
+the retained sites contribute $34$. The column on the retained
+sites, with their means now taken over $34$ positions, is therefore
+\begin{equation}\label{unmarked:erase}
+ \widetilde H_0=H_{00}+\tfrac1{35}\sum_{a=1}^3H_{aa},
+ \qquad
+ \widetilde H_a=\tfrac{34}{35}H_{a0}\quad(1\le a\le3).
+\end{equation}
+Write $p^\dagger=1/p$ where $p>0$ and zero elsewhere. The erased
+inner array vanishes beyond $X'$. The four quantities to integrate
+over $0\le s\le Y$, in the order mass, mixed term and two costs,
+have integrands
+\begin{equation}\label{unmarked:four}
+\begin{aligned}
+ &\mathbf F^t\rho_{35}\mathbf F,\qquad
+ 70\,\widetilde{\mathbf F}^{\,t}\rho_{34}\widetilde{\mathbf U},\\
+ &35q\,\widetilde{\mathbf F}^{\,t}\rho_{34}\widetilde{\mathbf F},
+ \qquad 35p^\dagger\,\widetilde{\mathbf U}^{\,t}\rho_{34}
+                                           \widetilde{\mathbf U}.
+\end{aligned}
+\end{equation}
+Here the $35$ choices of the erased site have equal contributions.
+
+For a scalar profile $H_a$ with knots $t_1,\ldots,t_m$ let
+$\Delta_j$ be the change of slope at $t_j$, taking both exterior
+slopes zero. Up to endpoint values the profile at $y$ is
+\[
+ \sum_j\Delta_j(t_j-y)_+
+       +H_a(t_m)\mathbf1_{y<t_m}-H_a(t_1)\mathbf1_{y<t_1}.
+\]
+This follows by matching all slopes and jumps starting from the
+right. Thus in $H_{ai}$ replace a ramp at $t_j$ by $T_i(t_j-s)$
+and an indicator by $L_i(t_j-s)$, where for $x>0$
+\[
+ L_i(x)=\int_0^x v_i(t)\,dt,\qquad
+ T_i(x)=\int_0^x(x-t)v_i(t)\,dt .
+\]
+Both primitives are zero for $x\le0$. This convention keeps both
+endpoint jumps, including a possible jump at $Y$.
+
+\subsection{Arithmetic and quadrature conventions}\label{unmarked:balls}
+We give details for reproducing the numerical inequalities here and
+in the following sections. Decimals in the input are rational.
+One may throughout use rational interval arithmetic, refining
+elementary functions and algebraic numbers as needed. The following
+bounds specify also a finite precision implementation. For the
+binary normal rounding convention use \cite[\S3.1(i)]{DLMF}.
+
+Represent a real number by a centre $a$ and absolute radius $r$.
+For centres $a,b$ and radii $r,u$ respectively the radii for
+addition or subtraction, multiplication and inversion of the first
+operand, before rounding, may be taken to be
+\[
+ r+u,\qquad (|a|+r)u+|b|r,\qquad
+ \frac{|1/a|r}{|a|-r}\quad (|a|>r).
+\]
+Use separate real and imaginary intervals for complex numbers.
+With binary rounding to nearest at $64$ significant bits and
+separate operations, add $10^{-18}$ times the absolute new centre
+plus $10^{-300}$ to each radius, then increase it by a factor
+$1+2\cdot10^{-16}$. Indeed each normal operation has relative
+roundoff below $10^{-19}$, and the radius expressions have fewer
+than $20$ such operations on nonnegative bounds, including the
+rounded positive difference in the denominator. Use an exponent
+range at least that of binary extended precision, so that the
+absolute allowance covers underflow. Round upper bounds outwards.
+Read integers exactly or enclose them before division. All choices
+of pieces can be made by rational comparisons or by refining the
+node intervals until the pieces are determined.
+
+For the $n$-point Gauss--Legendre rule on $[-1,1]$ use
+\cite[3.5.18--21, Table~18.3.1]{DLMF}, with
+$\mathsf P_j(1)=1$ and squared norm $2/(2j+1)$. At a root $x$
+of $\mathsf P_n$, the reciprocal of the weight is the diagonal
+kernel $K_{n-1}(x,x)$. Indeed, the matrix of evaluations of
+the first $n$ orthonormal polynomials, weighted by square roots
+of the quadrature weights, has orthonormal columns by exactness,
+hence orthonormal rows. By \cite[18.2.13, 14.10.5]{DLMF} this gives
+\[
+ K_{n-1}(x,x)=\tfrac n2\mathsf P'_n(x)\mathsf P_{n-1}(x)
+             =\tfrac12(1-x^2)\mathsf P'_n(x)^2 .
+\]
+Isolate the $n$
+zeros of $\mathsf{P}_n$ in disjoint rational sign brackets by subdivision.
+Use the weight $2(1-x^2)/(n\mathsf{P}_{n-1}(x))^2$ at a zero $x$. Refine by
+bisection until both node and weight are within $10^{-18}$ of
+the nearest multiples of $10^{-18}$ to the bracket centres,
+using interval evaluation of the Legendre recurrence. Apply the
+affine map from $[-1,1]$ to the nodes and multiply the weights by
+the half length of the integration interval. For an analytic
+integrand bounded by $M$ on a disk about
+the midpoint, let $\eta<1$ be the ratio of half length to radius.
+An error bound on an interval of length $\ell$ is
+\begin{equation}\label{unmarked:gauss}
+                  2\ell M\eta^{2n}/(1-\eta).
+\end{equation}
+Indeed the rule is positive and exact through degree $2n-1$, so
+Cauchy's estimate for the remaining Taylor series applies twice.
+
+For $\pi$ use $16\arctan(1/5)-4\arctan(1/239)$ with $23$ terms
+of each alternating series and the first omitted terms as errors.
+This allows the centre $3.14159265358979323846$ with radius
+$10^{-18}$.
+For $\exp w$, reduce by powers of two to $|w|\le1/2$, use degrees
+$0$ through $25$ with remainder at most
+$e^{1/2}2^{-26}/26!<10^{-32}$, and square back. For the real
+exponents and the base unit rotations in this section five and
+two halvings respectively suffice. For $\log x$ use twice the
+first $30$ odd terms of the series for $\operatorname{arctanh} u$,
+$u=(x-1)/(x+1)$. For $|u|\le.34$ the remainder is at most
+$2|u|^{61}/(61(1-u^2))<10^{-28}$. For successive powers of a
+unit rotation one can propagate a Euclidean error starting at zero.
+The exact rotation preserves the old error. If both computed
+coordinates stay below $2$ in modulus, add at each step four times
+the sum of the base coordinate radii and $10^{-17}$, covering the
+perturbation of the rotation and the four products and two sums.
+This avoids growth from enclosing a rotated square by a new square.
+
+\subsection{One-site integration and primitive tables}
+Split $[0,Y]$ into intervals of length $.00025$, shortening the
+last. The cap is a division point. Use order $16$ on each piece
+for $A_{00}(0)$ and the $A_{ab'}(z_\nu)$. On a disk of radius
+$.001$ about the midpoint use the analytic branch of $d$ from the
+piece. There
+\[
+ |g|<60,\qquad |\phi_a|<7,\qquad |d|<2,\qquad
+ |e^{-z_\nu t}|<200.
+\]
+Indeed the nearer pole of the rational part of $g$ lies at
+$-Y/164<-.00174$, the argument of $\mathsf{P}_a$ has modulus at most
+$.011/.009$, and the logarithm branch is needed only from the cap
+onwards. In \eqref{unmarked:gauss} use
+$M=60^2\cdot7^2\cdot2\cdot200$ and $\eta=1/8$. A total allowance
+of $10^{-18}$ per integral suffices. If the transform entries
+are transferred at $24$ significant decimal digits, add another
+$10^{-18}$ to each component radius. A check on the normalization
+is $A_{00}(0)=1.00002630904538$ within $3\cdot10^{-14}$.
+For efficient summation, at a node compute the powers of
+$e^{-2\pi i t}$ successively, multiply by the common real
+amplitudes including $e^{-34t}$ and the Gauss weight, and
+accumulate in increasing node order. Use binary powering for
+$A_{00}^{K-2}$ in \eqref{unmarked:density}.
+
+For the primitives use full intervals of the same length through
+$.28675$, continuing the last branch and using values only through
+$Y$. On each interval expand $v_i$ through degree $21$ in
+$u=8000(t-\mathrm{midpoint})$. Use truncated power series arithmetic,
+geometric division, and the derivative identities for the
+exponential and logarithm. Integrate twice with $dt=du/8000$,
+fixing both entering values at $u=-1$ from the preceding interval
+and starting at zero. Evaluate by Horner's rule. On
+$|u|\le1.000000001$ the discarded tail in $v_i$ is bounded by
+\[
+                 60\cdot2\cdot7\,\frac{.12501^{22}}{1-.12501}.
+\]
+Multiplication by $.00026$ and by $.00026^2$ respectively shows
+that adding $10^{-18}$ for $L_i$ and $10^{-21}$ for $T_i$ on
+each use, including the transfer to the next interval, covers the
+new error. Propagate all preceding errors as well.
+
+\subsection{Final integration and numerical bounds}
+Split the $3477$ shells at all knots of both profiles and all
+knots minus $b_*$ in $(0,Y)$. The index at retained total $s$ is
+$\min(3477,1+\lfloor s/h\rfloor)$, so the last shell includes $Y$.
+Sorting the distinct cuts with $0,Y$ gives $3806$ intervals with
+lengths between $10^{-12}$ and $.000083$. On each use order $14$
+on \eqref{unmarked:four} with $D_K$ in place of $\rho_K$.
+The price is constant on the interior of the piece.
+
+For the analytic error take a disk of radius $.001$ about each
+midpoint in $s$. In the full total $y=s+t$ the integration for
+an erasure runs from the larger of $s$ and the first knot to the
+last knot, or is empty. Split at knots and at $s+b_*$ when
+interior. Continue each segment linearly in its two endpoints,
+with the choices at the real midpoint fixed. Only $s$ and
+$s+b_*$ can move, so the total length is at most $Y+.004$ and
+$t=y-s$ stays within $.001$ of the corresponding real point on
+the chosen branch. The knot table gives absolute values below
+$20$ and absolute slopes below $80000$, hence each linear piece
+continues with modulus at most $100$. By \eqref{unmarked:erase}
+each erased coefficient has modulus below $30000$.
+Continuing \eqref{unmarked:inverse} as a sum over both signs of
+the frequency gives the bound
+\[
+ 1601\cdot1.01^{35}
+     \exp\big(34(Y+.001)+2\pi\cdot800\cdot.001\big)<10^{10}.
+\]
+Using $q<500$ and $p^\dagger<50$ from the price table, we may
+therefore take $M=10^{10}\cdot16\cdot30000^2\cdot35\cdot600\cdot2$
+for the combined integrand. Formula \eqref{unmarked:gauss} with
+$\eta=.0415$ gives a total error below $10^{-10}$.
+
+For clarity the following table encloses the finite sums, including
+the primitive and one-site errors. For each quadrature node evaluate
+the four columns by the ramp and step rule and direct linear
+interpolation, form \eqref{unmarked:density} and
+\eqref{unmarked:inverse}, contract the $4$ by $4$ matrices in
+\eqref{unmarked:four}, multiply by the node weight and sum.
+In summing frequencies one can omit a final consecutive block by
+adding, before multiplication by $e^{34s}$, the sum over the block
+of $(2-\mathbf1_{\nu=0})$ times the largest entry bound
+$|\Re\widehat\rho|+|\Im\widehat\rho|$ at each frequency.
+The last retained frequencies $250$ for $K=35$ and $261$ for
+$K=34$ suffice with this convention.
+\[
+\begin{array}{lrr}
+ \toprule
+ \text{Integral} &\text{Centre}&\text{Absolute radius}\\
+ \midrule
+ \|F\|^2 & .999841951705476&3.6\cdot10^{-9}\\
+ 2\langle EF,EU\rangle &2.012994362800713&2.2\cdot10^{-9}\\
+ \|\sqrt q\,EF\|^2 &.004432511121075&.08\cdot10^{-9}\\
+ \|EU/\sqrt p\|^2 &1.017585934515339&.9\cdot10^{-9}\\
+ \bottomrule
+\end{array}
+\]
+For the price sums, multiply each shell value by $h$ and add.
+This gives $\int q=.1720149714204241$ and
+$\int p^\dagger=.3241491752221598$ to within $10^{-14}$.
+
+Finally the real coefficient columns have $\ell^1$ norm at most
+$80$. By \eqref{unmarked:erase} the erased columns have norm at
+most $80\int_0^Y g(t)d(t)\,dt\le80\sqrt{1.01Y}<44$.
+The cost of replacing the densities on the whole real integration
+interval is thus at most
+\[
+ 3\cdot10^{-12}
+ \left[80^2Y+35\cdot44^2
+       \left(2Y+\int q+\int p^\dagger\right)\right].
+\]
+Together with the final quadrature error this is below
+$.223\cdot10^{-6}$. Subtracting the first, third and fourth
+entries of the table from the second gives $-.00886603454118$
+within $7\cdot10^{-9}$ before these last errors. This proves
+Proposition~\ref{unmarked:bound}.

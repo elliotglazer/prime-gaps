@@ -1,0 +1,483 @@
+\section{A multiplier for the ordinary average}\label{probes}
+
+The two squares involving $V$ in the comparison allow us to change the weight on
+ordinary integers without changing the expression to be estimated at
+a prime.  For example, before imposing the common restriction of \S\ref{intro:mask}, expanding
+$(F-VR)^2+(VF)^2$ gives a saving over $F^2$ of
+$2FVR-(VR)^2-(VF)^2$.  Thus we want a function of the small divisors
+which correlates with $FR$ and for which we can also evaluate the
+two quadratic costs.  We use averages of truncated M\"obius sums.
+We call one such average at a specified position a \emph{probe}.
+A second probe at a different position lets the weight respond to
+the simultaneous presence of divisors at two positions.
+
+\subsection{The choice of multiplier}
+
+Put $k=35$ and $\rho=.148250$, the upper bound on a fragment.
+For an integrable function $b$ of bounded support on the nonnegative
+axis set
+\begin{equation}\label{probes:physical}
+ V_{i,b}(n)=
+ \sum_{\substack{d\mid n+h_i\\(d,W)=1}}\mu(d)
+                  \int_{|d|_x}^{\infty} b(l)\,dl .
+\end{equation}
+Here $b$ is a local function variable, independent of the notation
+for the fixed residue modulo $W$.  The term $d=1$ is included.
+There is no lower cutoff on the primes outside $W$.
+Let $a_0=0$ and take
+\[
+ (a_1,\ldots,a_9)=10^{-3}(18,33,47,62,77,93,110,135,148).
+\]
+Use $b_j=\mathbf 1_{(a_{j-1},a_j]}/(a_j-a_{j-1})$ for $1\le j\le9$.
+With $V_{i,0}^{*}=1$ and $V_{i,j}^{*}=V_{i,b_j}$ for $j>0$, put
+\[
+ L_i^*=\sum_{j=0}^9 l_j V_{i,j}^{*},\qquad
+ H_i^*=\sum_{j=0}^9 h_j^* V_{i,j}^{*}.
+\]
+The coefficients, in increasing order of $j$, are exactly
+\[
+\begin{aligned}
+ 10^6 l&=(-6519,1199,5083,7039,6487,5601,4808,3552,2939,1042),\\
+ 10^6 h^*&=(28939,-22178,-33413,-13695,-7615,-2040,-57,0,0,0).
+\end{aligned}
+\]
+In particular $h^*$ is a coefficient vector, distinct from the shifts.
+Our choice in the ordinary squares is
+\begin{equation}\label{probes:V}
+ V=-.009998+\sum_i L_i^*+\sum_{i<j} H_i^* H_j^* .
+\end{equation}
+The single terms use at most $.148$ in total logarithmic size.
+The pair terms use at most $2(.093)=.186$.  Combining with either
+root therefore uses at most $Y+.186=.4726$ on one side of a square.
+These strict margins allow us to smooth each band, increasing its
+upper endpoint by less than $.0001$.  We will use the step functions
+as limits in the sense proved below.
+
+It is convenient to remove the constants from the two site functions.
+Write $h_0^*=.028939$ and define
+\begin{equation}\label{probes:adjust}
+\begin{aligned}
+ c_*&=-.009998+k l_0+\binom{k}{2}(h_0^*)^2=.260129103995,\\
+ b_L&=\sum_{j=1}^9\bigl(l_j+(k-1)h_0^*h_j^*\bigr)b_j,\qquad
+ b_H=\sum_{j=1}^9 h_j^* b_j,\\
+ L_i&=V_{i,b_L},\qquad H_i=V_{i,b_H},\qquad
+ V=c_*+\sum_i L_i+\sum_{i<j} H_i H_j .
+\end{aligned}
+\end{equation}
+Indeed each nonconstant part of $H_i^*$ occurs with the constant
+part of $k-1$ other factors.  To write either $b_L$ or $b_H$ as a
+combination of $\mathbf 1_{(0,a_j]}$, use the height on band $j$
+minus the height on band $j+1$, taking the tenth height to be zero.
+
+\subsection{The local response in the ordinary average}
+
+Use the ordinary pairing given by summation with
+$\psi(n/x)\mathbf 1_{n\equiv b\bmod W}/C_0$.
+We first calculate with smooth functions of the site totals in the
+two roots, before imposing $\mathcal B$, keeping the fragment cap.
+On each side allow at most one probe per site. Require each
+individual probe to have upper endpoint below $\rho$, including
+after smoothing. This holds for the multiplier above since
+$.148+.0001<.148250$. In addition require the root
+total and the sum of the upper endpoints of its probes together
+to be at most $.4728$ on the support, including smoothing.
+At one site there can consequently be zero, one or two
+insertions.  In this calculation we use bilinear pairings, conjugating
+the second input beforehand if the Hermitian pairing is wanted.
+
+Write $\xi,\eta$ for the two nonnegative site totals and use Laplace
+variables $s,t$ for them.  Thus the test for a measure is
+$e^{-s\xi-t\eta}$.  The corresponding variables for the functions
+in \eqref{probes:physical} are $u,v$.  All have fixed positive real
+parts.  The common background on the two totals is a diagonal measure
+$\mathcal D$, which on the required range is
+\begin{equation}\label{probes:diagonal}
+ \int f\,d\mathcal D=\int_0^Y f(l,l)d(l)\,dl,\qquad
+ d(l)=1-\log\max(1,l/\rho).
+\end{equation}
+Indeed $Y<2\rho$, so at most one fragment can exceed $\rho$.
+Removing that fragment by \eqref{arithmetic:marks} gives the formula.
+We may extend $d$ past $Y$ with compact support and bounded variation.
+All convolutions below add nonnegative labels, so values beyond $Y$
+have no effect on either root.
+
+\begin{proposition}\label{probes:law}
+For probes supported below $\rho$ and with the $.4728$ total
+support bound on each unmasked root with its probes, evaluate
+the ordinary pairing with the
+insertions by taking the product over the $k$ sites of the following
+local measures and integrating the two root functions against it.
+At each site convolve $\mathcal D$ with the response to its insertions.
+For no insertion the response is the unit mass at the origin.
+For one and two insertions the respective response transforms, with
+$S=s+t$ and $w'=u+v$, are
+\begin{equation}\label{probes:responses}
+ T_u=\frac{S+u}{(s+u)(t+u)},\qquad
+ T_uT_v\left(1+\frac{st}{w'(w'+S)}\right).
+\end{equation}
+Here the variables $u,v$ represent probe functions $e^{-ul},e^{-vl}$
+by superposition, with the cap convention in the proof below.
+The local response depends only on the combined insertions
+from the two sides, since both divisibility indicators refer to
+the same shifted integer. The step bands and the piecewise defined root functions
+are interpreted by successive approximation.
+\end{proposition}
+
+\begin{proof}
+First take smooth compactly supported functions, extending them
+smoothly to negative arguments for inversion.  Expansion into
+divisibility conditions and replacement by local uniform averages
+are justified before inversion.  Each tuple in a root contributes
+a sum of absolute expansion coefficients at most
+$\prod_{i,p\mid r_i}(p+1)/(p-1)=x^{o(1)}$ apart from its bounded
+weight and normalization.  Each probe adds one squarefree integer
+up to the power of $x$ specified by its upper endpoint, with bounded
+coefficient.  Thus the product of the root integers and probe
+integers on either side is at most $x^{.4728}$. This holds for
+each term of \eqref{probes:V} by the $.186$ bound above, allowing
+less than $.0001$ extra for each of at most two probes and
+retaining the root cutoff $Y$. By the divisor bound there are at most
+$x^{2(.4726+.0002)+o(1)}$ terms in a paired expansion, counting
+the coefficient costs.  The error $O_\psi(1)$ per consistent
+progression is therefore negligible even after normalization.
+Inconsistent residue requirements give zero in both computations.
+
+At a prime $p\nmid W$ put $l=|p|_x$, $I=\mathbf 1_{p\mid n+h_i}$
+and $\chi=(1-pI)/(p-1)$.  Write $X_s=e^{-sl}$, $X_t=e^{-tl}$,
+$Z_u=e^{-ul}$, $Z_v=e^{-vl}$, setting an absent $Z$ to zero and
+both $X$'s to zero above the cap.  The two root factors are
+$1+X_s\chi,1+X_t\chi$.  The two possible additional factors are
+$1-Z_u I,1-Z_v I$, with an overall $1/u$ or $1/v$ per insertion
+from the tail integral.  At the exceptional residue $\chi=-1$.
+The exact local mean of the product is consequently
+\begin{equation}\label{probes:local}
+ 1+\frac{X_s X_t}{p-1}+
+ \frac{(1-X_s)(1-X_t)}p\bigl((1-Z_u)(1-Z_v)-1\bigr).
+\end{equation}
+In particular a double insertion tests the same divisibility event.
+
+Here are details of the limit and the inversion.  We may start with
+a finite prime cutoff at least $x$ and then exhaust the primes, since
+the inverted functions are supported inside the stated budgets.
+For a smooth input $f$ use the ordinary Fourier inversion of
+$e^{\sigma l} f(l)$ at $s=\sigma+i\tau$, writing $f$ as an integral
+of $e^{-sl}$ with rapidly decreasing coefficients.  Use the same
+operation in every label, including joint root functions.
+Before deleting shared primes between sites, each local site
+product equals $1+O(1/p)$ off its exceptional residue, with a
+bounded change on that residue.  Distinct sites have distinct
+exceptional residues.  Expanding in the changes, the difference
+between the joint mean and the product of means is $O_k(p^{-2})$.
+Forbidding a prime in two root positions on one side also changes
+the local mean by $O_k(p^{-2})$, since two specified factors
+$\chi$ at distinct positions have absolute product mean
+$O(p^{-2})$, and all other local factors are bounded.
+
+After taking the progression density we divide by $B_0$ per site.
+The product of $1+e^{-\Re(S)l}/(p-1)$ divided by $B_0$ is bounded
+by the harmonic calculation of \S\ref{arithmetic:harmonic}.
+For fixed positive real parts the remaining factors in modulus
+are bounded in product by
+\[
+ \exp\left(C\sum_{p>w}
+       \frac{\min(1,(1+|s|+|t|)|p|_x)e^{-c|p|_x}}p\right)
+\]
+for constants $C,c>0$, also with the fixed cap.  Here $w$ is
+the cutoff in $W$.
+This is polynomial in $1+|s|+|t|$ uniformly in $x$.  Indeed for
+$A=1+|s|+|t|$ split at $1/A$ and $1$ in logarithmic size.
+Use $\sum_{p\le x^\delta}|p|_x/p\ll\delta$ at the small end,
+Mertens' theorem in the middle and exponential decay on successive
+unit intervals at the large end.  These bounds allow telescoping
+the local errors just described at total normalized cost
+$O_k(\sum_{p>w}p^{-2})$ times a polynomial in the frequencies.
+The rapid decrease in inversion makes this $o(1)$.
+
+In the last summand of \eqref{probes:local} alone we can now use
+uncapped $X_s,X_t$.  At any changed prime the summand consumes
+more than $\rho$ in at least one inserted band. Its inverse
+integral is zero by the individual support bound on that probe.  This reasoning works termwise in
+the finite product, leaving the background capped.  Hence the
+response formulas refer to an extension in the probe labels
+tested only below $\rho$.  The background has the harmonic
+diagonal law, which may be restricted as in \eqref{probes:diagonal}
+after inversion.  Dividing out its local factor and taking
+logarithms leaves the last summand of \eqref{probes:local}
+up to $O(p^{-2})$.  Mertens' theorem and the same small and large
+end bounds replace $\sum_p 1/p$ here by integration against $dl/l$.
+For one insertion this gives
+\[
+ \frac1u\exp\left(-\int_0^\infty
+    (1-e^{-sl})(1-e^{-tl})e^{-ul}\frac{dl}{l}\right)=T_u,
+\]
+by integrating differences of exponentials.  For two insertions
+the positive product $Z_u Z_v$ contributes the additional factor
+$1/(w'T_{w'})=1+st/(w'(w'+S))$.  This proves
+\eqref{probes:responses} for smooth tests.  The extension to the
+stated limiting tests follows below.
+\end{proof}
+
+In particular if the fragment cap is omitted for this local
+calculation and the entire diagonal is used, the three transforms
+including the background are
+\begin{equation}\label{probes:uncapped}
+ \frac1S,\qquad \frac{T_u}{S},\qquad
+ \frac{T_uT_v}{S}\left(1+\frac{st}{w'(w'+S)}\right).
+\end{equation}
+This gives a way to calculate first on the uncapped quadrant and
+then remove the common translations due to a large fragment.
+
+\subsection{The output on fragment lists}\label{probes:output}
+
+The list description in this subsection is supplementary.
+The final comparison uses Cauchy's inequality at finite scale
+on the two mixed terms involving the mask. It needs the ordinary
+pairings and squared norms from Proposition~\ref{probes:law},
+without a limit formula for the projected output against the mask.
+
+We record how the preceding calculation represents multiplication
+in the harmonic coordinates.  This also explains why a restriction
+on fragment lists has to stay on its own root.  Denote the list of
+lengths on one site by $\mathcal L$, with total $\sum_{l\in\mathcal L}l$.
+Use the harmonic law of \S\ref{arithmetic:harmonic}, with Lebesgue
+measure on the total before the cap.  In this law the small
+fragments account for all the residual total in the limit.  Indeed
+on totals bounded by $D$ their expected mass below $\delta$ is at
+most $D\delta$ by \eqref{arithmetic:marks}, first with a positive
+lower cutoff, and the expected sum over all fragments is
+$\int_0^D(D-l)\,dl=D^2/2$, the integral of the total.
+The list law can equivalently be obtained by taking consistent
+restrictions to lengths above successive positive cutoffs.
+
+For a root exponential and a probe exponential the output to be
+inverted on a capped list is
+\begin{equation}\label{probes:list}
+ \frac{1}{s+u}\prod_{l\in\mathcal L}
+       \left(e^{-sl}+e^{-ul}-e^{-(s+u)l}\right).
+\end{equation}
+Without the probe use the original root exponential.  The rule
+is sitewise, with joint inversion of the input functions.  After
+inversion the output is zero on lists violating the cap, since no
+probe can introduce a fragment above $\rho$.  Its total over all
+sites is at most the root budget plus the sum of the probe budgets.
+
+To verify the rule write, temporarily without the cap,
+\[
+ (1+X_s\chi)(1-Z_u I)=a_p+b_p\chi,\qquad
+ a_p=1-Z_u(1-X_s)/p,\qquad
+ b_p=X_s+(1-1/p)Z_u(1-X_s).
+\]
+The scalar multiplier tends to
+\[
+ \frac1u\prod_{p>w}a_p\ \longrightarrow\
+ \frac1u\exp\left(-\int_0^\infty e^{-ul}(1-e^{-sl})\frac{dl}{l}\right)
+ =\frac1{s+u}.
+\]
+As above we can use uncapped factors for any term of the scalar
+involving a probe above the cap, since such terms disappear under
+inversion.  On a selected prime the ratio $b_p/a_p$ differs from
+$X_s+Z_u-X_s Z_u$ by $O(1/p)$ for bounded frequencies and large $w$.
+Under the harmonic measure on bounded totals this costs
+$O(\sum_{p>w}p^{-2})$ in integrated absolute error.  For example
+expand the product of the error majorants $1+C/p$ over the selected
+primes and remove those primes as in \eqref{arithmetic:marks}.
+The remaining factors are bounded in product on bounded totals,
+since each is $1+O_{s,u}(l^2)$ at zero.  Deleting all lengths
+below $\delta$ from this last product changes it by $O_{s,u,D}(\delta)$
+on totals at most $D$.  These estimates justify the infinite product
+without taking absolute values in an expansion into three choices
+at every fragment.
+
+More explicitly, one may test this formula first against smooth
+functions of totals with specified counts in finitely many bands
+bounded away from zero.  Multiply the second root exponential
+by a unit phase per fragment in each band and extract the desired
+counts by Fourier inversion.  The Euler bounds in the proof of
+Proposition~\ref{probes:law} still hold, with an extra bounded
+factor from those bands.  The local expression for this pairing
+is $a_p+X_t b_p/(p-1)$, with the phases included in $X_t$.
+For two multiplied roots it is $a_p a'_p+b_p b'_p/(p-1)$, where
+the prime denotes the second root.  These are precisely
+\eqref{probes:local} in the respective cases, before projecting
+the output onto capped lists. In particular, retain both selected
+coefficients when checking this identity. Above the cap, where
+$X_s=X_t=0$, their contribution is $(p-1)Z_u Z_v/p^2$.
+Every term deleted there by projection contains a probe at that
+prime. Its inverse vanishes since $.148+.0001<\rho$. Projection
+can only decrease the squared norm. In the scalar factor at
+such a prime replacing
+$1-Z_u/p$ by $1-Z_u(1-X_s)/p$ has no effect after inversion,
+by the support of the probe.  For fixed frequencies one may truncate the totals in these harmonic evaluations with
+exponentially small tails.  Indeed each selected factor decays
+exponentially at large length and one may insert a sufficiently
+small positive exponential tilt in the total in the absolute
+Euler bound.  On bounded totals convergence follows from the
+preceding small-fragment estimates.  The same argument for the
+squared modulus of a single exponential output gives a polynomial
+bound on its harmonic $L^2$ norm by \eqref{probes:local} with
+conjugate parameters.  Thus the smooth inversions converge in
+that norm.  Band counts and totals determine the law and their
+bounded tests on bounded totals are dense in $L^2$.  Indeed,
+take rational band endpoints away from zero. Counts in these
+bands reconstruct each decreasing list with multiplicity. Bounded
+cylinder functions generate its measurable sets, and closure
+under bounded monotone limits on a bounded total follows by
+dominated convergence. Smooth tests of the totals approximate
+intervals there, since the total law has a density. The two
+pairing calculations therefore identify both the output and its
+norm.  The support assertions also follow before passage to the
+limit, since expanding a product at a prime can only retain
+primes in the union of the input divisors.  In particular testing
+against a masked array uses the mask on the tested list.
+In the final comparison only Cauchy's inequality for such mixed
+terms will be necessary.
+
+\subsection{Uniform bounds and passage to the step bands}
+
+Here we give a measure representation for
+\eqref{probes:responses} that controls the approximation even as
+the band transitions become arbitrarily steep.  All convolutions
+in this subsection are on the nonnegative quadrant.
+For a function $b$ of bounded variation supported through a fixed
+upper endpoint, let $b_1,b_2$ denote $b(l)\,dl$ on the first and
+second axes.  Use $(db)_1,(db)_2$ for its signed derivative
+measures on $l>0$, including the jump down to zero at an upper
+endpoint.  Set
+\[
+\begin{aligned}
+ I_b&=\int_{(0,\infty)}db(l)\int_0^l \delta_{(a,l-a)}\,da,
+ &K_b&=\tfrac12\bigl((db)_1-(db)_2\bigr),\\
+ P_b^1&=b_1+\tfrac12 I_b,&P_b^2&=b_2+\tfrac12 I_b,\qquad
+ T_b=b_1+b_2+I_b .
+\end{aligned}
+\]
+For the exponentially decreasing test $b(l)=e^{-ul}$ the same
+definitions give the transform
+\[
+ \frac1{s+u}+\frac1{t+u}-\frac{u}{(s+u)(t+u)}=T_u
+\]
+for $T_b$.
+Let $J_z=\delta_{(z,z)}$ and let $\mathcal D'$ be
+$d(0+)J_0$ plus the image of the derivative measure of $d$ on
+$(0,\infty)$ under $l\mapsto(l,l)$.  Its transform is $S$ times
+that of $\mathcal D$.  For two band functions $b,e$ put
+$b_r(l)=b(l+r)$ and $e_r(l)=e(l+r)$.  The one-probe measure is
+$\mathcal D*T_b$.  The two-probe measure is
+\begin{equation}\label{probes:bv}
+\begin{aligned}
+ &\mathcal D*T_b*T_e\\
+ &\quad-\int_0^\infty\!\!\int_0^r
+         \mathcal D*J_z*K_{b_r}*K_{e_r}\,dz\,dr\\
+ &\quad+\int_0^\infty (J_0-J_r)*\mathcal D*
+       (K_{b_r}*P_{e_r}^1-P_{b_r}^2*K_{e_r})\,dr\\
+ &\quad+\int_0^\infty (J_0-J_r)*\mathcal D'*P_{b_r}^2*P_{e_r}^1\,dr .
+\end{aligned}
+\end{equation}
+Indeed on taking transforms we have
+$sT_b=K_b+S P_b^2$ and $tT_e=-K_e+S P_e^1$, identifying measures
+with their transforms here.  These follow by integration on the
+segment in $I_b$ and integration by parts on each axis.  For
+exponentials the translation of both inputs contributes $e^{-w'r}$,
+and
+\[
+ \int_0^\infty e^{-w'r}\int_0^r e^{-Sz}\,dz\,dr
+       =\frac1{w'(w'+S)}.
+\]
+One factor $S$ replaces the inner integral by $1-e^{-Sr}$.
+A second acts on $\mathcal D$.  Multiplying out the two identities
+proves \eqref{probes:bv} by \eqref{probes:responses}, first for
+exponentials and then by inversion for smooth functions.
+
+Both coordinate projections of the total variation of each local
+measure are bounded by a constant times Lebesgue measure.  The
+constant depends only on the common support bounds, suprema and
+variations of the functions involved.  In fact $K_{b_r}$ has
+variation at most $\operatorname{Var}(b)$, and $I_{b_r}$ has
+variation at most the upper endpoint times $\operatorname{Var}(b)$.
+Convolution with $\mathcal D$ gives both marginal bounds in all
+but the last line.  In that line $P_{b_r}^2$ has bounded second
+marginal in variation and $P_{e_r}^1$ has bounded first marginal
+in variation.  Each segment projects to Lebesgue measure on
+$[0,l]$ on either axis.  Convolving these two measures thus gives
+both bounds, which persist under convolution with the finite
+measure $\mathcal D'$ and the translations.  The ranges of $r,z$
+are bounded.  The same reasoning works with no insertion or one.
+
+Tensoring the marginal bounds and applying Cauchy's inequality
+with respect to the variation gives, for any of these product
+measures $\nu$,
+\[
+ \left|\int f(\boldsymbol\xi)g(\boldsymbol\eta)\,d\nu\right|
+ \le C\|f\|_{L^2(d\boldsymbol\xi)}\|g\|_{L^2(d\boldsymbol\eta)} .
+\]
+Approximate each step band by smooth functions of uniformly bounded
+variation and supremum, extending constantly across zero near that
+endpoint before smoothing.  Their derivative measures on positive
+arguments converge weakly to the signed jumps.  For the translates
+this holds for almost every $r$, excluding the finitely many jump
+locations.  Weak convergence under convolution on compact supports
+and dominated convergence in $r,z$ now give \eqref{probes:bv}
+for step bands.  The marginal estimate extends the convergence
+from continuous tests to each fixed $L^2$ pair.  It works also
+for two independently chosen approximations to the same band.
+Expanding the squared norm of their difference therefore proves
+convergence of the multiplied roots in the limiting ordinary norm.
+
+For clarity, to realize a strict inequality we first choose fixed
+smooth probes sufficiently close to the bands.  We then approximate
+the two unmasked root functions in Lebesgue $L^2$ by fixed smooth
+functions supported inside their prescribed total ranges.  The
+same cap and common mask are used throughout.  The ordinary isometry
+controls the unmultiplied masked terms, and the preceding norm
+calculation controls the multiplied unmasked terms.  Their mixed
+pairings are continuous in these approximations in the limiting
+space by Cauchy's inequality. In \S\ref{end} we bound the mixed
+terms at finite $x$ before taking an upper limit.
+The erasures are bounded
+by Cauchy's inequality on bounded totals and the finitely many
+fixed prices are bounded on their respective domains.  Thus this
+approximation also preserves the prime comparison up to an arbitrarily
+small error.  Only after making these choices do we let $x$ grow.
+There is no uniformity requirement on the arithmetic errors as the
+transitions narrow.
+
+\subsection{Collecting equal contributions}\label{probes:collect}
+
+For the computation let $A_0,A_L,A_H,A_{H^2},A_{L^2},A_{LH}$
+be the one-site measures with insertions $1,L,H,H^2,L^2,LH$,
+respectively, using \eqref{probes:adjust}.  The last five are
+also denoted locally by $B,C_1,D,E,J$ in that order.  A subscript
+$LH$ uses the two probes at the \emph{same} position.  In contrast,
+a product of two factors refers to distinct positions.  It means
+tensor product followed by addition of their respective labels
+when only the paired totals are needed.  Site functions in the
+roots are applied before this addition.  In particular a sum of
+site tags in either root is carried through by adding the tags
+of the two groups, retaining the product of the sums when both
+roots have a tag.  This convention keeps the common site when
+the two chosen tags coincide.
+
+Let $k_j=k(k-1)\cdots(k-j+1)$.  By permutation symmetry the
+measures for inserting $V$ and $V^2$ between two symmetric roots
+are represented by the polynomials below.
+\begin{equation}\label{probes:orbits}
+\begin{aligned}
+ \mathcal M={}&c_* A_0^k+k A_L A_0^{k-1}
+                 +\tfrac{k_2}{2}A_H^2 A_0^{k-2},\\
+ \mathcal N={}&2c_*\mathcal M-c_*^2 A_0^k+k A_{L^2}A_0^{k-1}\\
+ &+k_2\bigl(A_L^2+2A_{LH}A_H+\tfrac12 A_{H^2}^2\bigr)A_0^{k-2}\\
+ &+k_3(A_L+A_{H^2})A_H^2 A_0^{k-3}
+       +\tfrac{k_4}{4} A_H^4 A_0^{k-4}.
+\end{aligned}
+\end{equation}
+In the product of two unordered pairs, equal pairs, pairs meeting
+once and disjoint pairs occur $k_2/2,k_3,k_4/4$ times, respectively.
+In the mixed linear and pair term, including both orders, there
+are $2k_2$ terms with the linear position in the pair and $k_3$
+outside.  The remaining terms come from the constant and the
+square of the linear sum.  Hence there are at most four marked
+positions.  For the ordinary saving used below, evaluate
+$2\mathcal M$ on $(F,R)$ and subtract $\mathcal N$ on $(R,R)$
+and $(F,F)$ with respective coefficients $14/13$ and $26/25$.
+The latter coefficients include the allowances for the masked
+cross terms.  No probe enters a prime average.

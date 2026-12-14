@@ -1,0 +1,328 @@
+\section{A hybrid fourth moment for a matrix of characters}\label{hybrid}
+
+In the ternary estimate two short variables will carry the same
+character and the same real frequency.  Their quotient is the natural
+argument for a large sieve on rational numbers.  We keep the other
+character indices as the rows and columns of a matrix.  This permits
+a further saving from orthogonality, using only two sums of squares
+of the matrix coefficients.  We give the estimate here in a form
+independent of the specific exponential sums in the next section.
+
+All notation in this section is local.  Scales lie between fixed
+positive constants and fixed powers of $x$, and $m\asymp M$ denotes
+a positive dyadic range, with fixed changes of endpoints allowed.
+We write $\lesssim$ for an estimate allowing a factor
+$C_\varepsilon x^\varepsilon$ for every $\varepsilon>0$.
+Write $\mathcal X(d)$ for the character group of
+$\mathcal U(d)=(\mathbb Z/d\mathbb Z)^\times$, with counting measure
+on both groups.  We use additive notation for characters of the same
+group, so $(a\omega)(u)=\omega(u)^a$ on units.  A quotient inside a
+character uses the modular inverse.  The expression is zero if either
+entry is a nonunit.  The character modulo one is primitive.
+
+\subsection{The estimate}
+
+Let $d_0$ be squarefree, $(k_0,d_0)=1$, and set
+\begin{equation}\label{hybrid:saving}
+ \mathcal S(d_0,B)=\max\{1,\min\{d_0,(B^2/d_0)^{1/3}\}\}.
+\end{equation}
+For $\kappa,\omega\in\mathcal X(d_0)$ let $c(\kappa,\omega)$ be
+complex coefficients satisfying
+\begin{equation}\label{hybrid:marginals}
+ \max_\kappa\sum_\omega |c(\kappa,\omega)|^2\lesssim d_0^{-1},
+ \qquad
+ \max_\nu\sum_\omega |c(\nu+2\omega,\omega)|^2\lesssim d_0^{-1}.
+\end{equation}
+These are the sums at a fixed input and at a fixed output of the
+transition $\kappa\mapsto\kappa-2\omega$.
+
+Take $V,T\ge1$ and $Y=B/I$, $Y'=B/J$.  For $r\asymp V$ coprime
+to $k_0d_0$, a primitive character $\xi\bmod r$, a character
+$\theta\bmod k_0$ and $|t|\le T$, put $\psi=\xi\theta$.  Use rows
+$(\kappa,z)$ and columns $(\nu,z')$ with $z\asymp I$, $z'\asymp J$
+coprime to $d_0$ and $\kappa,\nu\in\mathcal X(d_0)$.  Define the
+matrix $W=W(r,\xi,\theta,t)$ by
+\begin{equation}\label{hybrid:matrix}
+\begin{aligned}
+ W_{(\kappa,z),(\nu,z')}
+ &=\sum_{\omega:\,\nu=\kappa-2\omega}
+      c(\kappa,\omega)(3\omega)\left(\frac{r}{zz'}\right)\\
+ &\quad{}\times
+ \sum_{\substack{m\asymp Y,\ m'\asymp Y'\\(mm',d_0k_0)=1}}
+ a_{z,z'}(m,m')\,
+ \psi(m)\overline{\psi(m')}\left(\frac m{m'}\right)^{it}
+ (\kappa-3\omega)(m)(-\kappa-\omega)(m').
+\end{aligned}
+\end{equation}
+The weights $|a_{z,z'}(m,m')|\lesssim1$ are independent of the
+characters and of $r,t$.  The array $c$ is likewise fixed as
+$r,\xi,\theta,t$ vary.  In particular, fixed restrictions on the
+integer variables can be included in $a$.  A condition such as
+$(z,r)=1$ can instead be imposed by projecting the row space
+after forming the matrix.
+
+\begin{proposition}\label{hybrid:fourth}
+Under these hypotheses,
+\begin{equation}\label{hybrid:bound}
+ \sum_{\substack{r\asymp V\\(r,k_0d_0)=1}}
+ \ \sum_{\xi\bmod r}^{*}\ \sum_{\theta\bmod k_0}
+ \int_{-T}^{T}\operatorname{tr}\bigl((WW^*)^2\bigr)\,\frac{dt}{T}
+ \ \lesssim\
+ \left(k_0V^2+\frac{(YY')^2}{T}\right)
+ \frac{B^4}{\mathcal S(d_0,B)} .
+\end{equation}
+Here the star on a sum restricts to primitive characters and $W^*$
+is the adjoint.  The same upper bound applies with the fourth power
+of the operator norm, also after composing $W$ on either side with
+contractions that may depend on the summation variables.
+\end{proposition}
+
+\subsection{The rational large sieve}
+
+\noindent\textbf{Hybrid sieve estimate.}
+For every $A\ge1$ and $\varepsilon>0$ there is a constant
+$C(A,\varepsilon)$ such that for all $x\ge2$, all positive
+integers $k_0\le x^A$, all real $1\le V,T,L\le x^A$ and
+all complex coefficients $b_\rho$ on reduced positive rationals
+$\rho=u/v$ with $uv\le L$, the following bound holds. Here
+$V/2<r\le V$ and $\lesssim$ allows the factor
+$C(A,\varepsilon)x^\varepsilon$. A fixed enlargement of the
+dyadic range costs a constant depending on that enlargement.
+\begin{equation}\label{hybrid:young}
+\begin{aligned}
+ &\sum_{\substack{r\asymp V\\(r,k_0)=1}}
+ \ \sum_{\xi\bmod r}^{*}\ \sum_{\theta\bmod k_0}
+ \int_{-T}^{T}
+ \left|\sum_{\rho=u/v} b_\rho\,\xi(u)\overline{\xi(v)}
+                  \theta(u)\overline{\theta(v)}\,\rho^{it}\right|^2
+                  \frac{dt}{T}\\
+ &\hspace{35mm}\lesssim
+       (k_0 V^2+L/T)\sum_\rho |b_\rho|^2 .
+\end{aligned}
+\end{equation}
+\begin{lemma}\label{hybrid:reduction}
+The estimate \eqref{hybrid:young} holds in the stated range.
+\end{lemma}
+\begin{proof}
+In Theorem~\ref{rat:result} take $(Q,k,T,N)=(V,k_0,T,L)$
+and $\alpha_{u,v}=b_{u/v}$ on reduced pairs. The second
+character value is conjugated, including for $\theta$,
+and the kernel vanishes when either entry is a nonunit.
+Each reduced rational appears once. Divide by $T$ and use
+$2Vk_0TL\le 2x^{4A}$ as in \S\ref{rat:r9}.
+\end{proof}
+
+\subsection{Expansion of the trace}
+
+\begin{proof}[Proof of Proposition~\ref{hybrid:fourth}]
+The trace is the sum of the squared absolute values of the entries
+of $WW^*$.  For rows $(\kappa,z)$ and $(\kappa',w)$ a common
+column requires $\kappa'=\kappa+2\eta$ and the two transition
+parameters to be $\omega,\omega+\eta$.  For fixed $\kappa,\kappa'$
+there are $\lesssim1$ possible $\eta$, since the kernel of doubling
+has size at most $2^{\#\{p:p\mid d_0\}}$.  Separate these choices
+by Cauchy's inequality.  We may now sum the squares over all
+$\kappa,\eta,z,w$.
+
+Use $m_1,m_2$ for the two variables in the first entry of $W$
+and $m_3,m_4$ for those in the conjugate entry.  Write
+\begin{equation}\label{hybrid:ratios}
+ \rho=\frac{m_1m_4}{m_2m_3},\qquad
+ H=\left(\frac{w m_3}{z m_1}\right)^3\frac{m_4}{m_2},
+ \qquad L_1=(wz')^3m_3m_4^3 .
+\end{equation}
+Here $\rho$ is a rational number and $H,L_1$ are read modulo $d_0$.
+Put
+\[
+ F_{\kappa,\eta}(u)=
+ \sum_\omega c(\kappa,\omega)
+       \overline{c(\kappa+2\eta,\omega+\eta)}\,\omega(u).
+\]
+Multiplying the two entries in \eqref{hybrid:matrix} and summing
+over the common character index gives the factor
+\[
+ (-3\eta)(r)\,\kappa(\rho)\,\eta(L_1)\,F_{\kappa,\eta}(H)
+\]
+in addition to the two integer weights, the four $\psi$ factors
+and $\rho^{it}$.  In particular the only angular dependence on $r$
+is the common scalar $(-3\eta)(r)$, which disappears upon squaring.
+
+The two estimates needed below are
+\begin{equation}\label{hybrid:angular}
+ |F_{\kappa,\eta}(u)|\lesssim d_0^{-1},\qquad
+ \sum_{\kappa,\eta}\ \sum_{u\in\mathcal U(d_0)}
+                |F_{\kappa,\eta}(u)|^2\lesssim1.
+\end{equation}
+The first follows by Cauchy's inequality and the first bound in
+\eqref{hybrid:marginals}.  By orthogonality the second sum equals
+\[
+ \varphi(d_0)\sum_\nu
+      \left(\sum_\omega|c(\nu+2\omega,\omega)|^2\right)^2 .
+\]
+Indeed, after summing over $u$, set $\nu=\kappa-2\omega$
+and use $\omega+\eta$ as the other free transition parameter.
+The second bound in \eqref{hybrid:marginals} gives the assertion.
+
+\smallskip
+\noindent\emph{Cancellation in the rational argument.}
+Let $g=(m_1m_4,m_2m_3)$, so $\rho=u/v$ with $u=m_1m_4/g$,
+$v=m_2m_3/g$.  The four $\psi$ factors give
+$\psi(u)\overline{\psi(v)}\mathbf 1_{(g,r)=1}$, since all four
+integers are already coprime to $k_0$.  Insert
+$\sum_{h\mid r,\ h\mid g}\mu(h)$ for this last indicator.
+At fixed $r$ separate the divisors $h\mid r$ by Cauchy's inequality,
+at a cost $\lesssim1$.  For each $h$ we can now drop $h\mid r$ in
+the sum of nonnegative squares, keeping $h\mid g$ in the coefficients.
+For fixed $\kappa,\eta,z,w,h$ these coefficients are
+\[
+ b_\rho=\kappa(\rho)
+ \sum_{\substack{z',m_1,m_2,m_3,m_4\\
+             m_1m_4/(m_2m_3)=\rho,\ h\mid g}}
+ a_{z,z'}(m_1,m_2)\overline{a_{w,z'}(m_3,m_4)}
+       \,\eta(L_1)\,F_{\kappa,\eta}(H),
+\]
+with the ranges and unit conditions of \eqref{hybrid:matrix}.
+In this expression $b_\rho$ depends on the fixed indices and on
+$h$, but is independent of $r,\xi,\theta,t$.  Thus
+\eqref{hybrid:young} applies with $L\ll (YY')^2$, enlarging the
+$r$ range to omit the condition $(r,d_0)=1$ after removing its
+unit scalar.  It remains to prove
+\begin{equation}\label{hybrid:mass}
+ \sum_{\kappa,\eta,z,w,h}\ \sum_\rho |b_\rho|^2
+               \lesssim B^4/\mathcal S(d_0,B).
+\end{equation}
+
+\smallskip
+\noindent\emph{Factoring the cancelled part.}
+First take $g_{13}=(m_1,m_3)$ and $g_{42}=(m_4,m_2)$.
+Then take $g_{12}$ and $g_{43}$ to be the greatest common divisors
+of the remaining parts of the indicated pairs.  This gives
+\[
+\begin{aligned}
+ m_1&=g_{13}g_{12}u_1,& m_2&=g_{42}g_{12}u_2,\\
+ m_3&=g_{13}g_{43}u_3,& m_4&=g_{42}g_{43}u_4 .
+\end{aligned}
+\]
+Now $(u_1u_4,u_2u_3)=1$. Thus $g=g_{13}g_{42}g_{12}g_{43}$
+and $\rho=u_1u_4/(u_2u_3)$ is reduced. Separate all these variables
+dyadically by Cauchy's inequality, writing $G_{ij},U_i$ for the
+scales and $K=G_{13}G_{42}G_{12}G_{43}$.  There are only
+$\lesssim1$ choices of the $u_i$ for fixed $\rho$ by the divisor
+bound.  The remaining two arguments are
+\begin{equation}\label{hybrid:arguments}
+ H=\left(\frac{w u_3}{z u_1}\right)^3
+       \left(\frac{g_{43}}{g_{12}}\right)^4\frac{u_4}{u_2},
+ \qquad
+ L_1=w^3 g_{13}(z'g_{42})^3g_{43}^4u_3u_4^3 .
+\end{equation}
+Cauchy's inequality on all variables at fixed $\rho$ costs
+$\lesssim KJ$.  After this inequality, summing over $\rho$ counts
+each tuple once and summing over $h\mid g$ costs a divisor bound.
+On each nonempty block the volume bound including the Cauchy
+factor is
+\begin{equation}\label{hybrid:volume}
+ (KJ) I^2 J K\prod_i U_i
+          \asymp I^2J^2Y^2(Y')^2=B^4.
+\end{equation}
+Summing the square of the first bound in \eqref{hybrid:angular}
+over $\kappa,\eta$ costs $\lesssim1$.  Write $S=\mathcal S(d_0,B)$.  This proves
+\eqref{hybrid:mass} when $S=1$.
+
+\smallskip
+\noindent\emph{A long variable absent from $H$.}
+If $G_{13}\ge S$, leave $g_{13}$ inside the sum when applying
+Cauchy's inequality, at cost $\lesssim KJ/G_{13}$.  Both $H$ and
+$\rho$ are independent of this variable. Pull $F_{\kappa,\eta}(H)$
+outside the $g_{13}$ sum before applying its pointwise bound.
+The sum over $\eta$ then acts on a character polynomial in
+$g_{13}$. If $JG_{42}\ge S$ we can instead keep $z',g_{42}$
+together, at cost $\lesssim KJ/(JG_{42})$.  The character then
+acts on the cube of $z'g_{42}$, and again $H$ is constant in
+both retained variables by \eqref{hybrid:arguments}.
+In either case write $P$ for
+the length retained and $a=1$ or $3$ for the power.  Uniformly in
+the other variables, including $h$, orthogonality gives
+\[
+ \sum_\eta\left|\sum_{n\asymp P} b_n\eta(n^a)\right|^2
+          \lesssim d_0(1+P/d_0)\sum_n |b_n|^2 .
+\]
+Indeed a unit has $\lesssim1$ cube roots modulo the squarefree
+$d_0$, and each product $z'g_{42}$ has only divisor multiplicity.
+All remaining restrictions are independent of $\eta$ and can
+be imposed on $b_n$.  Sum over $h\mid g$ after this estimate.
+Relative to \eqref{hybrid:volume} this saves a factor
+$\min(d_0,P)\ge S$.  Indeed the Cauchy factor is divided by $P$,
+while the estimate after summing over $\eta$ costs
+$\lesssim 1+P/d_0$ times the previous cost of counting $\eta$
+alone.
+
+\smallskip
+\noindent\emph{Distribution of $H$ in the remaining ranges.}
+Suppose now $G_{13},JG_{42}<S$ and $S>1$.  Use the full Cauchy
+bound of \eqref{hybrid:volume}.  We have a nonnegative sum, so for
+each value of $H$ we can enlarge all ranges to their dyadic boxes
+subject only to the unit conditions at $d_0$.  In view of the
+second estimate in \eqref{hybrid:angular}, it suffices to show that
+a prescribed unit value of $H$ occurs with frequency $\lesssim 1/S$
+relative to the volume of this box.
+
+Group the variables of \eqref{hybrid:arguments} by absolute powers
+$3,4,1$, and denote their respective products of lengths by
+\[
+ A=I^2 U_1U_3,\qquad E=G_{12}G_{43},\qquad C=U_2U_4 .
+\]
+The lengths of $m_1,m_3$ give $AE\asymp B^2/G_{13}^2$ and those
+of $m_2,m_4$ give $CE\asymp B^2/(JG_{42})^2$.  In particular
+\begin{equation}\label{hybrid:scales}
+       AE,\ CE\gg (B/S)^2,\qquad d_0 S^2/B^2\le 1/S .
+\end{equation}
+For each of the three groups $P=A,E,C$, write $Z_P(\chi)$
+for the sum of $\chi$ on its contribution to $H$, divided by
+its product of lengths $P$.  For example,
+\[
+ Z_E(\chi)=
+ \frac{1}{E}
+ \sum_{\substack{g_{12}\asymp G_{12},\ g_{43}\asymp G_{43}\\
+                    (g_{12}g_{43},d_0)=1}}
+       \chi^4(g_{43})\overline{\chi^4(g_{12})}.
+\]
+Write $\mathbb E_\chi$ for uniform average over
+$\mathcal X(d_0)$.  Then
+\[
+ |Z_P(\chi)|\ll1,\qquad
+ \mathbb E_\chi |Z_P(\chi)|^2\lesssim d_0^{-1}+P^{-1}.
+\]
+In fact, in the absolute value of the product of the individual
+sums, one may conjugate the factors with negative powers.  The
+ordinary integer product has $\lesssim1$ representations, and
+raising characters to any of these fixed powers has kernel of
+size $\lesssim1$.  Orthogonality and the bound $O(1+P/d_0)$ for
+the number of integers in a residue class give the estimate.
+
+By character orthogonality the required proportion is bounded by
+$\mathbb E_\chi|Z_A(\chi)Z_E(\chi)Z_C(\chi)|$.
+If $E\le d_0$, apply Cauchy's inequality to
+$Z_A,Z_C$, bounding $Z_E$ absolutely. By \eqref{hybrid:scales}
+both $1/A$ and $1/C$ are $\ll ES^2/B^2\le d_0 S^2/B^2$.
+Thus each second moment is $\lesssim d_0^{-1}+d_0 S^2/B^2$,
+and so is their geometric mean. This is $\lesssim1/S$.  If $E>d_0$ and $\max(A,C)\ge d_0$,
+use $Z_E$ and the larger group to get $\lesssim1/d_0$.
+Finally suppose $E>d_0$ and $A,C<d_0$.  The characters with
+$\chi^4$ principal contribute $\lesssim1/d_0$.  For all others,
+each of the sums on $g_{12},g_{43}$ has absolute value
+$\lesssim\sqrt{d_0}$ by the P\'olya--Vinogradov inequality
+\cite[Theorem~9.18]{MV}, since the logarithm is absorbed and
+the character or its conjugate is nonprincipal.
+For an imprimitive character this follows as well by removing
+the primes outside its conductor by divisor inversion and
+completing the primitive sum.  Thus $|Z_E(\chi)|\lesssim d_0/E$.
+Cauchy's inequality on the other two groups gives
+\[
+ \frac{d_0}{E\sqrt{AC}}\lesssim \frac{d_0 S^2}{B^2}\le\frac1S
+\]
+as an upper bound up to the allowed losses.  This finishes
+\eqref{hybrid:mass} and hence \eqref{hybrid:bound}.  Finally
+the fourth power of the largest singular value is at most the
+sum of the fourth powers, and contractions cannot increase that
+largest value.
+\end{proof}

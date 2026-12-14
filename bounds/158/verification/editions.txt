@@ -1,0 +1,219 @@
+Bibliography and editions checked for the proposed bound of 158
+
+The locators, summaries and applications for this edition are in
+published-results.txt and SOURCES.md. The S01 entry
+records the comparison only. Appendix D gives the proof used in §7.
+
+The hashes below identify editions when available. Source PDFs are not distributed.
+
+S01    M. P. Young, The large sieve for self-dual Eisenstein series of varying levels.
+Acta Arithmetica 214, pp. 39–88. Theorem 1.1, (1.3), (1.6), printed pp. 40–41.
+https://doi.org/10.4064/aa230213-1-1
+For comparison, arXiv:2208.03358v2, p. 2. See YOUNG.md.
+
+S02 S04    N. M. Katz, Gauss Sums, Kloosterman Sums, and Monodromy Groups (Princeton). Breaks and Swan, §§1.1–1.6, 1.13.1. Curves §§2.0.5–6, 2.3.1–3. Theorems 4.1.1, 4.1.2(1), 7.4.3. Two-page scans.
+https://web.math.princeton.edu/~nmk/Katz-GKM.pdf
+Original file SHA-256 8711424f8edb14f38c0e61606ef49d6efc67d5a93ac9f5bd9fa3e13b7c7d9ffe
+
+S03    P. Deligne, La conjecture de Weil II, Publ. Math. IHES 52, 137–252. Théorèmes 3.3.1 and 3.4.1(iii), pp. 204, 207.
+https://www.numdam.org/item/PMIHES_1980__52__137_0.pdf
+Original file SHA-256 b06eea61bf9cb2b596c162f5befcf85d1be69828910a6107c8aa3a99c4afcc71
+
+S04    Q. Lu and W. Zheng, Categorical traces and a relative Lefschetz–Verdier formula, Forum Math. Sigma 10 e10. 2.11(a)–(c), 2.16, 2.17, 2.19, 2.23. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+https://doi.org/10.1017/fms.2022.2
+Original file SHA-256 2a737ac73f3b78dfd07e7170bc2df5cac8e8e1ea82db2ada514566a3ad11e7cc
+
+S04    The Stacks Project Authors, Étale Cohomology. Tags 0GKC, 095T, 095U, 0F0E, 0F0F, 0F14(2). GFDL 1.2.
+https://stacks.math.columbia.edu/download/etale-cohomology.pdf
+Original file SHA-256 71b2eb78422e599bedadb929b22812daac27c0c35510b880acb6c4489a5ea363
+
+S04    The Stacks Project Authors, The Trace Formula. 03TV, 03UG. GFDL 1.2.
+https://stacks.math.columbia.edu/download/trace.pdf
+Original file SHA-256 99d5358fe636cb18afa5a81f93c7906995db2a02a15efd742ba90e07cb74c828
+
+S05    B. Green and T. Tao, The Möbius function is strongly orthogonal to nilsequences. Originally published in Annals of Mathematics 175, 541–566. Proposition A.1, p. 564, doi:10.4007/annals.2012.175.2.3.
+https://annals.math.princeton.edu/wp-content/uploads/annals-v175-n2-p03-p.pdf
+Original file SHA-256 5259dbc9ee73df46edd765ca27c8b3c0ec466f6b78abafa5f54237b11d44a314
+
+S06    D. Zagier, Newman's Short Proof of the Prime Number Theorem, Amer. Math. Monthly 104, 705–708. Statement on p. 705.
+https://sites.math.rutgers.edu/~zeilberg/EM18/zagier.pdf
+Original file SHA-256 b239bf1f9df80ff8b78ec93229726cc41769a2f0346423fd1d09cc1d601c67f9
+
+S06    J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of prime numbers. Illinois J. Math. 6, p. 70. Theorems 5–8.
+https://doi.org/10.1215/ijm/1255631807
+Original file SHA-256 8e37b06f82e09421bceb2502578c47b61469141f0287e6acedb70e01765ab556
+
+S07    H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory I, Cambridge. §§9.2 and 9.4, Theorems 9.7 and 9.18. Printed pp. 282, 286–288 and 307. DOI 10.1017/CBO9780511618314.011.
+https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf
+Original file SHA-256 cb355e7c390893dd6ffc8bd9fd57216863b74f65688b0a3d0fd522bea86416e8
+
+S07    H. L. Montgomery and R. C. Vaughan, Errata to Vol. I, second page (including pp. 284 and 286).
+https://websites.umich.edu/~hlm/mnt1err.pdf
+Original file SHA-256 bf480b28269f954bc24f1c6645acffefc1f45c5dca5c3b62e139d471352095ab
+
+S08    P. Billingsley, Weak Convergence of Measures, SIAM. Printed pp. 2–3, including Theorem 2.1.
+https://www.math.ucdavis.edu/~gravner/MAT236A/materials/Billingsley-paper.pdf
+Original file SHA-256 c5ae4efb8f710aa66e9c50f0f298589908ba87505445150d5c877b6093d8ddff
+
+S08    M. Caballer, S. Dantas and D. L. Rodríguez-Vidanes, Rev. Mat. Complut. 38 (2025), pp. 895–896, definitions and Lemma 2.1. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+https://link.springer.com/content/pdf/10.1007/s13163-025-00520-0.pdf
+Original file SHA-256 3bd370874aba7484294e7c1047207efd5c7638736282cc58d47891750d80ba22
+
+S08    S. Axler, Measure, Integration & Real Analysis, Springer. 3.31, 5.28, 5.32, 11.76, 11.82. Noncommercial research. CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/.
+https://measure.axler.net/MIRA.pdf
+Original file SHA-256 7a7ab07fb74f5394c3180da51875ec467a0d89627321c8b2624b6b9b9585fb4e
+
+S09    J. Fernández-Sánchez et al., Sharp Bernstein Inequalities for Polynomials on a Real Hilbert Space, Journal of Convex Analysis 29, p. 102, Theorem 1.2 (Markov).
+https://journalofconvexanalysis.com/articles/jca29005/jca29005.pdf
+Original file SHA-256 46fb347b60ac7ed5f813a4b350febc07853bc8b0b78415e6ceff1ea3da56d953
+
+S10    D. A. Goldston, J. Pintz and C. Y. Yıldırım, Primes in tuples I. Originally published in Annals of Mathematics 170, 819–862, doi:10.4007/annals.2009.170.819. §3, weighted comparison.
+https://annals.math.princeton.edu/wp-content/uploads/annals-v170-n2-p10-p.pdf
+Original file SHA-256 a046a4ed7896cfe401c78416a2edfd572ef3d863fdd631131c8a16b8f7cec29d
+
+S10    Y. Zhang, Bounded gaps between primes. Originally published in Annals of Mathematics 179, 1121–1174, doi:10.4007/annals.2014.179.3.7. (2.5) and Theorem 2.
+https://annals.math.princeton.edu/wp-content/uploads/annals-v179-n3-p07-p.pdf
+Original file SHA-256 231a33cffb19a76305df262e3ab1fac4142865493d6350c6bc142011e1c8a7a1
+
+S10    J. Maynard, Small gaps between primes. Originally published in Annals of Mathematics 181, 383–413, doi:10.4007/annals.2015.181.1.7. Theorem 1.1 and text following it.
+https://annals.math.princeton.edu/wp-content/uploads/annals-v181-n1-p07-p.pdf
+Original file SHA-256 3c24d010f00d1212418351b6f6baed9c94251a3ce958c36f56ebbc450ade9349
+
+S10    D. H. J. Polymath, New equidistribution estimates of Zhang type. Algebra Number Theory 8 (2014), definition of dense divisibility.
+https://msp.org/ant/2014/8-9/ant-v8-n9-p03-s.pdf
+Original file SHA-256 220232ac124e2adb984fd6082d959057314a0006adc7cdf10d7185683bba47a8
+
+S10    D. H. J. Polymath, Variants of the Selberg sieve, and bounded intervals containing many primes, Research in the Mathematical Sciences 1 (2014), article 12, §1, Theorem 1.4(i). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+https://link.springer.com/content/pdf/10.1186/s40687-014-0012-7.pdf
+Original file SHA-256 517cbe6c3ed0f902289f5e740566dcf02bd1bbc86375c3c89ce77d039a8e8364
+
+S10    J. Stadlmann, Bounded gaps between primes. arXiv:2608.31126v1, §1.1.
+https://arxiv.org/pdf/2608.31126v1
+Original file SHA-256 4296e63a3028fcff62725c7e751811679cbfea78e4d4213486b2f9a3e81ee994
+
+S10    OpenAI, Improved short gaps between primes, Lemma 3.3, Theorem 4.5.
+https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/short_gaps.pdf
+Original file SHA-256 456f05e0a3ef589ebb0e9abcfd31f140f3c945adbf6950e00ef371a3c88b0930
+
+S10    OpenAI, Numerical certificate for prime gaps at most 186, §1.5, Corollary 2.6.
+https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/short_gaps_numerics.pdf
+Original file SHA-256 79190b2ca18cb8aca0645a7bf97c1fb48e8984af4785cf18079d9b4f74c90031
+
+S10 S11    R. Sharifi collection, A fixed-profile proof for prime gaps of at most 182, §4 (4.1), and Incidence operators and intervals containing many primes, §§3–4.
+https://www.math.ucla.edu/~sharifi/AI/prime_gaps_182_expository_bundle.pdf
+Original file SHA-256 5362e977880af92a73a79b411a9c66daf0b93af4ec0ed6bec320090386f4b881
+
+S10    S. Allahyar and T. Yianni, Infinitely many small prime gaps of 180 or less. Hexagon 2612.00427v1, §5.1.
+https://hexagonmath.org/pdf/2612.00427v1
+Original file SHA-256 23a6a5424f3cc9b140fc78d9be327756e6e5d9c0ffd1dc616b5bd952ba4e8054
+
+S10    Z. Song and S. Yue, Bounded gaps between primes, an upper bound of 176. arXiv:2612.03693v1, §3.3, Theorem 4.1, §§5–6.
+https://arxiv.org/pdf/2612.03693v1
+Original file SHA-256 6a1682b7f33b62d9cdb73a2560a27c9bc43271be1c4ed6c7f0d1e786e35e46b0
+
+S08 and S09   NIST Digital Library of Mathematical Functions, Release 1.2.8
+The electronic edition has equation numbers in place of printed pages.
+https://dlmf.nist.gov/1.14
+https://dlmf.nist.gov/1.8
+https://dlmf.nist.gov/5.4
+https://dlmf.nist.gov/5.9
+https://dlmf.nist.gov/25.2
+https://dlmf.nist.gov/1.9
+https://dlmf.nist.gov/3.5
+https://dlmf.nist.gov/18.3
+https://dlmf.nist.gov/14.7
+https://dlmf.nist.gov/14.10
+https://dlmf.nist.gov/18.14
+https://dlmf.nist.gov/18.2
+https://dlmf.nist.gov/3.1
+
+Additional locators
+
+S03    Deligne, Weil II, pp. 145–150. See (0.7), (1.1.1), (1.1.2)(a)–(c),
+(1.1.3) and (1.1.4) for conventions, coefficient systems, operations,
+derived reduction and scalar extension.
+
+S04    Lu and Zheng, §§2.1–2.2 for the coefficient convention, definition of
+local acyclicity and the objects of Construction 2.6. Page 18 gives
+Proposition 2.26. With Remark 2.17 this describes base
+change and the criterion using universal local acyclicity. See also
+Proposition 2.11(b) on p. 14 for the projection map. Deligne 1.1.2(c)
+supplies finiteness and derived reduction. The earlier edition cited Stacks 095T
+and 0GKC. These and 03TV, 03UG and 0F14 are historical comparisons.
+For the present argument see S04K, S04P, S04d and local:four.
+
+Both version lines give ed88ff78. The corresponding full revision is
+https://github.com/stacks/stacks-project/commit/ed88ff783bcb4dd9a28518a33b028841094009cf
+
+S05    Green and Tao, p. 542, (1.1). Proposition A.1 itself is on p. 564.
+The printed formula there conjugates the character.
+The proof reference in their remark is to a separate book. Equation (1.1) is uniform in the frequency.
+
+Additional locators for the new argument
+
+S04P    SGA 4 XII, Théorème 5.1(iii) and Corollaire 5.2, pp. 87–88.
+https://doi.org/10.1007/BFb0070718
+https://www.normalesup.org/~forgogozo/SGA4/tomes/tome3.pdf#page=62
+Electronic pagination differs from print. L gives the specialization argument.
+
+S08d   Additional NIST locators for Appendix D
+https://dlmf.nist.gov/2.10
+https://dlmf.nist.gov/5.11
+https://dlmf.nist.gov/5.15
+https://dlmf.nist.gov/25.11
+
+Publication evidence for books and reference works
+
+The bibliographic references above identify final editions. Evidence for
+editorial review varies. The following links document the series, press or
+reference work. General policies cannot establish what happened to a
+particular manuscript decades earlier. No private referee reports are
+claimed. The statements and uses are given in the two published-* files.
+
+S02 and S04K, Princeton, Annals of Mathematics Studies. The press describes
+expert review of the proposal or draft and approval by its editorial board.
+https://press.princeton.edu/about/lifecycle-of-a-book
+
+S04P, Springer Lecture Notes in Mathematics 305. The series description
+in Notices of the AMS, February 1980, PDF page 92, describes refereeing for
+all volumes of the series, then already numbering more than 775.
+https://www.ams.org/journals/notices/198002/198002FullIssue.pdf#page=92
+
+S07, Cambridge. The book policy describes independent external reports
+and oversight by the Academic Publishing Committee.
+https://www.cambridge.org/core/services/publishing-ethics/core-editorial-policies-books
+
+S08a, SIAM CBMS. SIAM describes external review of proposals and a possible
+further review of the completed manuscript.
+https://epubs.siam.org/book-proposal
+
+S08c, Springer Graduate Texts in Mathematics. The publisher describes
+internal and external review at different stages. Axler separately credits
+readers and classroom testing in his acknowledgments, PDF page 15.
+https://www.springernature.com/gb/researchers/the-researchers-source/publish-with-impact-blogpost/peer-review-for-books-what-to-expect/27767784
+https://measure.axler.net/MIRA.pdf#page=15
+
+S08d and S09b, NIST DLMF. The preface describes independent review of
+the chapters by validators and lists the reviewers. The equation numbers
+are those of the electronic reference work.
+https://dlmf.nist.gov/front/preface
+
+Edition checks
+The Acta listing https://www.impan.pl/get/doi/10.4064/aa230213-1-1 identifies
+the final paper. The archived Crossref metadata for its DOI and the entries
+for Deligne, Lu–Zheng, Green–Tao, Rosser–Schoenfeld and the Cambridge chapter
+give no linked update affecting the statements used. The search also covered
+publisher records and title searches for corrections to the geometric and
+sieve inputs. This is a bounded search and does not exclude unindexed errata.
+S07. The authors' errata sheet, p. 2, records corrections
+elsewhere in the chapter. On p. 284 the discrete logarithm is taken on
+units. Our conductor reduction works on units and retains the nonunit mask.
+On p. 286 the correction concerns the second argument in the description
+of the inner product. Conjugation in that slot turns e(−a/q) into the
+positive phase of (9.3) and (9.4). Neither correction changes (9.6),
+Theorem 9.7 (§9.2, p. 287), Corollary 9.8 (p. 288) or Theorem 9.18
+(§9.4, p. 307). The later entries for pp. 310, 311 and 318 concern
+passages that the manuscript does not invoke.
+The NIST locators refer directly to its current corrected electronic formulas.
+https://dlmf.nist.gov/errata/
+https://measure.axler.net/errata1e.html

@@ -1,0 +1,133 @@
+Additional arguments for external inputs and numerical checks
+
+S04d   Proper images in local.tex, from the fixed boundary to a lisse sheaf
+
+Q. Lu and W. Zheng, Categorical traces and a relative Lefschetz–Verdier
+formula, Forum of Mathematics, Sigma, DOI 10.1017/fms.2022.2.
+https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C849E9CB0FBD6809F4EB0E2F5B6FF71E/S2050509422000020a.pdf/categorical_traces_and_a_relative_lefschetzverdier_formula.pdf#page=15
+
+In the published version the relevant chain is Proposition 2.11(b)–(c)
+(p. 14), Theorem 2.16 and Remark 2.17 (p. 15), Corollary 2.19 (p. 16)
+and Propositions 2.23 and 2.26 (pp. 17–18). Theorem 2.16 identifies local acyclicity
+with dualisability for bounded constructible complexes of finite Tor
+dimension on separated schemes of finite type over a Noetherian base.
+The coefficient ring is Noetherian and killed by an integer invertible
+on the base. Under these hypotheses one can equivalently use universal
+local acyclicity. Over an Artinian base the finite Tor and constructibility
+conditions suffice. Proposition 2.23 sends a dualisable pair (Z,L) by a
+proper map h to the dualisable pair (W,Rh_*L). Proposition 2.11(c)
+recovers local acyclicity for a bounded below complex.
+
+Here X is the complement of the finite set S in the affine line over
+the finite field. Work over a finite extension E of Q_ell defining the
+input lisse sheaves, with ell different from the characteristic, O its
+ring of integers and pi a uniformizer. For a continuous representation
+of the arithmetic fundamental group on a finite dimensional E-space,
+the image is compact. The sum of all its translates of a lattice lies
+between that lattice and a bounded dilation, so is again a lattice and
+is stable. Take the two lattices separately. Reduce modulo pi^n, tensor
+and extend by zero on the compactification Z = X times P^1. This has
+finite free or zero stalks over O/pi^n, hence has finite Tor dimension.
+All schemes in this application are separated of finite type.
+
+For a fixed singular section y=s the singular factor is the extension
+by zero of a fixed curve sheaf. At y=x use x-y instead, and at infinity
+use 1/(x-y). The coordinate changes are over X. The deleted sections
+do not meet on this base. At infinity the old factor extends lisse by the
+new-centre hypothesis. Thus in each chart the singular factor is the
+pullback of a fixed constructible curve sheaf over the field. Corollary
+2.19 and Theorem 2.16 give universal local acyclicity over that field,
+which persists after product with X by 2.26 and Remark 2.17. At finite coefficients the lisse
+free factor becomes constant on an étale neighbourhood. Tensoring there
+takes a finite direct sum. The local acyclicity tests use strict local
+schemes, so this étale-local argument also covers the lisse interior.
+No assertion is made across a collision above S.
+
+The projection Z -> X is proper. Apply Theorem 2.16 on Z, Proposition
+2.23 and Proposition 2.11(c) on X. For the identity of X the local
+acyclicity maps are precisely the specialization isomorphisms on the
+stalk complexes. The cohomology sheaves are constructible with finite
+stalks by Weil II 1.1.2. The local section and constructible support
+argument in local:four makes them locally constant. SGA 4 XII 5.1(iii)
+and 5.2 identify stalk cohomology with the geometric fibre calculation
+using the proper compactification. See S03, S04P and S04d.
+
+Passage to characteristic zero must take account of torsion. The maps
+between the finite cohomology sheaves commute with specialization.
+At a fixed geometric base point the inverse systems of these finite
+modules are Mittag-Leffler, so the inverse-limit cohomology has no
+derived-limit correction. For the finite generation and compatibility argument see local:four.
+For reduction from level m to n, apply the second part of 2.11(b) over
+X with auxiliary scheme X, identity pullback and constant module O/pi^n.
+Proposition 2.23 applies to the proper image of the dual. The extension
+by zero of the lattice reduced modulo pi^m has flat stalks. No flatness
+of O/pi^n over O/pi^m is needed. See also Weil II 1.1.2(c).
+The compatible perfect complexes at one point lift to
+a finite free complex C over O. The maps between the torsion terms
+in the reduction sequence for H^i(C) multiply by pi^(m-n) from level
+m to n. Consequently the eventual image at n is H^i(C)/pi^n, even
+when degree i+1 has torsion. These images carry the finite monodromy
+actions and their limit carries a continuous action. Invert pi last.
+The duality argument excluding a nonzero map to the irreducible target
+in local.tex is over characteristic zero. The normalization is a constant
+twist after this step. It does not enter the geometric inertia argument.
+
+S04e   Euler characteristic from traces on curves
+
+For every r ≥ 1, sum over the field of p^r elements. In the product of
+the two trace sums let x = y + v. On X only degree one survives in the
+fibre formula. Retain the finitely many other fibres individually.
+Katz gives the geometric Frobenius trace formula on each curve over
+every such extension. The product of the sums gives pairwise products
+of eigenvalues, with the corresponding signs. Group equal nonzero bases.
+The powers r = 1 through the number of distinct bases give an invertible
+Vandermonde system. The coefficient of each base vanishes in the
+difference. Replacing each power by one now gives the Euler identity
+in local:four. This argument needs no separate product theorem.
+
+S07c   Conductor reduction with repeated prime powers
+
+For n = product p^a use the Chinese remainder decomposition of its unit
+group. Each character splits uniquely by restriction to the factors.
+For one factor choose the smallest 0 <= b <= a such that the character
+is trivial on the kernel of reduction to units modulo p^b, taking the
+target for b=0 to be trivial. Reduction is onto, so the character factors
+uniquely through this quotient and its factor is primitive by minimality.
+The product of these minimal prime powers is the conductor, with a
+unique inducing primitive character. No cyclicity assumption at 2 is
+needed. Away from units the induced value is the primitive value times
+the indicator of coprimality with n, expressible as the sum of mu(l)
+over l dividing both the argument and n. This also holds for conductor
+one. When the argument is a product quotient, impose the masks on both
+original integers. Reducing the fraction first can lose a common factor.
+For the conductor split across Gd and r_0 use their coprimality. This
+does not imply coprimality of f and r_0 in n=f r_0. At a fixed conductor
+the induced lift to a specified multiple is unique. Inverting a redundant
+mask costs no additional main term because the primitive value already
+vanishes at primes dividing that conductor.
+
+C08   Direct correlation in H5/dualhat.hpp, Work::make
+
+Each real component sums at most 400 products of one phase component
+and two profile centres. Exact grid values have magnitude below 12 by
+the knot bound and convexity. Each stored centre differs by at most
+eta=10^(-16) under the input ball assertions. Put u=2^(-64) and
+gamma(n)=nu/(1-nu) for round-to-nearest long double with 64 significand
+bits, with no contraction, reassociation or overflow. Along one path
+there are two multiplies and at most 400 additions. Relative to the
+sum of the phase magnitude bounds, the coefficient for the two centre
+perturbations and arithmetic is bounded by
+  24 eta + eta^2 + (12+eta)^2 gamma(402).
+The phase perturbations separately cost at most (12+eta)^2 times the
+sum of the two coordinate radii. The stored p.up() dominates either
+centre modulus by the componentwise inflated formula in hat35ball.hpp.
+The nonnegative r and mag sums and their final multipliers can round
+down. Allow 420 rounding steps on each path including constant conversion.
+The two displayed coefficients fit 10^(-14) and 150 respectively even
+after multiplying these allowances by 1-gamma(420). The absolute
+10^(-25) covers underflow in these short sums with ample slack. The
+exact rational comparisons are in audit/check_marked.py. This calculation
+does not prove the input radii, transform errors or the subsequent
+contractions. The first replay checks each scheduled cell and frequency
+product in its own worker, before and after execution. The second
+regeneration tests equality of the actual cell inputs to the contraction.

@@ -1,0 +1,102 @@
+\documentclass[11pt,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs,enumitem}
+\usepackage[a4paper,textwidth=158mm,textheight=243mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,63,96}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={Prime gaps of at most 158}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+
+\newtheorem{example}[theorem]{Example}
+\title[Prime gaps of at most 158 \enspace / \enspace Manuscript for review]{Prime gaps of at most 158}
+\date{}
+\thanks{Proposed proof for review. The rational large sieve is proved in Appendix~\ref{rat:appendix}}
+\begin{document}
+\begin{abstract}
+We propose an unconditional proof that infinitely many consecutive
+prime gaps are at most $158$. We use $35$ shifts. The key choice is to give
+a prime hit a signed score and to bound the score of a single hit by
+a different, nonnegative expression. A sum of squares allows us to
+improve this bound using divisors from pairs of shifts. The additional
+multiplier appears only in the ordinary sum. To estimate the signed score
+we split the divisor ranges, replace the prime indicator on disjoint
+ranges by explicit tests on factorizations, and sum the resulting
+costs over nested intervals. Appendices A--C give the finite
+data for the comparison. In Appendix D we prove the hybrid
+large sieve for reduced fractions used in the ternary estimate,
+following the method of M.~P.~Young.
+\end{abstract}
+\maketitle
+\markboth{Prime gaps of at most 158 \enspace / \enspace Manuscript for review}{Prime gaps of at most 158 \enspace / \enspace Manuscript for review}
+\tableofcontents
+\bigskip
+\begin{quote}\small
+\noindent\textbf{A first reading.}
+Start with the pointwise identity \eqref{intro:square}. To see
+where the advantage comes from, compare the bound for the
+prime sum in \eqref{comparison:hits} with the gain on ordinary
+integers in Proposition~\ref{marked:bound}. Section~\ref{end}
+shows how much of that gain survives the restrictions needed
+for arithmetic progressions. Proposition~\ref{arithmetic:law}
+gives the distribution law up to $P_0$. For larger moduli,
+\S\S\ref{signed:section}--\ref{costs:main} supply the signed
+replacements and the bound on the exterior square.
+The numerical bounds used at
+the end are collected in Propositions~\ref{unmarked:bound},
+\ref{slabs:bounds}, \ref{virtual:bounds} and~\ref{marked:bound}.
+\end{quote}
+\clearpage
+\input{opening}
+\input{specification}
+\input{chapters/arithmetic}
+\input{chapters/local}
+\input{chapters/bilinear}
+\input{chapters/smooth}
+\input{chapters/hybrid}
+\input{chapters/ternary}
+\input{chapters/signed}
+\input{chapters/costs}
+\input{chapters/comparison}
+\input{chapters/prices}
+\input{chapters/probes}
+\input{chapters/kernel}
+\input{chapters/unmarked}
+\input{chapters/slabs}
+\input{chapters/virtual}
+\input{chapters/marked}
+\input{conclusion}
+\medskip
+\noindent\textbf{AI usage.}
+GPT-6.3 Astra produced the proposed argument, manuscript and
+computations. Codex assisted with revisions and verification,
+including the proof in Appendix~\ref{rat:appendix}.
+Elliot Glazer directed the project and claims no mathematical
+credit. GPT-6.3 Astra (same family) and Claude Fable 5.2
+commented on earlier drafts. These model checks do not constitute
+human expert review.
+\input{references}
+\clearpage
+\appendix
+\input{chapters/data}
+\clearpage
+\input{chapters/rational-1}
+\input{chapters/rational-2}
+\input{chapters/rational-3}
+\input{chapters/rational-4}
+\input{chapters/rational-5}
+\input{chapters/rational-6}
+\input{chapters/rational-7}
+\input{chapters/rational-8}
+\input{chapters/rational-9}
+\end{document}

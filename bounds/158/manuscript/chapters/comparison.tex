@@ -1,0 +1,277 @@
+\section{The mixed comparison on the prime sum}\label{comparison:main}
+
+We want a lower bound for a mixed sum in which one factor has
+longer support than the other. Near the origin the prime law gives
+the answer. Farther out, a signed identity replaces the prime by a
+factorization test on the \emph{same} integers. Completing squares
+then charges the two factors separately. There are two useful
+choices in this procedure. We may divide a mixed term between
+different identities, and we may use different squares for different
+initial intervals of the longer factor.
+
+\subsection{Which identities apply}\label{comparison:rows}
+All arrays in this comparison are real. Use the direct sum over
+the $35$ possible detected sites. At finite
+$x$ put $g=E_xG$, $z=E_xZ$, where $G=F-B$ and $Z=U-C$ include the
+common restriction of \S\ref{intro:mask}. In each summand the
+harmonic arrays have $34$ coordinates. We use $M_x$ summed over
+the sites, with the normalization $C_0$ of the prime sum, and
+suppress $x$ on harmonic norms and inner products. In particular
+the discrepancy to be bounded is
+\[
+ \mathcal A(z,H)=M_x(P;z,H)-\langle z,H\rangle .
+\]
+Here $H$ denotes an exterior array, unrelated to the signed score
+in \S\ref{intro}. At a prime
+the exact erasure identity identifies the two physical amplitudes
+with $A_{34}(g)$ and $A_{34}(z)$ in the relevant summand. This
+step uses the mask before erasing a coordinate.
+
+The supports of $z,g$ satisfy the inner and exterior conditions,
+respectively. By Proposition~\ref{arithmetic:law} the discrepancy
+on a rectangle is $o(1)$ when its upper labels sum to at most
+$P_0=.525858$. In particular $2X=.525840<P_0$, so for every
+bounded rough label $v$ of the inner law and the inner arrays here,
+\begin{equation}\label{comparison:inner}
+ M_x(v;z_1,z_2)=\Lambda(v)\langle z_1,z_2\rangle+o(1).
+\end{equation}
+We use harmonic convergence for the products of erasures as well
+as for ordinary restrictions. All the subdivisions and scalar
+coefficients below are fixed independently of $x$.
+
+Use shells of retained total $[(j-1)h,jh)$, with $Y$ included
+in the last shell, $h=Y/3477$ and $Y=.286600$. Their upper labels
+are $jh$. The support of $U$ ends at $.262231135502821<X'=3189h<X$, so $z$
+lies in shells $1$ through $3189$. Since
+$\lfloor P_0/h\rfloor=6379=3189+3190$, the first $3190$
+exterior shells are free against all of $z$. Every later exterior
+shell is disjoint in harmonic coordinates from every inner shell.
+
+Fix an initial interval $3191,\ldots,j$ of these later shells,
+called a prefix, and take $H$ supported there with the exterior
+conditions. For an inner shell $r$ take the first row whose level
+is at least $(r+j)h$ in the ordered list
+\[
+ \mathrm P,\quad \mathrm S_1,\ldots,\mathrm S_{81},\quad
+ \mathrm C_1,\ldots,\mathrm C_5,\quad \mathrm{end}.
+\]
+Use the lower endpoints of the bands in \S\ref{spec:rows} and
+level $1$ for $\mathrm{end}$. For instance, at $j=3192$ the
+last two inner shells, if occupied, use $\mathrm S_1$ and
+$\mathrm S_2$ respectively. At $j=3477$ an inner shell with
+$r>6566-3477=3089$ requires the terminal row.
+The group assigned to $\mathrm P$
+costs $o(1)$ in $\mathcal A$. Write $z_i$ for the restriction to
+the group assigned to any other row $i$, and $T=z_{\rm end}$.
+An empty group gives the zero array. The supports of the $z_i$
+are pairwise disjoint. For each of these groups let
+\[
+ u_{\mathrm S_i}=24\mathbf 1_{S_i},\qquad
+ u_{\mathrm C_i}=\text{the residual in \eqref{signed:laterform}
+ on row $\mathrm C_i$},\qquad u_{\rm end}=P .
+\]
+By \eqref{signed:fiveform} and \eqref{signed:laterform}, throughout
+the prefix we have
+\begin{equation}\label{comparison:mixed}
+ M_x(u_i;z_i,H)=M_x(P;z_i,H)+o(1)=\mathcal A(z_i,H)+o(1).
+\end{equation}
+The terminal equality uses the definition of its label and
+disjointness. It needs no distribution result at level $1$.
+Moreover \emph{each} $\mathrm S_i$ group can instead use
+$u_{\mathrm C_1}$ in \eqref{comparison:mixed}, since its upper
+label sum is at most $.532481<.532888$.
+
+\subsection{Dividing the mixed terms}\label{comparison:squares}
+Choose nonnegative shares $w_1,\ldots,w_{81},w_*$ of sum one
+with $w_{81}w_*>0$. They may vary with the prefix. Use the annular
+bounds $A_l$ and the ordinary costs $J_l$ of
+\eqref{costs:M} and \eqref{costs:J}. Set
+\begin{equation}\label{comparison:annuli}
+ K_S=\sum_{j'=1}^{81}\frac{24w_{j'}}{J_{j'}}\mathbf1_{S_{j'}},
+ \quad v_l=\sum_{j'\ge l}\frac{w_{j'}}{J_{j'}},
+ \quad c_i=\sum_{l=1}^i\frac{A_l}{v_l},
+ \qquad 1\le i,l\le81 ,
+\end{equation}
+where the $j'$ sums run over $\mathrm S$ rows. On
+$S_l\setminus S_{l-1}$ the value of $K_S$ is $24v_l$, taking
+$S_0=\varnothing$. Thus
+$\Lambda((24\mathbf1_{S_i})^2/K_S)\le c_i$.
+On the exterior, $K_S$ costs at most $(1-w_*)\|H\|^2+o(1)$.
+
+For the other family write the lower weight in
+\eqref{costs:Kzero} as
+\[
+ K_0=\sum_m \lambda_m k_m,\qquad
+ K_P=K_0(\varnothing)=\sum_m\lambda_m s_m,\qquad
+ s_m=k_m(\varnothing).
+\]
+Here $\varnothing$ denotes the prime atom. The $\lambda_m$ are
+the normalized component weights including the dilution by $124/125$
+and the additional component of weight $1/125$. Each $k_m$ is the
+individual bin lower bound before weighting, extended by zero off
+the set in \eqref{costs:Kzero}. In particular $s_m$ is the radius
+for an unmarked component and zero for every marked one.
+For any allowed exterior array $H'$ in \eqref{costs:domain},
+\begin{equation}\label{comparison:component}
+ M_x(k_m;H',H')\le \|H'\|^2+o(1).
+\end{equation}
+Indeed the individual lower bound is at most the limiting
+nonnegative response of that component. By \eqref{costs:response}
+the corresponding physical square dominates this bound up to a
+uniform additive $o(1)$ on the stated rough set. The mass of
+that set against the square of $H'$ is bounded by the positive floor in
+\eqref{costs:K}. Thus the integrated error is $o(1)$, and
+\eqref{costs:lift} gives \eqref{comparison:component}.
+
+Choose $0\le\alpha_i\le1$ for each $\mathrm S_i$ group.
+Use two lists of labels $a_i,b_i$ with the same row index as $z_i$,
+given by
+\[
+ (a_i,b_i)=
+ \begin{cases}
+ (\alpha_l u_{\mathrm S_l},(1-\alpha_l)u_{\mathrm C_1})
+       &i=\mathrm S_l,\\
+ (0,u_i)&i=\mathrm C_l\ \text{or }\mathrm{end}.
+ \end{cases}
+\]
+In the second family allocate $b_i$ among the components by
+$b_{im}=b_i\lambda_m k_m/K_0$. At each integer and each detected
+site put $U_i=A_{34}(z_i)$, and use the nonnegative sum
+\begin{equation}\label{comparison:pointwise}
+ \left|\frac{\sum_i a_i U_i}{\sqrt{K_S}}+\sqrt{K_S}A_{34}(H)\right|^2
+ +\sum_m\left|
+ \frac{\sum_i b_{im}U_i}{\sqrt{w_*\lambda_m k_m}}
+ +\sqrt{w_*\lambda_m k_m}\,A_{34}(H-\tau_m T)
+ \right|^2 .
+\end{equation}
+The parameters $\tau_m$ are real. Every quotient is zero where its
+denominator vanishes. The corresponding numerator vanishes there,
+by the nesting of the $S_l$ and the floor of $K_0$ on the supports
+of the second family. Multiply by $\psi(n/x)/C_0$ and sum over the
+progression and sites.
+
+\smallskip
+\noindent\emph{The inner squares.}
+Pointwise on the integers,
+\[
+ \sum_m\frac{b_{im}b_{i'm}}{w_*\lambda_m k_m}
+       =\frac{b_i b_{i'}}{w_*K_0}.
+\]
+For each fixed prefix, on the respective supports we have
+$K_0\ge .0699/125$ and $K_S\ge24w_{81}/J_{81}>0$. Hence the
+quotient labels after summing over $m$ are bounded. To apply the
+inner law, separate the prime and discard repetitions as in
+Proposition~\ref{arithmetic:law}. Order the distinct factors in
+slots, dividing a symmetric ordered sum by the factorial of the
+number of slots. There are at most $14$, since $15(.0699)>1$.
+Refine simultaneously by the $1/200$ bins, order tests and all
+affine subset flags in the labels. The quotients are constant
+on each piece. The bound \eqref{arithmetic:strip} applies to
+each varying wall in this finite list, even when the closed bin
+meets the simplex only on a proper face. No division by the
+volume of a bin occurs.
+Consequently \eqref{comparison:inner} applies, and different
+inner groups give $o(1)$ by disjointness. Write $d_l$ for the
+five upper prices $d_{\mathrm C_l}$ of \eqref{costs:full}. The
+coefficient of $\|z_{\mathrm S_i}\|^2$ is at most
+\[
+ \alpha_i^2 c_i+(1-\alpha_i)^2 d_1/w_* .
+\]
+For $\mathrm C_i$ it is at most $d_i/w_*$. For $T$ it is
+$1/(w_*K_P)$, using the exact prime value before rounding.
+
+\smallskip
+\noindent\emph{The exterior squares.}
+The retained total on $H$ is at least $3190h>.236980$.
+If $T$ is nonzero its upper shell label exceeds
+$.541220-jh\ge .254620$, hence its retained total exceeds
+$.254620-h>.236980$. The inner support also meets the exterior
+conditions there. Thus both $H$ and $T$ satisfy \eqref{costs:domain},
+and the same holds for their linear combinations. By
+\eqref{comparison:component}, the exterior cost is at most
+\begin{equation}\label{comparison:outer}
+ \begin{aligned}
+ &(1-w_*)\|H\|^2+w_*\sum_m\lambda_m\|H-\tau_m T\|^2+o(1)\\
+ &\qquad=\|H\|^2+w_*\sum_m\lambda_m\tau_m^2\|T\|^2+o(1).
+ \end{aligned}
+\end{equation}
+The equality uses $\langle H,T\rangle=0$.
+
+\smallskip
+\noindent\emph{The mixed terms.}
+Since $\sum_m b_{im}=b_i$, the terms with $H$ restore
+$2\mathcal A(z,H)+o(1)$ by \eqref{comparison:mixed}. This is
+where it matters that each fraction of an $\mathrm S_i$ term
+has its own signed identity. For the correction with $T$ apply
+\eqref{comparison:inner} to $b_{im}$. Only the terminal group
+survives, where $b_{\mathrm{end},m}$ has prime value
+$\lambda_m s_m/K_P$. The correction is therefore
+\[
+ -2\sum_m\tau_m\frac{\lambda_m s_m}{K_P}\|T\|^2+o(1).
+\]
+Combining with \eqref{comparison:outer} gives the minimizing
+choice $\tau_m=s_m/(w_*K_P)$. The resulting terminal numerator is
+\begin{equation}\label{comparison:terminal}
+ d_{\rm sep}=\frac{1}{K_P}
+       -\frac{\sum_m\lambda_m s_m^2}{K_P^2}.
+\end{equation}
+This accounts for the entire deduction from the prime atom.
+In particular no further unit is subtracted.
+
+Taking $\alpha_i=d_1/(d_1+w_*c_i)$ minimizes the displayed
+two-family cost. Nonnegativity of \eqref{comparison:pointwise}
+now proves
+\begin{equation}\label{comparison:prefix}
+ 2\mathcal A(z,H)\ge-\|H\|^2-\sum_i V_i\|z_i\|^2+o(1),
+ \quad
+ \begin{cases}
+ V_{\mathrm S_i}=(1/c_i+w_*/d_1)^{-1},\\
+ V_{\mathrm C_i}=d_i/w_*,\\
+ V_{\rm end}=d_{\rm sep}/w_* .
+ \end{cases}
+\end{equation}
+These are scalar costs for this prefix. In particular they do
+not multiply a physical weight on the original integers.
+
+\subsection{Restoring each exterior shell once}\label{comparison:prefixes}
+Partition the paid shells into consecutive blocks with ends
+$j_b$, $j_0=3190$, $j_s=3477$. Take $q=0$ on the free shells and
+$q=Q_b$ on block $b$, where $0<Q_1<\cdots<Q_s$. Set
+\[
+ \rho_b=Q_b^{-1}-Q_{b+1}^{-1},\quad Q_{s+1}^{-1}=0,\qquad
+ H_b=\mathbf1_{\{3191,\ldots,j_b\}}qg .
+\]
+The indicator refers to shell indices. For a shell in block $a$
+the sum of the $\rho_b$ over prefixes containing it is $1/Q_a$.
+Hence, by disjoint supports of the blocks,
+\[
+ \sum_b\rho_b H_b=\mathbf1_{\rm paid}g,\qquad
+ \sum_b\rho_b\|H_b\|^2=\|\sqrt q\,g\|^2 .
+\]
+For each inner shell $r$, let $D_r$ be the sum of $\rho_b V_i$
+over the prefixes that charge $r$, using in each case the assigned
+row and that prefix's own shares. With $D_r=0$ for an empty sum,
+\eqref{comparison:prefix} and the free prime law give
+\begin{equation}\label{comparison:telescope}
+ 2\mathcal A(z,g)\ge-\sum_{r=1}^{3189}D_r\|z|_r\|^2
+                           -\|\sqrt q\,g\|^2+o(1).
+\end{equation}
+Here $z|_r$ denotes restriction to one shell. There are finitely
+many inequalities with fixed coefficients, so their errors still
+tend to zero.
+
+Choose $0<p_r\le(1+D_r)^{-1}$ through shell $3189$ and $p_r=0$
+afterwards. Subtracting the inner prime square
+$M_x(P;z,z)=\|z\|^2+o(1)$ and passing to the harmonic limits yields
+\begin{align}
+ &\liminf_{x\to\infty}
+  \bigl(2M_x(P;E_xG,E_xZ)-M_x(P;E_xZ,E_xZ)\bigr)
+       \notag\\
+ &\hspace{12mm}\ge
+ \mathcal P(G,Z)
+ =2\langle EG,EZ\rangle-\|\sqrt q\,EG\|^2-\|EZ/\sqrt p\|^2 .
+ \label{comparison:hits}
+\end{align}
+This is the comparison in \eqref{intro:trade}. The quotient is
+zero off the support of $p$. The same masked inner amplitude $Z$
+occurs in the mixed term and the subtracted prime square.

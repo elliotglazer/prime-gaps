@@ -1,0 +1,887 @@
+PG158  Proposed second edition  Local verification
+
+Independent runs on two clean copies of all inputs. Temporary directory names
+and process identifiers are normalized. The compiler and font diagnostics
+and the two deliberate aborts of the arithmetic controls are retained.
+
+bash scripts/paper.sh
+=====================
+Python 3.12.3
+Tectonic 0.17.0
+2.5.5 1.18.1 2.2 1.14.0
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Running xdvipdfmx ...
+note: Writing `SCRATCH/run/edition.RUN/rebuild/main.log` (19.3046875 KiB)
+note: Writing `SCRATCH/run/edition.RUN/rebuild/main.pdf` (1009.1923828125 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+All pages match on extracting text 146
+Pages 146
+Z 109 11315
+All five signed tables & mixture exact
+382 profile records exact
+W 837 86962
+282 blocks and 23124 shares exact
+sha256 3bab6257e5770a7263170ec5f84d1931275147f61c37a8f4ad4fba0a3f881a26
+short pages []
+page bounds []
+Printed alphabet, widths, repetitions, key powers, ceilings and price scales checked
+81 thresholds and all 3477 pairs verified from extracted PDF.
+Pages 146
+Z 109 11315
+All five signed tables & mixture exact
+382 profile records exact
+W 837 86962
+282 blocks and 23124 shares exact
+sha256 561d52b62bc103ced6d68a5c5fa864ede246490b07cf4a021f974b2990c4a200
+short pages []
+page bounds []
+Printed alphabet, widths, repetitions, key powers, ceilings and price scales checked
+81 thresholds and all 3477 pairs verified from extracted PDF.
+All 146 pages match at 144 dpi in RGB, 774 internal link destinations valid
+Checked (4.4) with d=b'-b in 35320 cases including 32004 nonlinear changes
+Reversing the denominator alone failed in every tested case
+All 382 profile rows match in both versions
+All 21 TeX blocks and 1328 printed rows match the canonical records
+282 increasing end/Q pairs, 23124 shares, positive final two weights per record
+Rejected 8 malformed stream edits and 5 invalid schedule changes
+35 shifts and missing residues, both square identities verified
+S74 direct (Fraction(-535, 2), Fraction(-541, 1))
+direct failures [74, 75, 76, 77, 78, 79, 80, 81] last hybrid margins (Fraction(4157, 2), Fraction(455425, 4))
+Dp,Dq [(2588, 1499895016), (3477, 1215277778)]
+ppm -8866.264321177 9609.832750028861 487.38502 256.18340885186154
+Hybrid unit-mask counterexamples if omitted 14292
+Bilinear minima [93024, 114227, 59, 29083, 73280, 1, 5966, 17185]
+Polygon endpoints (67067, 1227051379, 1199865840)
+Laplace identities and negative controls 364
+Verified 10 calculation input digests
+row margins {'b-D': 1, 'b-ordinary': 1515, 'short': Fraction(145419, 5), 'Z': 114227, 'comp': 73280, 'last': 1, 'diagonal': Fraction(59, 5), 'two periods': 5966, 'T1': 4, 'L': 5248, 'ordinary L': 56295, 'exceptional L': 2049, 'J112a': Fraction(4157, 2), 'J112b': Fraction(455425, 4), 'late': 437, 'v08': 532}
+all 3477 prefix prices dominate exact envelope, terminal 2.7001720480536116
+All 81 optimized thresholds match specification.tex
+Density 3300 applied to all 81 annuli. All 3477 price pairs passed.
+0 7 0.007 0.2261808663954926
+7 15 0.005888856645583931 0.2069832263162664
+15 25 0.0048332588978728976 0.1873157550797656
+25 331 0.003775734126144954 0.16600261782381
+ppm 0.018947116630001627
+ppm 0.004736779157500407
+Small cut 0.018947617380566877 ppm below 1/50
+Small cut 0.004736904345141719 ppm below 1/200
+C 86 44 54 boxes 2990 upper 550808538222859167
+C 87 42 52 boxes 4607 upper 625344697068963665
+C 88 40 48 boxes 7480 upper 803723422765155538
+C 90 37 0 boxes 21963 upper 1065134067272878168
+C 93 32 0 boxes 168233 upper 1335845685298959493
+Full and corrected terminal 3727180159415918365 2700172048053611395
+note: using only cached resource files
+note: using only cached resource files
+note: using only cached resource files
+note: Running TeX ...
+note: Running TeX ...
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)Fontconfig error: Cannot load default config file: No such file: (null)
+Fontconfig error: Cannot load default config file: No such file: (null)
+
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.197265625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Writing `main.pdf` (1009.1904296875 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Writing `main.pdf` (1009.1923828125 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: using only cached resource files
+note: Running TeX ...
+note: using only cached resource files
+note: using only cached resource files
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Running TeX ...
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.aux" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.aux" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.197265625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Writing `main.pdf` (1009.1767578125 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: using only cached resource files
+note: using only cached resource files
+note: Running TeX ...
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Writing `main.pdf` (1009.19140625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: using only cached resource files
+note: Running xdvipdfmx ...
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Writing `main.pdf` (1009.19140625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Rerunning TeX because "main.aux" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.aux" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.19140625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.1923828125 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: using only cached resource files
+note: Running TeX ...
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: using only cached resource files
+note: Running TeX ...
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.aux" changed ...
+note: Rerunning TeX because "main.aux" changed ...
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.1923828125 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: using only cached resource files
+note: Running TeX ...
+note: Rerunning TeX because "main.toc" changed ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.aux" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.aux" changed ...
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.19140625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Running xdvipdfmx ...
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Writing `main.pdf` (1009.193359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Rerunning TeX because "main.aux" changed ...
+note: Rerunning TeX because "main.aux" changed ...
+note: Running xdvipdfmx ...
+note: using only cached resource files
+note: Running TeX ...
+note: Writing `main.pdf` (1009.19140625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: using only cached resource files
+note: Running TeX ...
+note: Rerunning TeX because "main.toc" changed ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Running xdvipdfmx ...
+note: using only cached resource files
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: using only cached resource files
+note: Running TeX ...
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.aux" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.aux" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.189453125 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: using only cached resource files
+note: using only cached resource files
+note: Running TeX ...
+note: Running TeX ...
+note: Running xdvipdfmx ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Writing `main.pdf` (1009.1962890625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.aux" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.aux" changed ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: using only cached resource files
+note: Writing `main.pdf` (1009.189453125 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Writing `main.pdf` (1009.193359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: using only cached resource files
+note: Running xdvipdfmx ...
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Writing `main.pdf` (1009.19140625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: using only cached resource files
+note: Writing `main.pdf` (1009.1923828125 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Writing `main.pdf` (1009.197265625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: using only cached resource files
+note: Running xdvipdfmx ...
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Writing `main.pdf` (1009.197265625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: using only cached resource files
+note: Running TeX ...
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Running xdvipdfmx ...
+note: using only cached resource files
+note: Running TeX ...
+note: using only cached resource files
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Writing `main.pdf` (1009.1923828125 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Writing `main.pdf` (1009.1884765625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Writing `main.pdf` (1009.19140625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Running xdvipdfmx ...
+note: using only cached resource files
+note: using only cached resource files
+note: Running TeX ...
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Writing `main.pdf` (1009.193359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.19140625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: using only cached resource files
+note: Rerunning TeX because "main.toc" changed ...
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Running xdvipdfmx ...
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.out" changed ...
+note: Writing `main.pdf` (1009.1923828125 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Running xdvipdfmx ...
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.1982421875 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Writing `main.pdf` (1009.1943359375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.toc" changed ...
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.toc" changed ...
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.toc" changed ...
+note: Running xdvipdfmx ...
+note: Rerunning TeX because "main.out" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Writing `main.pdf` (1009.19140625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Rerunning TeX because "main.out" changed ...
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.19140625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.19140625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+note: using only cached resource files
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: Rerunning TeX because "main.toc" changed ...
+note: Rerunning TeX because "main.toc" changed ...
+note: Running xdvipdfmx ...
+note: Writing `main.pdf` (1009.234375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
+Positive control passed
+Rejected mutation at y[base]-y[i]
+Rejected mutation at y[base]-y[i]
+Rejected mutation at plain.count(rule)
+Rejected mutation at len(hits)==count
+Rejected mutation at len(hits)==count
+Rejected mutation at y[base]-y[i]
+Rejected mutation at and val(m)%65521
+Rejected mutation at assert int(num)==j
+Rejected mutation at and val(m)%65521
+Rejected mutation at assert int(num)==j
+Rejected mutation at assert parts==
+Rejected mutation at assert (sum(P),sum(Q))
+Rejected mutation at assert parts==
+Rejected mutation at assert int(total)
+Rejected mutation at assert kp==
+Rejected mutation at assert (num,div,small,div2)
+Rejected mutation at assert len(matches)
+Rejected mutation at assert constants==
+Rejected mutation at assert constants==
+Rejected mutation at assert shells==
+Rejected mutation at assert shells==
+Rejected mutation at assert shells==
+Rejected mutation at assert P==
+Rejected mutation at assert start==
+Rejected mutation at assert start==
+Rejected mutation at assert example==
+Rejected mutation at assert example==
+Rejected mutation at assert int(row[5])
+Rejected mutation at assert row[6]
+Rejected mutation at assert 2*int(row[6])
+Rejected mutation at assert len(hits)
+Rejected mutation at assert m[1]
+Rejected mutation at assert m[1]
+Rejected mutation at assert m[1]
+Rejected mutation at assert m[1]
+Rejected mutation at assert m[1]
+Rejected mutation at assert m[1]
+Rejected mutation at assert all(1<baseline
+Rejected mutation at assert m[1]
+Rejected mutation at assert levels==
+Rejected mutation at assert fields(
+Rejected mutation at assert re.findall(
+Rejected mutation at assert cursor==len(data)
+Rejected mutation at assert (base[
+Rejected mutation at assert table(
+Rejected mutation at assert table(
+Rejected mutation at assert mixture==
+Rejected mutation at assert radii==
+Rejected mutation at assert len(price_radii)
+Rejected mutation at assert len(printed)
+Rejected mutation at assert header==
+Rejected mutation at assert header==
+Rejected mutation at assert header==
+Rejected mutation at assert (src/'J3/lower/lean/hat35.dat')
+Rejected mutation at assert (src/'J3/lower/lean/hat35.dat')
+Rejected mutation at assert (src/'J3/lower/lean/hat35.dat')
+Rejected mutation at assert C==json.loads
+Rejected mutation at assert [[p,q]
+exact signed law cancellations {14: 153}
+row margins {'b-D': 1, 'b-ordinary': 1515, 'short': Fraction(145419, 5), 'Z': 114227, 'comp': 73280, 'last': 1, 'diagonal': Fraction(59, 5), 'two periods': 5966, 'T1': 4, 'L': 5248, 'ordinary L': 56295, 'exceptional L': 2049, 'J112a': Fraction(4157, 2), 'J112b': Fraction(455425, 4), 'late': 437, 'v08': 532}
+all 3477 prefix prices dominate exact envelope, terminal 2.7001720480536116
+Two-probe exact transform cancellations 14 exponential coefficients, including both delta lines
+row margins {'b-D': 1, 'b-ordinary': 1515, 'short': Fraction(145419, 5), 'Z': 114227, 'comp': 73280, 'last': 1, 'diagonal': Fraction(59, 5), 'two periods': 5966, 'T1': 4, 'L': 5248, 'ordinary L': 56295, 'exceptional L': 2049, 'J112a': Fraction(4157, 2), 'J112b': Fraction(455425, 4), 'late': 437, 'v08': 532}
+all 3477 prefix prices dominate exact envelope, terminal 2.7001720480536116
+All 81 optimized thresholds match specification.tex
+Density 3300 applied to all 81 annuli. All 3477 price pairs passed.
+0 7 0.007 0.2261808663954926
+7 15 0.005888856645583931 0.2069832263162664
+15 25 0.0048332588978728976 0.1873157550797656
+25 331 0.003775734126144954 0.16600261782381
+ppm 0.018947116630001627
+ppm 0.004736779157500407
+Small cut 0.018947617380566877 ppm below 1/50
+Small cut 0.004736904345141719 ppm below 1/200
+Trial constants, probe coefficients and 29 cut endpoints checked including H32 scale, shape, tags and cap, 17 mutations rejected
+All 382 profile rows match in both versions
+Z 109 rows 11315 digits SHA256 c03e5a0450e760f1a633354097149797553e3f5665ab58aa39ae9453088ea8b5
+W 837 rows 86962 digits SHA256 3239a35e6930eb5e247d8113e8c37edc507ca852d5167b8c9c4006151c10f8a5
+Both single-digit mutations were rejected
+Conductor detectors 91 local quotient and mask tests 1016
+Divisor switches 6881 shared-prime terms 1240 terms at nonintegral q 15167
+Residue identities 1508 diagonal 429 failed after dropping d 783
+Shared-prime Euler factors 2916
+Local D at 3 108 entries 1.790180836524724e-15 reversed 5.196152422706632
+Local D at 5 2000 entries 2.8267115440514558e-15 reversed 11.13516364411607
+Local D at 7 12348 entries 6.217248937900877e-15 reversed 15.87450786638755
+Local D at 11 133100 entries 3.2171190647067566e-14 reversed 29.277847649467844
+1 100000-2(A+8)-12                         min    93024 at S1,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11,S12,S13,S14,S15,S16,S17  == printed
+2 q- -(200000+8z0+12)                      min   114227 at C3  == printed
+3 min_i 5(99999-L_i)-(5*2^(i-1)-3)e        min       59 at P,S1,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11,S12,S13,S14,S15,S16,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S29,S30,S31,S32,S33,S34,S35,S36,S37,S38,S39,S40,S41,S42,S43,S44,S45,S46,S47,S48,S49,S50,S51,S52,S53,S54,S55,S56,S57,S58,S59,S60,S61,S62,S63,S64,S65,S66,S67,S68,S69,S70,S71,S72,S73,S74,S75,S76,S77,S78,S79,S80,S81,C1,C2,C3  == printed
+4 U- -4e                                   min    29083 at S1,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11,S12,S13,S14,S15,S16,S17  == printed
+5 q- -L1-L2-8e                             min    73280 at S1,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11,S12,S13,S14,S15,S16,S17  == printed
+6 L1+L2-4-8z0-2y0-12-8e                    min        1 at S18,S79  == printed
+7 early                                    min     5966 at S81  == printed
+8 late                                     min    17185 at C1  == printed
+D (a+2000000-4T-25)                        min   296501 at S1,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11,S12,S13,S14,S15,S16,S17  == printed
+E_r (4T-2000001)                           min   103431 at P  == printed
+U- >= L_i (min U- - max L)                 min     1316 at C3
+e                                          min     3918 at C3
+e range: (3918, 'C3') (17438, 'S9')
+rows with line 6 <= 3: [(1, 'S18'), (3, 'S47'), (2, 'S63'), (2, 'S67'), (1, 'S79')]
+rows with D <= 296510: [(296501, 'S1'), (296501, 'S2'), (296501, 'S3'), (296501, 'S4'), (296501, 'S5'), (296501, 'S6'), (296501, 'S7'), (296501, 'S8'), (296501, 'S9'), (296501, 'S10'), (296501, 'S11'), (296501, 'S12'), (296501, 'S13'), (296501, 'S14'), (296501, 'S15'), (296501, 'S16'), (296501, 'S17')]
+C4 D 300095 E_r 149879
+C5 D 300095 E_r 164879
+ALL PRINTED LOWER BOUNDS REPRODUCED
+Z digits 11315
+marked components 335 end position 11315 first ((49,), 10)
+terminal 1e18*d_end 3727180159415918365
+C1 keys 150 nonzero 107 ends at digit 685
+C1 lists incl. prime 2990 1e18*price 550808538222859167
+C2 keys 226 nonzero 139 ends at digit 1606
+C2 lists incl. prime 4607 1e18*price 625344697068963665
+C3 keys 197 nonzero 132 ends at digit 2463
+C3 lists incl. prime 7480 1e18*price 803723422765155538
+C4 keys 346 nonzero 242 ends at digit 4019
+C4 lists incl. prime 21963 1e18*price 1065134067272878168
+C5 keys 816 nonzero 728 ends at digit 8475
+C5 lists incl. prime 168233 1e18*price 1335845685298959493
+Exit status 0. The 130 staged inputs were unchanged.
+
+bash scripts/replay.sh
+======================
+Trial constants, probe coefficients and 29 cut endpoints checked including H32 scale, shape, tags and cap, 17 mutations rejected
+All 382 profile rows match in both versions
+Z 109 rows 11315 digits SHA256 c03e5a0450e760f1a633354097149797553e3f5665ab58aa39ae9453088ea8b5
+W 837 rows 86962 digits SHA256 3239a35e6930eb5e247d8113e8c37edc507ca852d5167b8c9c4006151c10f8a5
+Both single-digit mutations were rejected
+x86_64-linux-gnu
+  -march=                     		znver4
+Round to nearest 1 FLT_EVAL_METHOD 0
+double radix 2 digits 53 exponents -1021 to 1024 subnormal round trip 1
+long double radix 2 digits 64 exponents -16381 to 16384 subnormal round trip 1
+scripts/replay.sh: line 28:    PID Aborted                 (core dumped) "$probe/controls" rounding 2> "$probe/rounding.log"
+scripts/replay.sh: line 28:    PID Aborted                 (core dumped) "$probe/controls" norm below 2> "$probe/norm.log"
+Guard rejected downward rounding and a deficient norm
+17 202 384.938321497171 305.642703487027
+0 202 8.544441685983 3.512457010316
+400 Legendre samples and unscaled weights enclosed at true nodes
+five mass majorants and auxiliary integrals verified
+integrated local error given ellipse suprema 1.2642563403180227e-13
+ellipse shape and row majorants verified under the stated domains
+296 displacement cells, 9593 distinct cell/start cases, 6 short, ellipse domain inequalities verified
+series remainders, gamma and radix-2 allowances fit
+Executed source 8c6b4f88d12f22178839f53d5f1c802ce4aac20f2ca75d859b5aecf85c2cc55d hat.sh
+Executed source f90ec9ac570f8db82e25e9ea0c59cb28756f9c5199cfedb98a8bfc742c0410e5 run.sh
+Executed source 6de4ab3962e05635b37d1d89c3860585e68821d7ef27cf20084aae98d0740c0a lean.sh
+Executed source 80238bdd6b74b5fd1a3e6a5d278375cd3f3baf3879f3f6690cae68596bc90ff6 replay.sh
+Executed source 616e27ac18639aa341d86271a031dbc68b03ed1c0979a891237f1a1f0b0e68a5 measured.sh
+Executed source 653b17b22d30333457e08ce9e3ad0a959c67bf99d518c535282692e35ebed4ec bare35.py
+Executed source 604c69ecb9046a62c289f8cbcf1e0981d1b3736f708f2629753b4a3e6ec9c632 split_exact.py
+Executed source ebcf4d9eb4dcf35c3606921c30c4a101f09f157fd58d266d4952493910b0e165 mark35go.cpp
+Executed source 9e1783d0b30c0ddf16c065dc8437a0ede72845aba8eafa622f798c50c6d21770 mark35prod.cpp
+Executed source 760c67b4bfc57ad9a4afdb4638726259fea68cbcde8b0841af0e1d179c9cf2b3 mark35pair.cpp
+Executed source 84c9381e695b4d917123ea3ca6096849d8df42096f10f57034e57c1ebfec49f3 mark35freq.cpp
+level 1 0.21145733400488587 rep 1
+level 2 0.20820389367555905 rep 1
+level 3 0.20500499464714406 rep 1
+level 10 0.184122957992977 rep 1
+level 18 0.1633925451025902 rep 263
+exempt 1.001215143785475 max ppm 0.027360861582775377
+0 7 0.007 0.2261808663954926
+7 15 0.005888856645583931 0.2069832263162664
+15 25 0.0048332588978728976 0.1873157550797656
+25 331 0.003775734126144954 0.16600261782381
+ppm 0.018947116630001627
+ppm 0.004736779157500407
+SCRATCH/run/fp158.RUN/lean.RUN
+Executed source 1fef345390f14118a00d4448881ff508d96973071f52c381767f17d3bbce335c gapgatecert31.cpp
+Executed source 3f1a785245388402898e8f9412e9c81392ac631c64c7b9b896226bff57fcaf9f gap-vbase.hpp
+Executed source c3fd19d66ccd4066320669b26a345e0cc29add49003cc72ff2424fd4aa94568a gap-vcert.cpp
+Executed source aec279076cbe8dd6f9eed38c50a552a092431ec525d5b093fe0e4be9a61cb732 hat35base.cpp
+rows 87 [[532481, 428231, 428231, 0, 284693], [532888, 430000, 440000, 270000, 260000], [534040, 435000, 420000, 260000, 260000], [535192, 440000, 400000, 240000, 240000], [537470, 450000, 370000, 0, None], [541220, 465000, 320000, 0, None]] Counter({'mixed': 82, 'direct': 77, 'trace': 8, 'late': 3}) {'PD': (1, 525858), 'red': (5966, 532481), 'blue': (Fraction(58580, 3), 532481), 'L': (Fraction(5248, 1), 532888), 'L-3/4': (Fraction(2049, 1), 534040), 'L-pair': (Fraction(4471, 1), 534040), 'trace': (Fraction(4157, 2), 532481), 'one': (455425, 532481), 'dense': (437, 532888), 'fill1': (28027, 535192), 'fill2': (17185, 532888)}
+extremes 22903243421763 4212462200511746
+Gauss guards passed
+cells 3806 modes 250 261
+erase 0.19420131307963326 +/- 2.6459143e-12
+erase3 0.056143447958699333 +/- 2.3533344e-12
+erase 1.0713771216365602 +/- 6.2849394e-13
+erase3 0.3459099215635292 +/- 6.7247578e-13
+erase 0.51890957216558202 +/- 4.375332e-14
+erase3 0.27722759198822095 +/- 5.1870109e-14
+erase 0.019512782266430385 +/- 8.8473206e-17
+erase3 0.043247430295676286 +/- 1.364988e-16
+F2 0.99984195170547583 +/- 3.5197987e-09
+cross 2.0129943628007125 +/- 2.0935043e-09
+qF 0.0044325111210752423 +/- 6.966923e-11
+pU 1.0175859345153387 +/- 8.1546436e-10
+qint 0.1720149714204241 +/- 6.0817769e-15
+pint 0.32414917522215983 +/- 7.1292905e-15
+pre -0.0088660345411773546 +/- 6.4984366e-09
+n 574 c 297 top 1332.52078 457.863498 510.884961 867.699328
+v 7000 l1 0.92073853 var 1183.7487 freq 169 errTail 9.06346955e-20  0.00489157591+-4.2783097e-06  0.00281360107+-1.79677646e-06  0.000577921276+-1.46836336e-06  0.00116001624+-2.48726209e-06
+v 8500 l1 0.916653806 var 1167.20453 freq 167 errTail 5.64570806e-20  0.000248081375+-6.0882943e-07  0.000152836343+-2.74797908e-07  2.44361178e-05+-2.3276213e-07  5.9807562e-05+-4.21323067e-07
+v 10000 l1 0.914269958 var 1156.78831 freq 165 errTail 4.17816109e-20  0.000103132723+-7.44473601e-07  5.99331199e-05+-3.27581576e-07  1.34647452e-05+-2.75267369e-07  4.03356999e-05+-4.90615638e-07
+v 11500 l1 0.912772457 var 1149.75136 freq 164 errTail 3.40496491e-20  7.89898928e-05+-9.97673815e-07  4.46325439e-05+-4.30038577e-07  1.47614271e-05+-3.58553441e-07  6.20931327e-05+-6.6723412e-07
+v 13000 l1 0.911778916 var 1144.7436 freq 164 errTail 2.94176786e-20  5.30006944e-05+-1.09340744e-06  3.1225935e-05+-4.64222074e-07  1.51849703e-05+-3.84948131e-07  8.11215068e-05+-7.08153905e-07
+v 14500 l1 0.911091295 var 1141.03459 freq 163 errTail 2.63901806e-20  8.9166593e-05+-1.33654077e-06  5.99664552e-05+-5.60105304e-07  3.4821857e-05+-4.62320681e-07  0.000198179748+-8.41105674e-07
+v 16000 l1 0.910599103 var 1138.19907 freq 163 errTail 2.42836397e-20  0.000125065013+-1.37268841e-06  9.64761787e-05+-5.6983133e-07  5.49736701e-05+-4.68864471e-07  0.000305752786+-8.52302216e-07
+v 17500 l1 0.910236981 var 1135.97485 freq 163 errTail 2.27475438e-20  0.000313785539+-1.57253441e-06  0.000272387487+-6.47622843e-07  0.000142446774+-5.3128118e-07  0.000748669132+-9.70500425e-07
+v 19000 l1 0.90996439 var 1134.19259 freq 163 errTail 2.15859561e-20  0.000487634736+-1.60045076e-06  0.000465921663+-6.5455314e-07  0.000223191411+-5.35808757e-07  0.00110528328+-9.51285054e-07
+v 20500 l1 0.909755187 var 1132.73865 freq 162 errTail 2.06817688e-20  0.00118682937+-1.79687521e-06  0.00123762972+-7.30758196e-07  0.000543912365+-5.97141146e-07  0.00252324442+-1.04767241e-06
+v 22000 l1 0.909591949 var 1131.53427 freq 162 errTail 1.99611541e-20  0.00173643076+-1.74600211e-06  0.00195513549+-7.07158934e-07  0.000798890011+-5.77147986e-07  0.00348738855+-1.03309682e-06
+v 23500 l1 0.909462736 var 1130.52339 freq 162 errTail 1.93755015e-20  0.00391999211+-1.90762424e-06  0.00474490827+-7.69840206e-07  0.00181129106+-6.27498111e-07  0.0074159348+-1.1208638e-06
+v 25000 l1 0.90935916 var 1129.66511 freq 162 errTail 1.8891629e-20  0.00537892625+-1.84494011e-06  0.00694327692+-7.42307482e-07  0.00250240183+-6.04547006e-07  0.00962089327+-1.0682403e-06
+v 26500 l1 0.909275211 var 1128.929 freq 162 errTail 1.8486187e-20  0.0113675431+-1.99341622e-06  0.0155812691+-8.00037498e-07  0.00532133154+-6.50981221e-07  0.0191774363+-1.15459208e-06
+v 28000 l1 0.909206495 var 1128.29199 freq 162 errTail 1.81423129e-20  0.0146706843+-1.89108174e-06  0.0212044158+-7.57556713e-07  0.00691631911+-6.16141704e-07  0.0235400184+-1.09821145e-06
+v 29500 l1 0.909149749 var 1127.73634 freq 162 errTail 1.78475533e-20  0.0289659339+-2.06189237e-06  0.0439765005+-8.24213272e-07  0.0137370031+-6.69830984e-07  0.0445410932+-1.17726159e-06
+v 31000 l1 0.909102515 var 1127.24816 freq 162 errTail 1.75925293e-20  0.035223132+-1.95689235e-06  0.055887356+-7.81156423e-07  0.0168107809+-6.3464968e-07  0.0522097026+-1.10581109e-06
+v 32500 l1 0.909062915 var 1126.81649 freq 162 errTail 1.7370055e-20  0.0663414158+-2.1004375e-06  0.109699131+-8.37313554e-07  0.031811539+-6.79923561e-07  0.0941246005+-1.21748862e-06
+v 34000 l1 0.909029497 var 1126.43255 freq 162 errTail 1.7174541e-20  0.0779932235+-1.96471309e-06  0.133825777+-7.82649789e-07  0.03754993+-6.35488976e-07  0.105175842+-1.14234787e-06
+v 35500 l1 0.909001128 var 1126.08923 freq 162 errTail 1.70015794e-20  0.142580958+-2.1291386e-06  0.253059781+-8.47063167e-07  0.068726038+-6.87439258e-07  0.179923056+-1.22399709e-06
+v 37000 l1 0.908976913 var 1125.78073 freq 162 errTail 1.68476524e-20  0.163804197+-1.98931388e-06  0.299489268+-7.910867e-07  0.0789138378+-6.42015433e-07  0.192500545+-1.14419134e-06
+v 38500 l1 0.908956139 var 1125.50229 freq 162 errTail 1.67099212e-20  0.293582209+-2.11634753e-06  0.551112044+-8.41052184e-07  0.140833434+-6.82368969e-07  0.319503208+-1.23026018e-06
+v 40000 l1 0.908938235 var 1125.24994 freq 162 errTail 1.65860716e-20  0.332548264+-2.02953645e-06  0.638370743+-8.05885357e-07  0.158436108+-6.53722961e-07  0.334395533+-1.1486861e-06
+v 41500 l1 0.908922737 var 1125.02035 freq 162 errTail 1.64742e-20  0.579405304+-2.21185743e-06  1.1312313+-8.77392688e-07  0.272381417+-7.11404518e-07  0.544370342+-1.21811757e-06
+v 43000 l1 0.908909269 var 1124.81075 freq 162 errTail 1.63727271e-20  0.607627319+-2.06523337e-06  1.19699429+-8.19133687e-07  0.279593742+-6.64228703e-07  0.561253194+-1.16022951e-06
+v 44500 l1 0.908897522 var 1124.61875 freq 162 errTail 1.62803327e-20  0.986080367+-2.18765453e-06  1.95413401+-8.67437271e-07  0.442330084+-7.03273733e-07  0.903233196+-1.23482043e-06
+v 46000 l1 0.90888724 var 1124.44234 freq 162 errTail 1.61959048e-20  1.0055734+-2.0742488e-06  2.00081743+-8.22184652e-07  0.439218738+-6.66574326e-07  0.924716886+-1.15770631e-06
+v 47500 l1 0.908878211 var 1124.27979 freq 162 errTail 1.61185012e-20  1.22090783+-2.05434228e-06  2.43770874+-8.14288404e-07  0.520809228+-6.60189127e-07  0.829296203+-1.05552907e-06
+ppm columns FI UI JI FO
+5.58528439+-5.17264564e-05
+10.86197+-2.09440456e-05
+2.52014723+-1.70827369e-05
+5.15476957+-3.01289059e-05
+erasure sup 4.1783641015 2.0220363304
+freq 0
+freq 80
+freq 160
+freq 240
+freq 320
+freq 400
+freq 480
+freq 560
+7000 last 179 sum 19.854497402 0.017559634566+-0.00013068471232 0.014664416927+-0.00013961077611 0.000192902068+-2.2021401248e-05
+8500 last 176 sum 16.278518883 0.00070646266176+-0.00010616956107 0.00074093423907+-0.00012016268499 8.8133330925e-06+-1.9231518488e-05
+10000 last 174 sum 13.802196404 0.00027404370122+-0.00013057338455 0.00045848915882+-0.00014765967845 4.971110782e-06+-2.4201495511e-05
+11500 last 174 sum 11.985854017 0.00020277415276+-0.00014977947023 0.00067886047956+-0.00016927322901 7.3342595712e-06+-2.8505654819e-05
+13000 last 173 sum 10.596631029 0.00013369501718+-0.00016383141608 0.00080696166392+-0.00018507102177 9.8130142941e-06+-3.2088176704e-05
+14500 last 173 sum 9.4996803148 0.00021965837961+-0.00017327737814 0.00173020453+-0.00019568277963 2.4422505136e-05+-3.4973435705e-05
+16000 last 172 sum 8.6115113984 0.00029599556113+-0.00017906605293 0.0023548114548+-0.00020218540068 3.7756625682e-05+-3.7266917709e-05
+17500 last 172 sum 7.8776676978 0.0007119563572+-0.00018206368676 0.0051119681432+-0.00020555870751 9.2380547429e-05+-3.9073719618e-05
+19000 last 172 sum 7.2611156319 0.00106479304+-0.00018282939771 0.0067945705468+-0.00020643454847 0.00013525736546+-4.0454699771e-05
+20500 last 172 sum 6.7357928947 0.0025018027442+-0.00018195161486 0.014020982329+-0.00020547350364 0.00030167449074+-4.1488443233e-05
+22000 last 172 sum 6.2828258734 0.0035316143425+-0.0001798912452 0.017674340447+-0.00020319165148 0.00039820852548+-4.2239073013e-05
+23500 last 172 sum 5.8882110389 0.0076573894023+-0.00017700707285 0.034444569924+-0.00019999141456 0.000799769079+-4.2757911005e-05
+25000 last 172 sum 5.5413393389 0.010126708199+-0.00017361728168 0.041352537126+-0.00019622858317 0.00099412371247+-4.3097323615e-05
+26500 last 171 sum 5.2340264655 0.02071103726+-0.00016989345998 0.076488089314+-0.00019209438759 0.0019071768929+-4.3283677214e-05
+28000 last 171 sum 4.9598576018 0.025864791304+-0.00016599129994 0.087833373185+-0.00018776371773 0.0022516398667+-4.3346371916e-05
+29500 last 171 sum 4.7137337013 0.049254876008+-0.00016202383596 0.1565807699+-0.00018336323466 0.0041149326147+-4.3308665239e-05
+31000 last 171 sum 4.4915504711 0.057979315773+-0.00015806412537 0.17425115968+-0.00017897461699 0.0047362615162+-4.318901001e-05
+32500 last 171 sum 4.2899670182 0.10589449076+-0.00015419504952 0.30022054155+-0.00017468970878 0.0085330539785+-4.3009098129e-05
+34000 last 171 sum 4.1062363842 0.12127514517+-0.00015043045762 0.32432186733+-0.00017052546842 0.0097602068196+-4.277607715e-05
+35500 last 171 sum 3.9380795102 0.21848102268+-0.00014678152146 0.53850416469+-0.00016649407319 0.017936799415+-4.2496947736e-05
+37000 last 171 sum 3.7835901111 0.2510924956+-0.00014326189369 0.55714616837+-0.00016260987637 0.020113393326+-4.2180818253e-05
+38500 last 171 sum 3.6411614543 0.44605703093+-0.00013987417007 0.89379123412+-0.00015887574867 0.032677622416+-4.1833262013e-05
+40000 last 171 sum 3.5094292653 0.49781781797+-0.00013661590889 0.90997826549+-0.00015529106109 0.03199359247+-4.1460161422e-05
+41500 last 171 sum 3.3872271229 0.8516684098+-0.00013348761984 1.4373540181+-0.00015185407894 0.047740993285+-4.106657393e-05
+43000 last 171 sum 3.273551324 0.86398558367+-0.00013047764112 1.4419981083+-0.00014855093842 0.042873998212+-4.0655824096e-05
+44500 last 171 sum 3.1675329474 1.3493713513+-0.00012758220884 2.267912532+-0.00014537841972 0.060808378092+-4.0230367566e-05
+46000 last 171 sum 3.0684154499 1.3250834174+-0.00012479090466 2.2720963841+-0.00014232576363 0.055254536928+-3.9793101649e-05
+47500 last 171 sum 2.9755366427 1.5567125293+-0.00012228355642 2.0051901716+-0.00013976455212 0.061308622739+-3.9400603841e-05
+SF SU ppm 21.370736338+-0.0091115755545 0.40501863521+-0.0010754303306
+Fourier 1.3846397889501037e-12 2.813367399821838e-13
+Gauss uniform outer 4.459666168671483e-15
+price mass 0.32414917522215986 0.1720149714204241 analytic loss 2.2288306818917063e-07
+D1 Dq Dp 1.0491245882352942 1.2152777777777775 1.4998950151855048
+adjoints ppm 9639/100 13159/1000 gates ppm 487.38502 C sufficient 9354.38502
+Historical base isolated. Marked consumer uses the verified J3 price table.
+9c8da44f2f5c582c139d61e5172136478c3e9f4a710bdb95640a38eb61ad18f4  hat35prices.dat
+1518a1f87ac632cfb2d16914694213224deb5150a455e8487fd63d220064843d  hat35gauss.dat
+03f350ce5ce538238e809244313398a465b80e999943d6aa4fdf37ad6d409b93  hat35freq.dat
+job files in SCRATCH/run/fp158.RUN/signed.RUN
+triangles 1399 max 1/2
+29d8f678d849052cf6f53c018f770d1b0d33239f7c9df02149ff6af7a09878c6  mark35leg.dat
+85914b3b4625dc4699bbc834f45ce6c63faf3c6d403fcd49720dca8b3b35f8e9  mark35tri.dat
+0 384.938321497171 guard 390
+1 305.642703487027 guard 320
+2 8.544441685983 guard 10
+3 3.512457010316 guard 5
+whole variation and jump guards passed
+In file included from ../H5/exportdual.cpp:1:
+../H5/dualhat.hpp: In member function ‘void dualhat::Work::make(int)’:
+../H5/dualhat.hpp:96:6: warning: variable ‘omega’ set but not used [-Wunused-but-set-variable]
+   96 |    B omega=pi*(2*h);
+      |      ^~~~~
+h 0 peak 20092.0635 error 5.67578338e-08 cpu 1.262
+h 31 peak 20778.0595 error 5.69695414e-08 cpu 31.227
+h 63 peak 20778.0595 error 5.76805462e-08 cpu 62.130
+h 95 peak 20778.0595 error 5.83952165e-08 cpu 92.854
+h 127 peak 20778.0595 error 5.91577533e-08 cpu 123.445
+h 159 peak 20778.0595 error 5.99428659e-08 cpu 154.395
+h 191 peak 20778.0595 error 6.07715443e-08 cpu 185.141
+step .001 M 192 GL 20 L 12 size 3194880
+cell 1 pts 71200 mass 0.000674017 err 1.685e-14 tail 2.24e-16 double 6.5663e-05
+cell 0 pts 72600 mass 0.000852876 err 2.132e-14 tail 1.79e-14 double 8.4602e-05
+cell 2 pts 71200 mass 0.000561072 err 1.403e-14 tail 4.63e-17 double 5.3731e-05
+cell 10 pts 72000 mass 0.000241407 err 6.035e-15 tail 1.52e-17 double 2.017e-05
+cell 20 pts 67880 mass 0.000175885 err 4.397e-15 tail 1.21e-17 double 9.5017e-06
+cell 30 pts 67480 mass 8.76348e-05 err 2.191e-15 tail 5.32e-18 double 5.2194e-06
+cell 40 pts 63740 mass 1.50353e-05 err 3.759e-16 tail 8.73e-19 double 3.0829e-06
+cell 50 pts 60440 mass 2.39537e-06 err 5.989e-17 tail 1e-19 double 1.8872e-06
+cell 60 pts 58400 mass 1.92229e-06 err 4.806e-17 tail 8.4e-20 double 1.0117e-06
+cell 70 pts 54660 mass 4.08453e-06 err 1.021e-16 tail 2.07e-19 double 5.2464e-07
+cell 80 pts 51360 mass 3.42148e-06 err 8.554e-17 tail 1.89e-19 double 2.5769e-07
+cell 90 pts 50520 mass 2.34369e-06 err 5.86e-17 tail 1.15e-19 double 1.1413e-07
+cell 100 pts 48040 mass 1.30031e-06 err 3.251e-17 tail 6.95e-20 double 4.5812e-08
+cell 110 pts 45560 mass 5.87553e-07 err 1.469e-17 tail 3.46e-20 double 1.5046e-08
+cell 120 pts 43900 mass 4.26597e-07 err 1.067e-17 tail 2.3e-20 double 5.0404e-09
+cell 130 pts 42680 mass 2.94625e-07 err 7.366e-18 tail 1.42e-20 double 1.456e-09
+cell 140 pts 39760 mass 1.43111e-07 err 3.578e-18 tail 7.36e-21 double 2.5216e-10
+cell 150 pts 38920 mass 0 err 1e-183 tail 0 double 4.7833e-11
+cell 160 pts 36440 mass 0 err 1e-183 tail 0 double 4.2002e-12
+cell 170 pts 34780 mass 0 err 1e-183 tail 0 double 7.566e-14
+cell 180 pts 34760 mass 0 err 1e-183 tail 0 double 1.6669e-14
+cell 190 pts 32280 mass 0 err 1e-183 tail 0 double 0
+cell 200 pts 31440 mass 0 err 1e-183 tail 0 double 0
+cell 210 pts 30200 mass 0 err 1e-183 tail 0 double 0
+cell 220 pts 29760 mass 0 err 1e-183 tail 0 double 0
+cell 230 pts 28120 mass 0 err 1e-183 tail 0 double 0
+cell 240 pts 28120 mass 0 err 1e-183 tail 0 double 0
+cell 250 pts 26880 mass 0 err 1e-183 tail 0 double 0
+cell 260 pts 26460 mass 0 err 1e-183 tail 0 double 0
+cell 270 pts 25640 mass 0 err 1e-183 tail 0 double 0
+cell 280 pts 25640 mass 0 err 1e-183 tail 0 double 0
+cell 290 pts 25220 mass 0 err 1e-183 tail 0 double 0
+h 1 maxima 0.00301792 0.000795121 l1 0.0374409 0.00793277
+h 0 maxima 0.00109624 0.000288853 l1 0.0136039 0.00288467
+h 2 maxima 0.00213952 0.000561905 l1 0.0277333 0.00595489
+h 3 maxima 0.00244464 0.000643688 l1 0.0302719 0.00638237
+h 20 maxima 3.19511e-05 8.28957e-06 l1 0.000554499 0.000138388
+h 40 maxima 2.71689e-07 7.06492e-08 l1 5.14074e-06 1.46949e-06
+h 60 maxima 2.97039e-09 7.73096e-10 l1 8.37059e-08 2.39317e-08
+h 80 maxima 6.79841e-11 1.76901e-11 l1 2.21924e-09 6.46803e-10
+h 100 maxima 3.07202e-12 7.98811e-13 l1 8.48435e-11 2.51009e-11
+h 120 maxima 1.06066e-13 2.75778e-14 l1 4.14387e-12 1.24042e-12
+h 140 maxima 7.05303e-15 1.83464e-15 l1 2.54317e-13 7.70507e-14
+h 160 maxima 5.04589e-16 1.31257e-16 l1 1.91737e-14 5.85425e-15
+h 180 maxima 3.78167e-17 9.83445e-18 l1 1.72225e-15 5.27566e-16
+Frequency row 0 W,U,T fractions of caps 0.998947 0.931827 0.999
+Frequency row 1 W,U,T fractions of caps 0.998895 0.997667 0.998654
+Frequency row 2 W,U,T fractions of caps 0.998916 0.99766 0.998954
+Frequency row 3 W,U,T fractions of caps 0.998164 0.995149 0.998694
+Frequency row 4 W,U,T fractions of caps 0.998661 0.991754 0.998809
+All five W, U and T bounds enclose the independently powered frequency boxes and converted centres.
+paired 0.0034922477486466483 +/- 2.3252059e-08
+paired 0.0099542978740461071 +/- 2.3251944e-08
+paired 0.0019015604857917014 +/- 2.3251936e-08
+paired 0.0073224997374911157 +/- 4.9694722e-09
+paired 0.00033290278167200523 +/- 4.9694583e-09
+paired 0.0023708657002859627 +/- 4.9694546e-09
+corr 0.010215230310315136 +/- 5.6442815e-08
+C 0.0097399560361781094 +/- 5.7023859e-08
+processed 48
+processed 96
+processed 144
+processed 192
+absolute sums 0.23228483515433473 0.04964452391710106
+0 exact sum rounded for display 0.009954297874046116 uncertainty 2.3251711998948908e-08
+1 exact sum rounded for display 0.0073224997374911165 uncertainty 4.969416844101815e-09
+2 exact sum rounded for display 0.002370865700285964 uncertainty 4.969416844101815e-09
+All three perturbed contraction centres rejected
+conditional Q lower bound rounded for display 0.009609899012880932
+e7689f4c1fcf0d0d782a58775e12841a828b6f9db186eb89aca997b94cbae88e  SCRATCH/run/fp158.RUN/cell.sha256
+fb08e8c1ac3134f8f58dcd23dc300ab2b35118a8127043fb34f511048695340d  SCRATCH/run/fp158.RUN/pair.sha256
+Checked every marked work item: 296 cells and 192 frequency products
+product 1.41692E-3 5.84918E-13 8.49925E-16 1.41773E-16
+product 1.00703E-3 4.18592E-13 6.70841E-16 1.00761E-16
+product 7.54824E-5 3.70106E-14 5.60187E-17 7.55260E-18
+product 7.47084E-6 3.94258E-15 6.15763E-18 7.47520E-19
+product 4.64991E-5 2.89781E-14 3.76607E-17 4.65360E-18
+product 2.03329E-6 1.66038E-15 1.47356E-18 2.03530E-19
+subtotal norm local bg arithmetic inverse 1.69355E-1 5.92581E-11 2.77801E-13 1.69355E-14 4.10686E-12
+subtotal norm local bg arithmetic inverse 5.34743E-1 2.96582E-10 8.39447E-13 5.34743E-14 1.29676E-11
+charged bound M,N,total 6.36597E-11 3.10442E-10 9.92309E-5
+tails 1.61730E-5 9.99036E-7 1.16403E-4
+signed guards passed
+158 candidate margin exceeds 245.614 ppm.
+86 nodes isolated and 86 weights checked by the derivative formula
+panels 0
+panels 300
+panels 600
+panels 900
+mass 1.0000263090453778
+All 25632 component bounds contain the independent intervals
+Largest fraction of radius used 0.0006142987121076552 (33, 0, 1, False)
+Verified 4 integrals, 3 contractions, 12 virtual blocks, 4 slabs, cut norms, K, erasure and price bounds. Rejected 12 mutations.
+Checking regenerated marked tables in SCRATCH/run/fp158.RUN/marked-audit.RUN
+Round to nearest 1 FLT_EVAL_METHOD 0
+double radix 2 digits 53 exponents -1021 to 1024 subnormal round trip 1
+long double radix 2 digits 64 exponents -16381 to 16384 subnormal round trip 1
+Matched 296 binary cell inputs, 296 bound records and the frequency log to the contraction run
+product 1.41692E-3 5.84918E-13 8.49925E-16 1.41773E-16
+product 1.00703E-3 4.18592E-13 6.70841E-16 1.00761E-16
+product 7.54824E-5 3.70106E-14 5.60187E-17 7.55260E-18
+product 7.47084E-6 3.94258E-15 6.15763E-18 7.47520E-19
+product 4.64991E-5 2.89781E-14 3.76607E-17 4.65360E-18
+product 2.03329E-6 1.66038E-15 1.47356E-18 2.03530E-19
+subtotal norm local bg arithmetic inverse 1.69355E-1 5.92581E-11 2.77801E-13 1.69355E-14 4.10686E-12
+subtotal norm local bg arithmetic inverse 5.34743E-1 2.96582E-10 8.39447E-13 5.34743E-14 1.29676E-11
+charged bound M,N,total 6.36597E-11 3.10442E-10 9.92309E-5
+tails 1.61730E-5 9.99036E-7 1.16403E-4
+H5 direct correlation error coefficients fit for 400 summands
+Total marked allowance from printed caps in ppm 116.91148907358836
+3456 triangle entries and all eight printed recurrence bounds checked
+Six isolated marked table mutations rejected
+296 regenerated cells, 20 initial, 70 local and 15 frequency entries checked
+SHA256 of ordered cell bounds followed by frequency log 31fb6551583ee1c11558ab2019dfd1937443688333ddaca47c8dcc25d3229529
+Exit status 0. The 130 staged inputs were unchanged.

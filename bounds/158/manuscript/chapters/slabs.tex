@@ -1,0 +1,396 @@
+\section{The mass removed by the common mask}\label{slabs}
+
+A failure at a large fragment cut can be counted using one integer
+per site. We round just the mass above the cut. The site total
+itself remains a continuous variable, so the same calculation
+integrates the given linear profiles without moving any of their
+knots. For small cuts it is cheaper to estimate the probability
+that too little mass lies below the cut.
+
+\begin{proposition}\label{slabs:bounds}
+In the ordinary limiting measure on $35$ sites, with the trial of
+\S\ref{intro:trial} and the event $\mathcal B$ of \S\ref{intro:mask},
+\[
+ \begin{split}
+ m&=\|B\|^2=\int_{\mathcal B} F^2 <10.77\cdot10^{-6},\\
+ n&=\|C\|^2=\int_{\mathcal B} U^2 <10.891\cdot10^{-6},\\
+ j&=\|B-C\|^2=\int_{\mathcal B} R^2 <7.704\cdot10^{-6}.
+ \end{split}
+\]
+These are absolute bounds in the normalization of the comparison.
+\end{proposition}
+
+\subsection{Covering the first failure}\label{slabs:cuts}
+Write $s$ for the full total here, $x$ for one site total and
+$\delta=.0005$. For the large cuts put
+\[
+ v_i=.007+.0015i\quad(0\le i\le28),\qquad
+ \begin{aligned}
+ d_{\rm I}(v)&=\max(.1798,\min(.252920-1.5v,.325858-3v)),\\
+ d_{\rm O}(v)&=\max(.200,\min(.272938-1.5v,.346058-3v)).
+ \end{aligned}
+\]
+For either threshold $d$ let $t_i=\lfloor d(v_i)/\delta\rfloor$.
+At cut $v_i$, let $J_i$ be the sum over the $35$ sites of
+$\lceil r/\delta\rceil$, where $r$ is the mass on that site of
+fragments at least $v_i$. Thus $\delta J_i$ is the rounded
+mass called $M_i$ in \eqref{intro:slab}. From now on $M_j$ will
+denote a one-site bound indexed by the rounded label, as defined
+below. If $i$ is the first index where
+$J_i>t_{i+1}$, then
+\begin{equation}\label{slabs:window}
+ J_i\in\mathcal J_i,\qquad
+ \mathcal J_i=
+ \begin{cases}
+ \{t_1+1,\ldots,1023\},&i=0,\\
+ \{t_{i+1}+1,\ldots,t_i\},&1\le i<28 .
+ \end{cases}
+\end{equation}
+Indeed $J_i\le J_{i-1}$ and $J_i\le Y/\delta+35<1024$.
+We sum the positive integrals on these slabs. A tuple belonging to
+more than one slab is harmless. This covering is used only for
+integration.
+
+Use the inner slabs on $.213300<s\le X'$ and the outer ones on
+$X'<s\le Y$. For the present three integrals we may instead split
+at
+\[
+ X^+=10^{-15}\lceil 10^{15}X'\rceil .
+\]
+This first enlarges the event before covering it, since
+$d_{\rm I}\le d_{\rm O}$ and $U$ vanishes above $X'$.
+In particular only $F^2$ needs to be integrated on the outer
+part, where $R^2=F^2$. Denote the four sums of slab integrals by
+$\mathrm{FI},\mathrm{UI},\mathrm{JI},\mathrm{FO}$, for
+$F^2,U^2,R^2$ on the inner range and $F^2$ on the outer range.
+
+\subsection{A positive density at one site}\label{slabs:site}
+Fix $v=v_i$, and put $b=v/\delta$, $c=297$ and $N=574$.
+These local indices are independent of the constants in $g$.
+Increase the individual cap to $c\delta\ge .148250$.
+Use the sampling law derived after \eqref{arithmetic:marks}.
+In the measure $dx$ with the independent Poisson--Dirichlet
+shape of parameter one at total $x$, the joint law after the cap,
+without renormalizing, is
+\begin{equation}\label{slabs:law}
+ 1_{x\ge r}D(x-r)\,dx\bigl(\delta_0(dr)+H(r)\,dr\bigr).
+\end{equation}
+Here $\delta_0$ is a unit atom. The function $D(u)$ is the
+probability that all fragments at total $u$ are smaller than $v$.
+It equals one through $v$ up to endpoints and is nonincreasing
+by scaling. The positive part $H$ is determined, almost everywhere,
+by
+\[
+ uD(u)=\int_{(u-v)_+}^u D(w)\,dw,\qquad
+ rH(r)=1_{[v,c\delta]}(r)+
+       \int_{(r-c\delta)_+}^{r-v}H(w)\,dw ,
+\]
+with empty integrals zero. To verify the formula, choose the first
+size-biased fragment. Its size is uniform on $[0,x]$, and the
+remainder has the same shape law rescaled. Thus multiplication of
+the joint law by $x$ gives convolution with $dt$ for a fragment
+of size $0<t\le c\delta$, adding $t$ to $r$ just when $t\ge v$.
+In \eqref{slabs:law} split $x=(x-r)+r$. The two displayed
+equations give exactly these two contributions, including the
+single large fragment. The formula agrees with the original law
+for $x<v$. For uniqueness the total variation $f(x)$ of the
+difference at fixed $x$ satisfies $xf(x)\le\int_0^x f(y)\,dy$,
+so integration from $v$ gives $f=0$ almost everywhere.
+
+Use the following upper bounds. The formulas may be evaluated
+exactly, or rounded upwards at each step. Set $D_i=1$ for $0\le i<b$
+and, successively up to $i=N-1$, use
+\[
+ D_i=\min\left(1,\frac1i\sum_{a=i-b}^{i-1}D_a\right)
+        \quad (i\ge b).
+\]
+Set $M_0=1$, $M_1=\cdots=M_b=0$ and put
+\[
+ M_j=\frac1{j-1}\sum_{a=\max(0,j-c)}^{j-b}M_a
+                 \quad(b<j\le N).
+\]
+The first recurrence bounds $D(i\delta)$ by left rectangles.
+The second bounds the mass of $((j-1)\delta,j\delta]$ under
+$H(r)\,dr$. Integrate its equation using $r\ge(j-1)\delta$ and
+enlarge the interval for $w$ to the indicated cells. Index zero
+pays for the atom in the convolution. On $i\delta\le x<(i+1)\delta$
+the density in $x$ with rounded label $j$ is therefore bounded by
+\begin{equation}\label{slabs:step}
+ \mu_j(x)=1_{j\le i+1} M_j D_{\max(0,i-j)}.
+\end{equation}
+Use this function on $[0,N\delta)$, zero elsewhere. It is enough
+to extend to $N\delta=.287$ since $s\le Y$. In using these
+majorants we keep the square of each trial intact.
+
+\subsection{Continuous totals and finite labels}
+Put $P_*=.64$, $\omega=2\pi/P_*$ and $z_f=18+\mathrm i\omega f$.
+At a fixed frequency and cut form, for $0\le a,b'\le3$,
+\begin{equation}\label{slabs:transform}
+ A_{ab'}(z,j)=\int_0^{.287}e^{-zx}\mu_j(x)g(x)^2
+                      \phi_a(x)\phi_{b'}(x)\,dx .
+\end{equation}
+Below we use $b$ also as a tag index when there is no ambiguity.
+Write $A_{ab}$ for $\sum_{j=0}^N A_{ab}(z_f,j)w^j$ in
+$\mathbb C[w]/(w^{1024}-1)$. As in \S\ref{unmarked}, the two
+averages of site tags may select the same site or different sites.
+Since $\phi_0=1$, their joint transform is
+\begin{equation}\label{slabs:power}
+ C_{ab}=\frac{A_{00}^{33}}{35}
+       \left(A_{00}A_{ab}+34A_{a0}A_{0b}\right).
+\end{equation}
+For each of the four integrals let $T_a$ be the corresponding
+profile coefficients $F_a,U_a,R_a$ or $F_a$ and let $I$ be its
+interval of full totals. Form
+\[
+ B_{ab}(f)=(2-1_{a=b})\int_I e^{z_f s}T_a(s)T_b(s)\,ds
+       \qquad (a\le b).
+\]
+An upper bound for the integral on a single slab is
+\begin{equation}\label{slabs:sum}
+ \frac1{P_*}\sum_{f\ge0}(2-1_{f=0})\,
+ \Re\sum_{a\le b}B_{ab}(f)\sum_{j\in\mathcal J_i}[w^j]C_{ab}.
+\end{equation}
+Indeed periodic convolution in total adds contributions at
+$s+qP_*$ for integers $q\ge0$, with weight $e^{-18qP_*}$ after
+undoing the tilt. Each uses the square with the coefficients
+$T_a(s)$ at the tested total, so all added contributions are
+nonnegative after contraction. Reduction of the label modulo
+$1024$ likewise only adds nonnegative integrals. The unshifted
+term includes every required tuple. Absolute convergence follows
+below. Thus the sign argument is made for whole squares before
+any truncation.
+
+For clarity, a direct evaluation of \eqref{slabs:sum} proceeds as
+follows. Precompute $B_{ab}(f)$ for the four choices and the
+integrals in \eqref{slabs:transform} on each cell with $\mu_j$
+replaced by one. Loop over the $28$ cuts. For each cut compute the
+two windows in \eqref{slabs:window}. At each $f$ multiply the cell
+integrals by the weights \eqref{slabs:step} and sum over cells,
+padding the resulting label vectors with zeros to length $1024$.
+Evaluate \eqref{slabs:power} at $w_l=\exp(-2\pi\mathrm i l/1024)$,
+$0\le l<1024$. To sum its coefficients on a window multiply each
+value by $1024^{-1}\sum_{j\in\mathcal J_i}w_l^{-j}$ and sum over
+$l$. Contract the ten entries with $B_{ab}(f)$, using the inner
+window for the first three choices and the outer for the fourth.
+Apply the frequency factor in \eqref{slabs:sum} and add over cuts.
+
+\subsection{Frequency truncation}\label{slabs:variation}
+The following bounds apply also to the retained sites in
+\S\ref{virtual}. Put
+\[
+ L_0=\sum_j A_{00}(18,j),\qquad V_0=2\sum_j M_j G_j^2,
+\quad
+ G_j=c_g\left(\frac{.982}{1+164\max(0,j-1)\delta/Y}+.018\right),
+\]
+where $c_g=23.680632001327476$ is the prefactor of $g$. Each tagged vector has
+$\ell^1$ norm at most $L_0$ since $|\phi_a|\le1$.
+On its nonzero interval the untilted density \eqref{slabs:step}
+is nonincreasing, as is $e^{-18x}g(x)^2$. In the recurrence one
+can enforce $D_i\le D_{i-1}$ by taking the minimum, valid by
+monotonicity of $D$. The total variation on the line, including
+both ends, is thus at most $2M_jG_j^2$ after multiplying by
+$e^{-18x}g(x)^2$. Integration by parts gives
+\begin{equation}\label{slabs:decay}
+ m_f:=\sum_j|A_{00}(z_f,j)|\le V_0/(\omega |f|)\qquad(f\ne0).
+\end{equation}
+The $\ell^1$ norm in the cyclic algebra is submultiplicative,
+so each entry in \eqref{slabs:power} has norm at most
+$L_0^2m_f^{33}$. No factor for the size of the window is needed.
+
+For each profile and range define $K=4\sum_a B_{aa}(0)$.
+Then $\sum_{a\le b}|B_{ab}(f)|\le K$ by Cauchy's inequality.
+Put $f_0=510$. At each cut the entire tail above $f_0$ in
+\eqref{slabs:sum} costs at most
+\[
+ \frac{2K}{P_*}L_0^2
+       \left(\frac{V_0}{\omega f_0}\right)^{33}\frac{f_0}{32}
+\]
+by the integral test. At smaller frequencies one can first compute
+$m_f$ and omit the frequency if $2L_0^2m_f^{33}/P_*<10^{-18}$,
+adding $2K L_0^2m_f^{33}/P_*$ to the error. As numerical checks,
+$L_0<2$, $V_0<1900$ for every cut and the four values of $K$ are
+respectively below $1333,458,511,868$.
+
+\subsection{Quadrature and enclosures}\label{slabs:quadrature}
+Use the $24$-point Gauss--Legendre rule on each half of every
+site cell, of length $.000250$ per half. For the integral defining
+$B_{ab}$ split at the knots of both profiles and at the endpoints
+of $I$. Every resulting interval has length below $.0012$ by
+the data in Appendix~\ref{data:hats}. Linear pieces use their own
+one-sided values, with zero outside the specified intervals.
+
+Here are explicit error bounds for these integrals. In the variable
+rescaled to $[-1,1]$ use the complex disk of radius $5$ centred at
+zero. For a site interval, $\Re x\ge-.0005$, $|x|<.289$ and
+$|\Im x|\le .000625$. The two denominators in $g$ stay away from
+zero, giving $|g|\le36$. The Legendre argument has modulus at most
+$1+.02/.0095<3.11$, so $|\phi_a|\le81$. Even through $f=570$
+the unweighted cell integrand is bounded by
+\[
+ 36^2\,81^2\exp(5600\cdot .000625+.01)<10^9.
+\]
+For $B_{ab}$ one has $|\Im s|\le .003$ and $\Re s<.29$. Each
+coefficient at a real endpoint is bounded by $24$ in absolute
+value, including differences of profiles, hence by $144$ on the
+disk by linear interpolation. Since $510\omega<5010$, an upper
+bound including the off-diagonal factor is
+$2\cdot144^2\exp(18\cdot .29+5010\cdot .003)<10^{14}$.
+For either integrand the Taylor tail starting with degree $48$
+is at most $5^{-48}(5/4)$ times the displayed majorant.
+The rule integrates the lower degrees exactly. Both the integral
+and the positive rule on an interval have norm equal to its
+length. Thus it suffices to add $10^{-22}$ per full site cell
+before the weights in \eqref{slabs:step}, and $10^{-18}$ per
+whole $B_{ab}(f)$ after adding its intervals.
+
+For reproducibility we give details of the interval calculation.
+All comparisons of knots and thresholds can be made on integers.
+For the Gauss nodes isolate the $24$ roots of $\mathsf{P}_{24}$ in disjoint
+rational sign brackets of width at most $2\cdot10^{-36}$ by the
+three-term Legendre recurrence. At a midpoint the derivative error
+is at most $24^4\,10^{-36}$ by Markov's inequality applied twice
+\cite[Theorem~1.2]{Markov}, using $\|\mathsf P_{24}\|_\infty\le1$
+on $[-1,1]$ by \cite[18.14.1]{DLMF} with $\alpha=\beta=0$.
+For the sharper first derivative estimate, telescope
+$\mathsf P'_{j+1}-\mathsf P'_{j-1}=(2j+1)\mathsf P_j$
+over odd $j=1,3,\ldots,23$. This gives
+$\|\mathsf P'_{24}\|_\infty\le3+7+\cdots+47=300$.
+The identity follows by comparing powers of $r$ in
+$(1-r^2)\partial_x G=r(2r\partial_r G+G)$ for the Legendre
+generating function $G=(1-2xr+r^2)^{-1/2}$.
+Use $2/((1-x^2)\mathsf{P}_{24}'(x)^2)$ for the weights. Radii $10^{-18}$
+suffice for the nodes, weights and $\pi$. Enclose exponentials by
+dividing the argument by $16$, using Taylor through degree $33$
+with absolute remainder below $10^{-36}$ for modulus below one,
+then squaring four times. For successive frequencies take successive
+powers of the unit phase at one frequency. The finite transforms
+can use successive even and odd splits, with the inverse divided by
+$1024$.
+
+One may use outward interval arithmetic throughout. We detail also
+the precision sufficient for the displayed enclosures, with the
+disk convention of \S\ref{unmarked:balls}. Use binary arithmetic
+rounded to nearest with at least $64$ significand bits and exponent
+range at least from $-16000$ to $16000$, correctly rounded basic
+operations and square roots, and conversion of decimal constants to
+within one unit in the last place. Evaluate operations separately.
+For centres $z,w$ with radii $e,f$ use the sum of radii on addition,
+and $e|w|+(|z|+e)f$ on multiplication. For centre rounding add
+$10^{-18}$ times the sum of absolute real and imaginary components
+of the two inputs on addition, and $10^{-18}|z||w|$ on multiplication.
+These allowances exceed five unit roundoffs. For reciprocal of a
+positive real disk with centre $x>2e$ use radius
+$(10^{-18}+e/(x-e))/x$. Inflate each computed norm and each short
+nonnegative radius expression $r$ to
+$(r+10^{-900})(1+10^{-16})$, covering rounding of the bound itself
+and underflow. In particular a square lost to underflow in a norm
+has square root below $10^{-2400}$.
+
+For the step recurrences take the upper endpoints as fixed real
+numbers. In particular the transforms are evaluated on a single
+chosen positive majorant, without treating a pointwise upper
+bound as an upper bound on a signed Fourier coefficient. In summing the cell values with real weights $D_i$ for
+a given $j$, one can accumulate the two centre components separately.
+Inflate the sum of weighted radii by $1+10^{-15}$, adding
+$10^{-16}$ times the sum of weighted absolute centre components,
+before multiplication by $M_j$. This covers the at most $574$
+terms since $580\cdot 2^{-64}/(1-580\cdot 2^{-64})<3.2\cdot10^{-17}$.
+Apply the preceding disk operations also to the finite transforms
+and the omitted-frequency bounds.
+
+The resulting sums in \eqref{slabs:sum}, with all error allowances,
+are enclosed as follows in units of $10^{-6}$. The last column
+rounds the upper endpoint outwards.
+\[
+\begin{array}{c|rr|r}
+ &\text{centre}&\text{radius}&\text{upper bound}\\ \hline
+ \mathrm{FI}&5.5852844&.000052&5.58534\\
+ \mathrm{UI}&10.861970&.000022&10.862\\
+ \mathrm{JI}&2.5201472&.000018&2.52017\\
+ \mathrm{FO}&5.1547696&.000031&5.15481
+\end{array}
+\]
+
+\subsection{Small fragment cuts}\label{slabs:tiny}
+We give the small-cut bound also for use with a virtual erased
+variable. At one site of total $x$ let $a(x)$ be the expectation
+of $\exp(-c\,r_{<\ell}/\ell)$ before imposing the cap, where
+$r_{<\ell}$ sums the fragments smaller than $\ell$ and $c>0$.
+Put $d_c=(1-e^{-c})/c$. Then
+\begin{equation}\label{slabs:small}
+ a(x)=e^{-cx/\ell}\quad (x<\ell),\qquad
+ a(x)\le d_c\quad (x\ge\ell).
+\end{equation}
+To see this scale $\ell$ to one. The size-biased recursion is
+\[
+ xa(x)=\int_0^x \exp(-cu1_{u<1})a(x-u)\,du .
+\]
+Substitute the proposed upper function on the right.
+For $x=1+y$, $0\le y\le1$, the result is
+\[
+ d_c(1-e^{-cy})/c+(1-y)e^{-c(1+y)}+(1-e^{-cy})/c .
+\]
+The first term is at most $d_c y$, and the remaining sum increases
+to $d_c$ since $1+c\le e^c$. For $x\ge2$ the result is
+$d_c^2+d_c+(x-2)d_c\le xd_c$. The positive part of the excess
+satisfies the same integral comparison as for \eqref{slabs:law}.
+This proves \eqref{slabs:small}.
+
+Cover $[.000002,.007)$ by $[\ell_j,1.03\ell_j]$ with
+$\ell_j=.007/1.03^j$, $1\le j\le280$. Indeed $1.03^{280}>3500$.
+In this range the small-cut threshold at each nonautomatic deletion
+is at least the retained total minus $1.5v$. For the inner test use
+$X<P_0/2$ and $P_0-.200-3v>X$ here, and for the outer test use
+$P_0-.1798-3v>Y$. Consequently a failure implies mass below
+$\ell_j$ of less than $1.545\ell_j$ on the $34$ retained sites.
+Exempt the deleted site and sum over its $35$ choices. Remove the
+caps. On full totals above $.213300$ the sum of absolute profile
+coefficients is below $23$ for either $F$ or $U$, by checking the
+knots and clipped endpoints in Appendix~\ref{data:hats}. Thus $46$ suffices
+also for $R$. With $c=15$ equation \eqref{slabs:small} bounds each
+of the three small-cut integrals by
+\begin{equation}\label{slabs:tinycost}
+ 35\cdot46^2 e^{15\cdot1.545} I_0\sum_{j=1}^{280}J_j^{34},
+ \qquad
+ \begin{aligned}
+ I_0&=\int_0^Y g(x)^2\,dx,\\
+ J_j&=\int_0^Y g(x)^2\max(e^{-15x/\ell_j},1/15)\,dx .
+ \end{aligned}
+\end{equation}
+
+Here is an integer recipe for the last bound. Use left rectangles
+of width $u=10^{-6}$ on the decreasing integrands. Round each
+nonnegative quantity indicated by brackets $[\,\cdot\,]^+$ up to
+a multiple of $10^{-18}$. At $x=i u$ use
+\[
+ \begin{split}
+ d_0&=1,\qquad d_{i+1}=[d_i/(1+12.95u)]^+,\\
+ G_i&=\left[d_i\left\{23.681
+ \left(\frac{.982}{1+164x/Y}+\frac{.018}{1+.1x/Y}\right)
+ \right\}^2\right]^+ .
+ \end{split}
+\]
+Here $G_i$ dominates $g(iu)^2$ by the constants of the trial.
+For each $1\le j\le18$ set
+\[
+ r_j=[(1+15u/(8\ell_j))^{-8}]^+,\qquad
+ e_0=1,\qquad e_{i+1}=[r_j e_i]^+ .
+\]
+The exponential bounds use $e^{-z}\le(1+z/m)^{-m}$ for $z\ge0$.
+Sum $uG_i$ and $uG_i\max(e_i,[1/15]^+)$ for $0\le i<286600$.
+Use the bound for $J_{18}$ also at all later indices, giving it
+multiplicity $263$. Checks on the resulting uppers are
+\[
+ I_0<1.002,\quad J_1<.211458,\quad J_2<.208204,\quad
+ J_{10}<.184123,\quad J_{18}<.163393 .
+\]
+Using the unshortened sums and
+$e^{15\cdot1.545}\le(1-15\cdot1.545/10000)^{-10000}<13\cdot10^9$
+gives \eqref{slabs:tinycost} below $.028\cdot10^{-6}$.
+In units of $10^{-6}$ the three totals are therefore at most
+\[
+ 5.58534+5.15481+.028,\qquad
+ 10.862+.028,\qquad
+ 2.52017+5.15481+.028 ,
+\]
+respectively. This proves Proposition~\ref{slabs:bounds}.

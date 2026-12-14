@@ -1,0 +1,337 @@
+\section{Signed identities on the remaining rectangles}
+\label{signed:section}
+
+We now replace the prime indicator on a mixed rectangle by a
+label that will be cheaper to estimate by a positive square.
+It is essential to specify which data a label may use. Marking
+a few prime factors leaves one free variable in an exact
+convolution. Partitioning all factors into three groups leaves
+three free variables. The two distribution estimates required
+by these operations have different ranges.
+
+Fix a row $\mathrm S_i$ or $\mathrm C_i$ of the table and a
+rectangle with one argument in $I_0$ and one in $O_0$, with
+sum of upper labels at most the level of the row. Assume that
+the two retained supports are disjoint. A label $v$ will be
+called null on this rectangle if $M_x(v;g,h)=o(1)$ for the
+bounded tests on these supports. This convention also applies
+to a direct sum over omitted coordinates. In this section put
+\[
+               L=1-a,\qquad \lambda=1-2a,\qquad Y_\lambda=x^\lambda.
+\]
+Use the same threshold $a$ for the distribution estimate and
+the subset tests. Work on products of distinct primes with
+exponents at least $\lambda$, setting the labels to zero off
+these products. We call such products rough here.
+A subset is \emph{small} if its sum of exponents is less than $a$.
+A product \emph{survives} if no subset has sum in $[a,L]$.
+All exponents of primes in a product refer to the actual integer
+$N=n+h_i$. In particular their sum is $1+O(1/\log x)$ and is
+strictly above one on the support in question.
+
+\subsection{Three families of null labels}
+\label{signed:operations}
+
+\begin{proposition}\label{signed:null}
+The following operations give null labels. The tests are bounded
+piecewise constant functions of the named variables with the
+affine cuts and continuity conditions of
+\S\ref{arithmetic:labels}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{signed:cut}
+Use any such test on the full list of prime factors, supported
+on products with a subset of total in $[a,L]$.
+\item\label{signed:marks}
+Sum over marked subsets consisting of a small basic subset,
+possibly empty, and optionally one further prime of exponent
+below $\zeta$. Test only the marked list. Impose no further
+condition on the unmarked rough cofactor. When several choices
+give the same marked list, one may select a single representation
+by a rule on that list alone. Count the complementary integer
+once, with no ordering factor for its prime divisors.
+\item\label{signed:colours}
+On $\mathrm S_i$ and on $\mathrm C_1,\mathrm C_2,\mathrm C_3$
+partition the primes into three nonempty small blocks.
+Test the three block totals alone. On the $\mathrm C$ rows
+require the least of the three totals to be below $r$.
+For unordered partitions sum the symmetric test over ordered
+blocks and divide by six.
+\end{enumerate}
+The labels in \ref{signed:marks} and \ref{signed:colours}
+remain null on restriction to the survivors.
+\end{proposition}
+
+\begin{proof}
+Separate automatic and nonautomatic pieces of each support.
+With either argument automatic the upper labels sum to at most
+$.499900+2Y/3477<P_0$.
+Proposition~\ref{arithmetic:law} already applies to each label
+expanded on its full prime list. It remains to consider the
+nonautomatic rectangles.
+
+We give an identity supplying one unrestricted variable for
+each unmarked cofactor. Write $U(n)=\mathbf 1_{n<Y_\lambda}$
+and take a smooth function $H$ of $\log_x n$ with $0\le H\le1$,
+zero below $\lambda-\delta$ and one from $\lambda$ on, where
+$\delta=(\log x)^{-b'}$ as in \eqref{arithmetic:strip}.
+Its derivatives of order $j$ in the exponent cost $O_j(\delta^{-j})$.
+In the convolution algebra through $3x$ of
+\eqref{arithmetic:inverse}--\eqref{arithmetic:log}, put
+\[
+       F_\lambda=H L_U,\qquad
+       D=G_U*\sum_{j=0}^{15}\frac{F_\lambda^{*j}}{j!}.
+\]
+The first product is pointwise. We have $\lambda\ge .070$,
+so $U$ admits the stated inverse and
+$16(\lambda-\delta)>1+\log_x3$ for large $x$. The finite sum
+therefore equals $\exp_* F_\lambda$. Since $\log_* U$ agrees
+with $\log_*\mathbf 1$ below $Y_\lambda$ and $1-H$ vanishes
+on and above this cutoff,
+\begin{equation}\label{signed:rough}
+ \mathbf 1*D
+  =\exp_*\bigl(\log_*\mathbf 1-(1-H)\log_* U\bigr)
+  =\exp_*\bigl(H\log_*\mathbf 1\bigr).
+\end{equation}
+The coefficients lie between zero and one by the nonnegative
+series for $\log_*\mathbf 1$ and its exponential. At a prime
+$p\ge Y_\lambda$ all powers retain their original coefficients
+in the logarithm. At $p<x^{\lambda-\delta}$ the first power is
+deleted, and no higher power can matter unless some $p^b$ with
+$b\ge2$ and $p^b\ge x^{\lambda-\delta}$ divides the integer.
+Thus the right side equals the roughness indicator apart from a
+prime in the transition strip or such a prime power.
+
+The strip costs an arbitrarily small logarithmic error by
+\eqref{arithmetic:strip}. The power exception occurs on
+$O(x^{1-(\lambda-\delta)/2})$ integers up to $3x$, by summing
+the reciprocal tails beginning at the first allowed power for
+$p<x^{(\lambda-\delta)/2}$ and the reciprocal squares above.
+The error estimates of Proposition~\ref{arithmetic:law} apply both
+to the original sums and to the recombined means. The same
+bounds remove repetitions between different slots or blocks.
+For a nonempty block one may impose that its product is greater
+than one, for example by a smooth cutoff zero at one and one
+above $x^{\lambda-\delta}$, since the exponential has no other
+nonzero coefficients below this latter scale.
+
+Each term of $D$ uses only interval truncations of $\mathbf 1$,
+the M\"obius function or $\log$, of exponent at most $\lambda$,
+apart from convolution identities. Factors $H/\log$ on products
+are extended by zero near one and are smooth with fixed
+logarithmic-power derivative bounds on rescaled boxes.
+Consequently $\mathbf 1*D$ supplies one unrestricted smooth
+variable and a bounded number of atoms of size at most
+$x^\lambda$.
+
+Smooth the tests in their permitted arguments only, from inside
+on upper cuts. For \ref{signed:cut} and \ref{signed:marks} expand
+each prescribed prime by $L_{\mathbf 1}$ as in the proof of
+Proposition~\ref{arithmetic:law}. Keep all of its atoms in
+one group when making the choices that follow. In particular
+the total of a prime slot in the test is unchanged. The
+cofactor in \ref{signed:marks} is unrestricted apart from
+roughness. For \ref{signed:colours} the product in each block
+is itself a variable to which \eqref{signed:rough} applies.
+All three products are required to be nontrivial. On squarefree
+integers factorization into these products counts the ordered
+partitions exactly.
+
+For \ref{signed:cut} keep the full mask for the first witnessing
+subset in any fixed order. The product over the subset and its
+complement gives the bilinear estimate $\mathrm B$. For
+\ref{signed:marks} start with the basic marks and adjoin the
+atoms of $D$ of the unmarked cofactor in a fixed order. If the
+total first reaches $a$, it is at most $a+\lambda=1-a$,
+so use $\mathrm B$. Otherwise the unrestricted variable has
+exponent at least $1-a-\zeta=I$, since at most one extra prime
+of size below $\zeta$ has been withheld. Apply $\mathrm L$.
+
+For \ref{signed:colours} write $y_1,y_2,y_3$ for the three
+unrestricted exponents and $u$ for the sum of the exponents
+of the three $D$ inputs. Each $y_i<a$ since its entire block
+is small. Start from a pair of free variables and adjoin all the
+short atoms one at a time, ending with total $1-y_k>1-a$
+up to the harmless normalization of the total. A pair starting
+at or below $1-a$ therefore yields $\mathrm B$. If all three
+pairs start above $1-a$, add all the pair bounds and then
+the two involving $i$ to obtain, respectively,
+\begin{equation}\label{signed:remainder}
+               u\le(3a-1)/2,\qquad y_i\ge1-2a+u .
+\end{equation}
+On the $\mathrm C$ rows some $y_i<r$, whence $u\le r+2a-1$.
+These are precisely the required bounds for $\mathrm T$,
+using the three $D$ inputs together as its arbitrary coefficient.
+
+Choose one point of the support in each nonempty smooth dyadic
+box. Fix its grouping on the whole box before separating the
+weights. In the preceding exponent inequalities one may incur
+$O(1/\log x)$, including the difference between $\log_x N$
+and one. The fixed slack in the estimates absorbs these errors.
+Separate the smooth joint weights and $\psi$ by Fourier expansion
+as in \S\ref{arithmetic:labels}. Each convolution group of fixed
+positive exponent contains a polynomial-sized smooth or M\"obius
+atom giving the small-character condition of $\mathrm B$.
+Sharp truncations on the short atoms are permitted in that
+condition. The unrestricted variables in $\mathrm L,\mathrm T$
+are smooth. There are at most fixed divisor-power multiplicities.
+
+After using the estimates, recombine the coprime means on the
+original rough labels before removing unit restrictions. Their
+main terms are zero by disjointness, as at the end of
+\S\ref{arithmetic:labels}. This proves the three assertions.
+The part removed by restricting either of the last two operations
+to survivors is a test on the full marked factorization allowed
+by \ref{signed:cut}, so it too is null.
+\end{proof}
+
+\subsection{A positive five-factor residual}
+\label{signed:five}
+
+Fix a row of type $\mathrm S$. On the survivors let $D$ be the
+alternating sum of $(-1)^{|J|}$ over small subsets $J$,
+including the empty set, $T_3$ the number of unordered
+partitions into three nonempty small blocks, and $E$ the
+number of unordered triples of prime factors whose three
+pairs are small. Here $D$ is a local count, distinct from the ordinary cost in
+\eqref{intro:onecost} and the coefficient in \eqref{signed:rough}. All three labels are
+null by Proposition~\ref{signed:null}. For $E$ take the
+two larger primes as the basic marks and the smallest
+as the extra one. Its exponent is less than $a/2=\zeta$,
+and the choice uses only these three marks.
+
+Let $S_a$ consist of products of five distinct primes with
+every pair small. This set will account for the five-prime
+correction of \cite[\S4, (4.1)]{Sharp}. We derive its coefficient
+from the three null labels. See also \cite[\S3.3]{SY}.
+Every product in $S_a$ is rough, since pairing the other four
+primes gives each exponent greater than $1-2a$. Its triples
+are large, meaning of total above $1-a$, by complementation,
+so it survives. The prime survives as well.
+
+Indeed $7a<3$ on these rows, whence $3\lambda>a$,
+$7\lambda>1$ and $4a/3<1-a$. In particular small subsets
+have at most two elements. On a survivor complementary
+subsets have opposite flags, as $2a<1$ and $2(1-a)>1$
+with fixed slack. The first column below counts factors.
+\[
+\begin{array}{clrrr}
+ \toprule
+  & &D&T_3&E\\
+ \midrule
+ 1&&1&0&0\\
+ 2&&0&0&0\\
+ 3&\text{one large singleton}&0&0&0\\
+ 3&\text{all singletons small}&-2&1&0\\
+ 4&&0&3&1\\
+ 5&&6&15&10\\
+ \bottomrule
+\end{array}
+\]
+For two primes exactly one singleton is small. For three,
+a large singleton has a small complementary pair. If all
+singletons are small, all pairs are large. For four primes
+all singletons are small, as their complements contain at
+least three factors. In increasing order the middle two
+have sum at most $2(1-\lambda)/3+O(1/\log x)$, by discarding
+the smallest and taking the smaller two of the remaining
+three. This is $4a/3+O(1/\log x)<1-a$. Hence the three
+pairs among the smallest three are small and their opposites
+large. Each small pair gives one partition. For five primes
+each pair has sum at most $1-3\lambda+O(1/\log x)<1-a$
+and must be small. The partitions have sizes $2,2,1$,
+giving $5\cdot3$ choices. Six primes would give complementary
+large triples, and seven or more contradict $7\lambda>1$
+for large $x$.
+
+\smallskip
+\noindent
+The prime row fixes the coefficient of $D$ at one. To make
+$D+bT_3+cE$ vanish on composites with fewer than five factors,
+we need just two rows.
+\[
+ \begin{aligned}
+ \text{three small singletons}\qquad -2+b&=0 &&\Longrightarrow b=2,\\
+ \text{four factors}\qquad 3b+c&=0 &&\Longrightarrow c=-6.
+ \end{aligned}
+\]
+On five factors this leaves $6+15\cdot2-10\cdot6=-24$.
+Extending the counts by zero off
+the survivors gives the pointwise identity on the actual products
+\begin{equation}\label{signed:fiveidentity}
+          D+2T_3-6E=P-24\,\mathbf 1_{S_a}.
+\end{equation}
+Only now do we use the mixed sum. By nullity of the left side,
+\begin{equation}\label{signed:fiveform}
+       M_x(P;g,h)=M_x(24\,\mathbf 1_{S_a};g,h)+o(1).
+\end{equation}
+
+This replacement is confined to the mixed form. At a prime
+the new label vanishes. Even its diagonal mass is quite
+different, since $24\Lambda(S_a)<.00182$ by \eqref{costs:M},
+whereas $\Lambda(P)=1$.
+
+\subsection{The signed residuals on the five later rows}
+\label{signed:later}
+
+On the $\mathrm C$ rows we no longer have $7a<3$, the inequality
+that limited small subsets to pairs. Moreover, we may use three
+blocks only with the short-block restriction on the first three
+rows, and forgo that operation on the last two. We retain the
+freedom to choose coefficients of all available null labels.
+Their values matter when we estimate the square of what remains,
+so we can allow either sign.
+
+For example, at $a=.430$ consider the limiting exponents
+$(.141,.286,.286,.287)$. The only small pairs are the three
+containing the first prime. All cuts are strict, so the example
+persists under small perturbations. Here $(D,T_3,E)=(0,3,0)$
+with the unrestricted counts, giving $6$ on a four-prime product.
+None of the three partitions meets the new cutoff $r=.270$.
+
+For each $\mathrm C$ row write $c(k)$ for the integer attached
+to key $k$ in Appendix~\ref{enclosure:data},
+with zero for every absent key. All three parameters $a,\zeta,r$
+are multiples of $1/200$. On a surviving rough product form a
+sum $V$ (local to this subsection, independent of the multiplier
+in \eqref{intro:onecost}) of the following contributions, in units of $10^{-9}$.
+
+First, for each marked subset of size $d$ count one coefficient
+if the subset is small or becomes small on dropping one of its
+primes of exponent below $\zeta$. Count it only once, including
+when several choices are possible. Use the basic subset alone
+if already small. Otherwise drop the largest eligible prime
+as the extra mark. This is decided by the marked list alone.
+For the marked exponents $u_i$ in increasing order put
+$q_i=\lfloor200u_i\rfloor$ and assign coefficient $c(k)$ with
+\[
+ k=d\,2^{52}+
+ \begin{cases}
+   \displaystyle\sum_{i=1}^d 128^{d-i}\lfloor q_i/4\rfloor,
+                              &d\le4,\\
+   0,                         &d>4 .
+ \end{cases}
+\]
+The empty subset uses key zero. Equal digits keep their
+multiplicities. This is operation \ref{signed:marks}, even
+when $\zeta>2\lambda$, because the extra object is specifically
+a marked prime.
+
+Second, in every unordered partition into three nonempty
+small blocks, for each block of total $u<r$ add
+$c(-\lfloor200u\rfloor)$. Such a block consists of a single
+prime since $r\le2\lambda$. The tag depends only on the
+block total. This is operation \ref{signed:colours} on
+$\mathrm C_1,\mathrm C_2,\mathrm C_3$. On $\mathrm C_4$ and
+$\mathrm C_5$ one has $r=0$, and the second sum is empty.
+Neither operation \ref{signed:colours} nor estimate $\mathrm T$
+is used at these last two levels.
+
+Let $u_{\mathrm C}$ be $P-V$ on the surviving rough products
+and zero elsewhere, where $V$ includes the scale $10^{-9}$.
+By Proposition~\ref{signed:null} the restricted sum $V$ is
+null and the prime always survives. Therefore
+\begin{equation}\label{signed:laterform}
+          M_x(P;g,h)=M_x(u_{\mathrm C};g,h)+o(1).
+\end{equation}
+The sign in this formula is fixed. Only when evaluating the
+squared cost may one replace $u_{\mathrm C}$ by its negative.

@@ -1,0 +1,940 @@
+Application notes for prime gaps of at most 158
+
+S01 is historical. The first edition used the product-height large sieve
+as a hypothesis. Appendix D proves the needed estimate and section 7
+applies it. See YOUNG.md for the comparison with the earlier argument.
+
+The identifiers in SOURCES.md link to the relevant TeX labels and line
+ranges. Labels locate nearby arguments as well as individual formulas.
+The checks below explain elementary steps and changes of conventions.
+
+Elementary background and where to check it
+
+These groups collect short arguments shared by several steps. Check the
+hypotheses each time. The S entries above supply the specialized inputs.
+Chapter letters follow the ledger. D1 through D9 denote Appendix D.
+
+BG1  Arithmetic and counting
+
+In R, B, O, H, T and D use unique factorization, Möbius inversion,
+orthogonality of finite characters and the Chinese remainder theorem.
+The sum of a nontrivial character on a finite group vanishes by translation
+by an element on which it differs from one. Separate coprime local moduli by
+Bézout. For the divisor losses throughout see D1, lines 99–113, including
+rat:supported. For a fixed positive integer h, tau(n)^h <= d_(2^h)(n).
+Indeed, for each p^j exactly dividing n and each level i from 1 to j, put
+one p in the factor indexed by the subset of the h divisors with p-exponent
+at least i. Products over factors whose subset contains a given position
+recover the corresponding divisor. Summing d_k up to x >= 1 costs at most
+x (1+log x)^(k-1) by fixing k-1 factors. The sum with weight 1/n is at most
+(1+log x)^k by dropping the product restriction after bounding each factor
+by x. For Rankin's inequality in arithmetic:allocation bound the indicator
+of a positive ratio >= 1 by its nonnegative power. Check its direction and
+the resulting local sum. Prime asymptotics still require S06a and S06b.
+
+BG2  Finite algebra
+
+In local:four, in particular L lines 495–605, cancel a unit in a differential
+by row and column operations, splitting off an identity between consecutive
+free summands. A bounded acyclic complex of finite free modules splits by
+starting at the last nonzero term, so a quasi-isomorphism between such
+bounded free complexes remains one after reduction. For minimal complexes
+all reduced differentials vanish. Each reduced map is therefore invertible,
+and its determinant lifts to a unit over the local ring. Equivalently, a
+finite generating column x with x=A x and entries of A in the maximal ideal
+must vanish by multiplying by the adjugate of I-A. Images descending inside
+a fixed finite stalk stabilize. The sharper stable image and torsion bound
+are computed there using the multiplication triangle. For distinct scalars
+the Vandermonde determinant is nonzero by its product of differences.
+The Stacks comparisons in L are pointers. BG2 supplies no base change,
+weight, monodromy or duality theorem. Check the sheaf arguments under S02,
+S03, S04K, S04P and S04d.
+
+BG3  Elementary analysis and complex integration
+
+For the integrations in V, I, U, X, Y, G and D use Taylor expansions with
+their indicated remainders, integration by parts and Cauchy's formula.
+For contour moves see NIST DLMF 1.9.29–30 and 1.10.8
+(https://dlmf.nist.gov/1.9.iii and https://dlmf.nist.gov/1.10.iv).
+On a finite rectangle integrate upward on the right and downward on the
+left. With ds/(2 pi i), the right integral minus the left gives the sum of
+residues as the horizontal integrals vanish. Take heights above all poles
+for the parameters fixed. The strip bounds and rapid decay of the smooth
+Mellin weight give this limit. Check the uniform estimates separately.
+
+At rat:short D4 moves from 2 to delta across 1/2, and for the unrestricted
+term from 2 to -1 with possible poles at 1 +/- i tau in conductor one.
+The reflected blocks at rat:dualint move only in the positive half-plane.
+D4 checks the common residue there. At rat:low D6 moves from 2 to delta
+across 1 and D7 matches that residue. At rat:B D8 moves right to 14 without
+a pole for the small blocks, and to delta across 1 on the annuli. See D3
+and S08d for the analytic inputs and D4 for coincident poles. At
+ternary:mellin translation of an imaginary variable stays on its line.
+
+In V lines 207–216 integrate (exp(-a l)-exp(-b l))/l by first integrating
+exp(-z l) over the segment a to b. Positive real parts give absolute
+integrability after this substitution and the principal log difference.
+For pi in I line 485 and U line 165 put x=arctan(1/5), y=arctan(1/239).
+Then tan(2x)=5/12 and tan(4x)=120/119, so tan(4x-y)=1. Since 0<4x-y<pi/2,
+the alternating series enclose pi=16x-4y with the first omitted terms.
+
+BG4  Measures, variation and approximation
+
+In R lines 179–203 the successive uniform fractions follow from the displayed
+density. The remainder bound follows by expectation and Markov's inequality.
+The name Poisson–Dirichlet adds no distributional assumption. At kernel:check
+a finite signed measure zero on closed sets vanishes on all Borel sets.
+Indeed the zero sets of the measure contain the whole space and are closed
+under complements and countable disjoint unions. The smallest such class
+containing the closed sets is closed under intersections. To see this, hold
+one closed set fixed and apply minimality to the class whose intersections
+with it belong to the smallest class. Repeat with any member fixed. This
+gives a sigma algebra, as required.
+
+For probes:bv approximate a continuous test of a sum on the product of the
+compact supports by finite sums of products, using S08b. Uniform variation
+bounds control the error. Each product passes to the weak limit factor by
+factor. For L² tests on bounded boxes first truncate and approximate by
+simple functions, then approximate measurable sets in volume by finite
+unions of boxes and their indicators by continuous cutoff functions. The
+displayed marginal bound controls both errors. Use S08c where integrating
+limits. For Stieltjes integration by parts write b(t)=b(0+)+db((0,t]) for
+the right-continuous representative, interchange with the test derivative
+on a bounded interval and include endpoint jumps. V uses positive-axis
+derivatives and treats the mass at zero separately. For a compactly supported
+extension by zero on the whole line the derivative measure includes both
+ends. Against exp(-i u t), u nonzero, this bounds the transform by total
+variation divided by |u|. See U lines 48–61 and slabs:variation in X, also
+used in Y. For exponential tails take the endpoint limit using decay.
+
+BG5  Norms and duality
+
+In the bilinear, moment and norm estimates use Cauchy–Schwarz, Hölder and
+the triangle inequality for finite sums and integrable products. The
+weighted row and column bound follows by splitting the absolute kernel
+between two square roots in Cauchy–Schwarz with reciprocal positive
+weights, then summing each square in the opposite variable. At rat:dual
+in D1 the norm equals the supremum of absolute pairings with unit vectors,
+by Cauchy–Schwarz and testing against a normalized output. Take the two
+suprema in either order to get the adjoint norm. Conjugation preserves
+that norm. The column set is finite and the rows have finite measure, so
+bounded kernels define continuous pairings and truncation gives density of
+bounded row functions in L². The large sieve and transform estimates are
+checked separately under their listed hypotheses.
+
+Application index by published statement
+
+Additional locations in published-results.txt, including intermediate
+reductions and checks of conventions, are given below. File names are
+relative to manuscript/ or manuscript/chapters/. Numbers are line numbers
+in the frozen TeX. The earlier longer checks above still apply. An entry
+for an intermediate reduction identifies which input reaches that step.
+It does not assert a new external theorem.
+
+S02
+
+local.tex L77-L101 (local:exact)
+The entrywise estimate uses the rank-three bound after rescaling when both
+linear coefficients are nonzero. At zero the separate identity pK₃(0) = 1
+replaces the sheaf estimate. The diagonal is counted directly.
+
+local.tex L117-L134
+The convolution for local:matrix uses the rank-four bound at −ka for k nonzero
+and a a unit. The zero eigenvalue index gives the explicit sum −1. The
+conjugation and coordinate compression are internal operations.
+
+local.tex L364-L381 (local:reciprocal)
+In the four-factor estimate the main kernel on x ≠ y uses rank three with the
+same normalization. The centre is omitted. The error decomposition uses the
+preceding matrix norm, including the rank-four estimate.
+
+ternary.tex L236-L246
+On the diagonal ae = cb the normalized Kloosterman weight and its centred
+version cost at most a constant per prime. With squarefree d this costs a
+subpower and the identical reduced fractions contribute the displayed diagonal
+bound.
+
+ternary.tex L314-L354 (ternary:transition)
+At p not dividing G the average squared kernel is bounded by the rank-three
+estimate on the units, with the scalar mean bounded as well. At p dividing G
+the same bound gives the squared-coefficient sum of the product at a common
+argument. Parseval uses probability measure.
+
+ternary.tex L413-L426 (ternary:marginal)
+A scalar mean in either factor of the marginal calculation is explicitly
+−1/[p(p−1)]. Bound the other factor by the rank-three estimate. For two
+nonconstant factors use the separate curve estimate.
+
+ternary.tex L1121-L1139 (ternary:principal)
+The rank-three bound controls the two extended local vectors in counting norm
+by O(√p). The additive convolution bound comes separately from the quadratic
+Gauss sum. The trivial character is bounded directly.
+
+ternary.tex L1257-L1281
+With three unit frequencies the completed local factor has a nonzero argument
+and is bounded by three. This controls the unit factors in the frequency
+truncation. For vanishing frequencies the elementary factors in ternary:bad
+replace the sheaf bound.
+
+ternary.tex L1330-L1365 (ternary:three)
+At u = 1 subtract the full average, so a centred rank-three product remains.
+Each local term has a nonzero argument, and the mean is no larger in modulus
+than the same pointwise bound. A constant to the number of prime divisors is a
+subpower, giving the trivial N′ bound even at d = 1.
+
+S03
+
+local.tex L408-L454
+Weights on compactly supported cohomology bound the fibre trace in the
+induction after H_c⁰ and H_c² vanish. The weight increase in degree one is
+compensated by the square-root normalization.
+
+local.tex L495-L578
+The second role of the coefficient formalism is the compatible system on the
+fixed open set, passing from finite stalk modules to the rational sheaf with
+its geometric Frobenius action. The finite-level pushforward and base change
+come from the separate S04 entries.
+
+S04K
+
+local.tex L440-L453
+For the tensor on the punctured fibre use the coinvariant description in
+degree two, the tensor break bound and the Euler formula to control the first
+cohomology. Geometric irreducibility and the block at infinity exclude the
+unwanted map.
+
+local.tex L584-L625
+The trace formula is used again over every finite extension on the base and
+fibres. The finite Vandermonde argument with nonzero eigenvalues gives the
+Euler-characteristic relation. The Euler formula then bounds ramification for
+the next induction.
+
+S04P
+
+local.tex L535-L541
+Proper base change identifies the torsion-level fibre complexes for the proper
+projection. Extension by zero is taken first. Passage to characteristic zero
+uses the separate compatibility argument.
+
+S04d
+
+local.tex L475-L495
+The fixed factor, pullback and tensor operations give dualisability over the
+base. Proper pushforward preserves it. Local acyclicity for the identity gives
+the specialization comparison on the base.
+
+local.tex L520-L535
+The coefficient comparison is applied at finite levels to the relative
+complexes before taking inverse systems. This is distinct from base change to
+a geometric point.
+
+S05
+
+arithmetic.tex L821-L827
+The small-conductor condition is supplied by the convolution lemma in B. On
+polynomial scales one atom is large, and for a Möbius atom the lemma uses the
+uniform twist and the supported-divisor split with d bounded by a fixed log
+power. Large v incurs only the stated divisor loss.
+
+signed.tex L166-L176
+After the signed grouping is fixed, the same convolution lemma handles a large
+Möbius atom, including a sharp short truncation. A smooth atom instead gives
+the elementary character bound. Only the Möbius branch uses S05.
+
+S06b
+
+arithmetic.tex L342-L351 (arithmetic:progressions)
+The product over w < p ≤ x of 1 + 1/(p−1) equals the inverse Mertens product
+to x times φ(W)/W. It is O(B₀) with a uniform constant. The 34 powers cancel
+the normalization and D/φ(D) ≤ 2^ω(D) ≤ τ(D). The class selection makes no
+extra independence assumption.
+
+costs.tex L363-L381 (costs:mixture)
+For bin j take a = j/200 and b = (j+1)/200. The finitely many positive
+exponents have a ≥ 1/10. The reciprocal mass is log(1+1/j) + o(1), including
+either endpoint convention. Allow repetitions before dividing by the
+multiplicity factorials. Then log(1+1/j) ≤ 1/j gives the displayed cost.
+
+arithmetic.tex L361-L374
+In the coprime mean the ratio q/φ(q) is at most the complete inverse Mertens
+product up to q. For q in a fixed polynomial range this costs a logarithm. Use
+1 at q = 1.
+
+arithmetic.tex L617-L630
+In the small-prime tail bound, p^θ ≤ e below Z₀. Taking logs of the dominating
+product costs at most 2^K e times the sum of 1/p up to x. Exponentiation gives
+a fixed power of log x, absorbed by the Rankin saving.
+
+arithmetic.tex L774-L783
+For the smoothed coprime mean use the same q/φ(q) estimate, then the ordinary
+harmonic divisor moment up to x^.6. Alternatively the local factor for the sum
+with weight τ(q)^J/φ(q) is 1 + O_J(1/p), so the reciprocal-prime bound gives
+the needed log power.
+
+bilinear.tex L87-L100
+For the conductor sum the positive series over v ≤ x with weight τ(v)^C₁/φ(v)
+is bounded by a product with factors 1 + O_C₁(1/p). For q/φ(q) use the full
+inverse product and absorb a fixed log power. This is the coprime mean in the
+below-range argument.
+
+costs.tex L102-L111
+Before applying the ordinary distribution estimate, the unselected factors
+cost a fixed power of the complete inverse product to x. Thus they fit the
+logarithmic allowances for the two coefficient sequences.
+
+probes.tex L270-L288 (probes:list)
+For the scalar multiplier, take logs and apply the reciprocal-prime law to
+e^(−uℓ)(1−e^(−sℓ)) away from both ends. Near zero use its O(ℓ) bound with the
+log-weighted prime sum. At infinity use exponential decay and sum over
+successive bounded bands as in probes:law. Quadratic remainders cost a tail of
+the reciprocal-square series.
+
+ternary.tex L810-L835
+The dyadic bounds for 1/φ(n) and its sum follow from n/φ(n) ≤ the full inverse
+product to n, at most a log power, including n = 1 separately. A subpower
+suffices, so the elementary divisor bound n/φ(n) ≤ 2^ω(n) works too.
+
+ternary.tex L1058-L1101
+Restoring U/φ(n) and the dyadic sum of 1/φ(n) uses the same uniform bound
+independently of the other indices. The sum is over a single dyadic block. One
+may also use the elementary divisor bound.
+
+ternary.tex L1351-L1356
+Summing u/φ(u) costs at most a fixed logarithm times the block length by the
+complete inverse product, or a subpower by the divisor bound. This is after
+taking the squared cost of the primitive coefficients.
+
+arithmetic.tex L888-L901
+In the final wheel coefficient use the same inverse-product normalization as
+in the ordinary isometry. After removing one coordinate, a coincidence or
+other exceptional local choice contributes O(1/p²). Sum the other 34 diagonal
+factors absolutely before dividing by B₀^34.
+
+probes.tex L241-L248
+Passing from arithmetic:marks to the expected total below δ uses the
+reciprocal-prime law on intervals with a positive lower cutoff. The factor ℓ
+in the summed length cancels 1/ℓ. Send the lower cutoff to zero only after
+obtaining the integral.
+
+S07
+
+ternary.tex L1311-L1327 (ternary:return)
+The product constraint gives the cube of the Gauss sum divided by p. A
+nonprincipal character modulo the prime p is primitive, so division by p−1
+gives √p/(p−1) in modulus. The trivial sum is −1, giving 1/[p(p−1)], including
+p = 2. The nontrivial factors have coprime conductors, giving √u/φ(u), and
+twists by units do not change the modulus.
+
+ternary.tex L735-L746 (ternary:mellin)
+The primitive transform from the Poisson step is used a second time when its
+modulus √C₀ cancels the conductor in the Mellin prefactor. Unit twists
+preserve the normalization. The resulting factor is √X_i.
+
+ternary.tex L1140-L1185 (ternary:density)
+The projected nontrivial quadratic factors give a primitive character modulo
+their product k′. For k′ > 1 the additive expansion and harmonic sum give the
+interval bound √k′ log(2k′) up to a constant. Partial summation uses it before
+summing the f series. When k′ = 1 the argument counts integers instead.
+
+ternary.tex L976-L994 (ternary:eighthbound)
+The long-factor eighth-moment calculation uses the primitive character
+transform and its square-root modulus through the dual formula. The principal
+case and the low-frequency branch remain separate.
+
+bilinear.tex L86-L102
+The second conductor range applies the primitive large sieve to both
+sequences, via the normalized expansion proved in bilinear:sieve. The v masks
+are fixed first, and the length and spacing estimates are applied to the
+resulting coefficients.
+
+ternary.tex L756-L777
+The dual-product sieve uses ternary:ls after grouping representations at equal
+integers. The shared conductor and time phases have modulus one. The common
+coefficients permit the primitive expansion in that lemma.
+
+ternary.tex L780-L800 (ternary:fixed)
+For a fixed primitive nonprincipal character the dual transform uses the same
+complete Gauss sum. The subsequent one-polynomial time estimate does not sum
+over new conductors. At conductor one ordinary Poisson and the restricted time
+range replace the nonprincipal argument.
+
+ternary.tex L1348-L1365
+The squared cost after the return uses √u/φ(u) from the complete primitive
+expansion, summed over at most φ(u) characters. The case u = 1 has its own
+trivial bound.
+
+ternary.tex L126-L142 (ternary:why)
+The preliminary unit-frequency example uses the modulus √u/φ(u) for characters
+nontrivial at each local prime. This is the squarefree product of the prime
+coefficients derived in ternary:return. This example has u > 1.
+
+S08a
+
+arithmetic.tex L179-L199 (arithmetic:shape)
+At fixed positive cutoff the ordered marked-prime law is restricted on
+continuity sets. The size-biased factors are bounded on these sets. Remove the
+cutoff after the limiting computation. The exhaustion has the full
+bounded-total mass, without an assertion about uniform errors down to zero.
+
+arithmetic.tex L203-L216 (arithmetic:denominator)
+For products of erasures the two independent extra coordinates have finite
+limiting masses and negligible prime coincidences. The inner products use the
+continuity sets checked in arithmetic:masks. The same test applies without the
+extra coordinates.
+
+arithmetic.tex L264-L285 (arithmetic:masks)
+Apply convergence only after testing the limiting boundaries. At a positive
+threshold only finitely many fragments matter. The active equalities on each
+ordering are null affine slices. Empty tails and constant comparisons after
+rounding are treated separately.
+
+arithmetic.tex L873-L886
+For the last-slot calculation the prime number theorem and reciprocal masses
+give the limit first on continuous tests. The simplex cuts have null boundary
+in the stated sense. Squeezing by fixed upper and lower continuous tests is
+the continuity-set reduction. Keep the prime component separate.
+
+costs.tex L155-L173 (costs:lift)
+The diagonal term factors into harmonic masses. The one-dimensional auxiliary
+cutoff is a continuity point and all the retained cutoffs are those already
+checked in arithmetic:masks. The bounded mark multiplicity and the uniform
+exceptional-pattern estimate precede passage to the limit.
+
+comparison.tex L31-L44 (comparison:inner)
+The inner rectangle and products of erasures apply the established arithmetic
+law and continuity-set extension. The fixed subdivision and scalar
+coefficients leave only finitely many limits and the inner support satisfies
+2X < P₀.
+
+comparison.tex L160-L172
+Apply the rough-label law to the finitely subdivided residual tests. Affine
+boundaries are handled by the strip estimate before taking the harmonic limit.
+This step does not transfer the limiting zero-volume rejections to pointwise
+inequalities.
+
+comparison.tex L259-L274 (comparison:telescope)
+The shell inequalities are finite in number. Their weighted sums use the same
+erasure-product limit and continuity sets as comparison:inner. There is no
+growing family of endpoints.
+
+probes.tex L92-L101 (probes:diagonal)
+The marked-prime consequence with one fragment above ρ gives the density on
+[0,Y]. At most one such fragment occurs because Y < 2ρ. The boundary of the
+chosen positive band has measure zero.
+
+probes.tex L291-L327 (probes:list)
+At bounded totals use fixed positive band endpoints for fragment counts. The
+limiting laws have no mass on those boundaries and the total has a density.
+The subsequent monotone closure uses dominated convergence.
+
+signed.tex L64-L77
+The automatic part uses the rough-label law on the specified rectangle. The
+shell and root restrictions have the continuity property checked in
+arithmetic:masks. The later smoothing on other rectangles has its own strip
+argument.
+
+conclusion.tex L50-L58
+For the two ordinary inner products, the common full-tuple event makes B² and
+BF agree in the limiting harmonic pairing. The ordinary isometry uses the same
+boundary check as arithmetic:denominator.
+
+costs.tex L275-L291 (costs:polygon)
+Use the reciprocal-prime limit on bounded positive exponent ranges. Normalize
+finite masses if positive. The boundary of the polygon and the repeated-prime
+diagonal have zero limiting planar mass. The bounded integrand can therefore
+be integrated on the polygon.
+
+S08b
+
+probes.tex L413-L424 (probes:bv)
+For weak convergence of convolutions on compact supports approximate a
+continuous function of the sum uniformly by a polynomial on a common compact
+box. Its expansion is a finite sum of separated terms. Uniform variation
+bounds control the approximation. This argument works with signed measures,
+independently of the probability version of the continuity-set theorem.
+
+S08c
+
+slabs.tex L341-L359 (slabs:tinycost)
+After the union bound over the 35 possible omissions, discarding the caps and
+inserting the exponential yields a nonnegative integrand. With finite one-site
+measures on [0,Y], Tonelli separates the unrestricted factor I₀ from the 34
+identical factors J_j. The common scalar bound 46² applies before separation.
+
+virtual.tex L333-L358 (virtual:tiny)
+In each bin bound the nonnegative integrand first. Integrating the virtual
+reciprocal factor costs at most (log 35)/34. Among the 34 remaining sites
+leave one unrestricted even if the virtual site was exempt. Tonelli gives I
+times 33 factors J(ℓ_r). The two sums over 35 choices index the virtual site
+and the exemption separately.
+
+arithmetic.tex L156-L174 (arithmetic:marks)
+The factorial-moment measures use finite products with a positive lower
+cutoff. On bounded totals the number of retained fragments is bounded. The
+integrals for inclusion and exclusion are finite, justifying integration in
+each order and the finite signed combination.
+
+arithmetic.tex L879-L886
+After the strip estimates the limiting density on a fixed rough simplex is
+bounded since each coordinate is at least η. One may integrate the last slot
+first and pass to a sharp test by bounded approximation off the null boundary.
+
+costs.tex L155-L173 (costs:lift)
+The limiting product after dropping coincident primes is a product of finite
+positive site measures. The bounded squared array and independent auxiliary
+cutoff justify factoring the diagonal mass into its norm and the auxiliary
+mass.
+
+costs.tex L513-L537
+In the scaled simplex integral the denominator factors are positive and
+bounded away from zero. The slice integral and its first moments use
+nonnegative bounded functions on a bounded domain, with symmetric permutations
+performed before deleting a possibly asymmetric pair.
+
+ternary.tex L733-L777
+After removing the damping, the three independent Mellin weights are
+absolutely integrable. Apply Cauchy with the product of their absolute values
+and integrate the nonnegative squared bound. Common time and conductor phases
+disappear before applying the sieve.
+
+ternary.tex L976-L994 (ternary:eighthbound)
+At each dyadic length, Hölder applied with the integrable absolute Mellin
+weight passes to the eighth moment. The nonnegative bound may be integrated
+after the character and time sums.
+
+ternary.tex L1018-L1048 (ternary:coupling)
+The product of the finite weighted counting measures and the bounded time
+interval is finite. Evaluate the nonnegative moment bounds by summing and
+integrating in either order before Hölder with the common measure. The
+auxiliary frequencies were fixed first.
+
+ternary.tex L1280-L1297
+In separating q/Q, smooth cutoffs have integrable transforms. Two integrations
+by parts give a factor 1/(1+v_i²) for each independent frequency, so the three
+inverse integrals may be interchanged with the finite sums.
+
+rational-1.tex L66-L77
+Dual row pairings are products of counting measure on finite sets and Lebesgue
+measure on finite intervals. Square-integrable row functions are integrable
+there, so the two-row expansion is absolutely integrable before the later
+Mellin estimates.
+
+rational-3.tex L21-L45 (rat:fe)
+With the zero term removed and Re s > 1 the sum of absolute Mellin integrals
+converges. Split at one and use Gaussian decay at infinity, uniform on compact
+sets of s after multiplying by the indicated powers, for the transformed
+integrals.
+
+rational-4.tex L38-L53 (rat:short)
+The reduced short block is finite. The common-divisor series converges
+absolutely on the starting line and the smooth Mellin weight is integrable
+there. Interchange precedes moving the contour.
+
+rational-5.tex L23-L40
+For the shifted short sum the scalar weight is integrable on the fixed line
+off the pole. The height and character mean squares give nonnegative bounds
+for the Mellin integral after the common cutoffs have been fixed.
+
+rational-6.tex L23-L43
+The smooth compact time weight is integrable. Its transform may be taken term
+by term in the finite character expansion. Repeated integration by parts gives
+the decay used for the spacing bound.
+
+rational-8.tex L120-L141
+Use ordinary Lebesgue measure in the three frequency variables. Compact
+rescaled supports in the short annuli, rapid decrease in the long ones and the
+integrable Mellin majorant justify iterated estimates of the mixed derivatives
+and inversion.
+
+probes.tex L338-L366
+The measures for a bounded-variation band use its finite variation measure on
+a compact interval. Integrating along the segments of length ℓ before the
+signed derivative measure is justified by the variation bound times the
+largest length.
+
+probes.tex L388-L411
+Use absolute variation to take marginals before tensoring and applying the two
+L² bounds. Each compactly restricted nonnegative majorant can be integrated by
+coordinates. This also justifies integrating against the signed tensor after
+the estimate.
+
+probes.tex L413-L424
+In the smoothing limit the translates fail the pointwise test at finitely many
+jumps. Uniform variation and the stated marginal estimates give the majorants
+in r and z. Pass to the limit first for continuous tests, then extend by the
+norm bound.
+
+probes.tex L443-L478 (probes:orbits)
+The terms with one or two distinguished sites on either side use finite
+products of the same measures. The local integrals may be grouped by the sites
+of each assignment under the marginal bounds. The orbit multiplicities are
+then a finite count.
+
+kernel.tex L255-L268
+Both marginals of the total variation measure are bounded on the compact label
+interval. Cauchy on that positive measure and integration in the two
+coordinate orders allow L² tests of the signed kernels.
+
+kernel.tex L301-L325
+Multiplication of two angular arrays integrates the product of two finite
+variation measures before projecting by addition. The profile factors and real
+exponential weights are bounded on the support. All regroupings of the angular
+sums are finite.
+
+kernel.tex L443-L479 (kernel:correlate)
+For the test moments split into finitely many cells. On each piece the two
+profile factors and the polynomial approximant to the exponential are bounded.
+Changing order before polynomial integration is therefore absolute.
+
+unmarked.tex L65-L105 (unmarked:four)
+The two erased coordinates are integrated with their separate caps. The
+profiles and site measures are bounded on the relevant compact intervals and
+the shell prices are finite. The resulting integrals against the
+retained-total law are absolutely convergent.
+
+slabs.tex L49-L64
+For a first failure take a finite union bound on the nonnegative integrals.
+Dropping an additional restriction or double counting overlapping tests only
+raises the bound. The split of total ranges is made before estimating the
+three integrands.
+
+slabs.tex L88-L119 (slabs:step)
+The first-draw law gives a nonnegative convolution, including the
+zero-fragment atom. Integrate by components of the split law before bounding
+each density on its mesh interval.
+
+slabs.tex L177-L209
+The variation estimate bounds the untagged transform by a constant times 1/f
+for positive f. The resulting 33 powers give a summable majorant, permitting
+integration of the infinite periodic expansion against each bounded profile
+test before truncation.
+
+slabs.tex L314-L337 (slabs:small)
+The size-biased first draw is uniform at fixed total. Condition on that draw
+in the nonnegative exponential weight and use the residual law, giving the
+one-dimensional integral comparison for the small-cut recursion.
+
+virtual.tex L139-L183 (virtual:step)
+For the rounded cut the virtual site has no g² factor. Bound its measure by
+the nonnegative step majorant and integrate the reciprocal first. The integral
+is at most (log 35)/34, including the case x_j = 0 with positive remaining
+length. Empty intervals contribute zero.
+
+virtual.tex L242-L271
+The retained convolution has 32 untagged decaying factors. The absolute
+frequency tail is summable. Use it against the shell integrals and cyclic
+prefix sums, with the virtual factor bounded independently of frequency,
+before truncation.
+
+marked.tex L20-L53 (marked:bg)
+Use the finite variation of each marked measure and the ordinary-site density
+on the remaining 31 to 35 sites. The profile restrictions precede the density
+replacement, whose error bound includes negative arguments. The product and
+displacement projections may be formed in either order.
+
+marked.tex L522-L539 (marked:total)
+For each product apply the absolute Fourier coefficient estimate from
+kernel:wiener to the paired measure. The absolute sum gives the same
+domination at the atoms. The subsequent finite inverse transform and rounding
+estimate are separate.
+
+marked.tex L586-L599
+For the error in the background inversion use the uniform unmarked density
+error against a product of finite variations. Cauchy on the two translated
+real profiles bounds the inner integral before integration over displacements.
+
+conclusion.tex L27-L46
+In the two linear pairings the adjoint from virtual:def integrates the erased
+coordinate against the other sites with the common event on the full tuple.
+The reciprocal bound makes this nonnegative majorization integrable. The
+quadratic terms use the previously established prices:operators estimate.
+
+ternary.tex L780-L800 (ternary:fixed)
+For the fixed-character time estimate use the same finite sliding-sum argument
+as in ternary:ls. Its time transform is square integrable. The principal zero
+mode is handled separately.
+
+ternary.tex L965-L977
+The fourth power of the original polynomial is again a finite polynomial. On
+the short branch the Plancherel argument of ternary:ls applies at the enlarged
+time scale. On the long branch it applies at each fixed dual Mellin variable.
+
+probes.tex L241-L248
+The marked fragment mass is nonnegative. Count first above a positive cutoff
+and integrate the residual total up to D−ℓ. The expected small-fragment bound
+follows by restricting the length integral, dominated by D on [0,D].
+
+comparison.tex L31-L44 (comparison:inner)
+The harmonic product for the two erasures has distinct erased coordinates.
+Apply the product-measure argument of arithmetic:denominator with the masks
+retained on the corresponding full roots.
+
+slabs.tex L128-L141 (slabs:transform)
+Each coefficient integrates a bounded tilted density on a finite cell.
+Multiplication of these integrals represents independent site convolution. The
+equality and inequality of the two tagged sites partition the finite
+expansion.
+
+virtual.tex L61-L86
+The adjoint’s erased-site integral uses the single capped-site density and 34
+retained sites. All profiles and real tags are bounded and the domain is
+finite, so integrating the virtual factor before the retained law is
+legitimate on each fixed shell.
+
+costs.tex L217-L242 (costs:M)
+The gap change has absolute Jacobian 1/5. On the ordered simplex the
+denominators are bounded away from zero. The nonnegative weighted volume can
+be sliced in the radial variable R and the uniform proportions, with the
+radial weight proportional to R³. Integrate the slice bound over the
+difference interval.
+
+arithmetic.tex L810-L820
+In the smooth separation the compact box and the mixed derivative bounds make
+the coefficient integrals absolute. For periodization use the product rule
+before summing the absolutely summable modes. Equivalently real-line inversion
+can be iterated on each coordinate.
+
+signed.tex L166-L176
+The same absolutely convergent coefficient integrations as for arithmetic:log
+separate the smooth weight on a fixed box after grouping. Neither the sharp
+mask nor the Möbius factor needs a pointwise inversion theorem.
+
+rational-5.tex L66-L78
+Before separating time variables retain interval pairs meeting the support.
+The smooth difference kernel has integrable Fourier transform by rat:time. The
+finite intervals, integrable row factors and this majorant justify the
+interchange with the frequency integral.
+
+S08d
+
+arithmetic.tex L810-L820
+Expand the compactly cut off joint weight in the logarithms of the rescaled
+variables. Periodize inside a larger fixed box and apply smooth Poisson
+summation in each variable. Repeated integration by parts pays for truncation
+against the crude progression bound.
+
+local.tex L271-L280
+For the smooth box separation choose periods larger than the supports. The
+shifted periodization formula gives the Fourier series with positive
+translation phase. The derivative bounds give a summable absolute coefficient
+bound before applying Cauchy.
+
+bilinear.tex L342-L348
+The extension in d/Δ is supported on a fixed larger interval. Smooth
+periodization gives separate modes and the uniform derivative estimates give a
+summable bound independently of the two frequencies.
+
+smooth.tex L330-L350 (smooth:phase)
+For the short range apply the same progression Poisson formula in m at modulus
+L. The zero mode has already been removed. Rapid decay gives the cutoff in k
+and the factor M/L.
+
+smooth.tex L350-L360
+The compactly rescaled smooth weights in the short-range sum are separated
+into modes before the incidence bound. This is the same periodization with
+summable derivatives as for the local boxes.
+
+signed.tex L166-L176
+After fixing the grouping on each dyadic box use the logarithmic Fourier
+separation of the arithmetic reduction on its smooth factors. The sharp short
+atoms are not transformed.
+
+costs.tex L117-L131
+The auxiliary square uses the series of a smooth function in the rescaled m
+coordinate only. Its support lies strictly inside one period, and two or more
+extra derivatives give absolute summability with the required v derivatives.
+
+ternary.tex L1280-L1297
+The Fourier weight for each Poisson coordinate uses the same transform
+conventions as the original completion, now with a smooth auxiliary inverse in
+q/Q. The integration measure is adjusted to the choice of angular or cyclic
+frequency.
+
+rational-4.tex L38-L53 (rat:short)
+Absolute convergence on the line 2 gives the Mellin representation for the
+short block. The pole of ζ(2s) at 1/2 has residue 1/2 before applying the
+Euler factors. This is the pole from the common-divisor series.
+
+rational-4.tex L85-L105
+At conductor one the residue at one and the regular part of ζ yield the paired
+expression at 1 ± 2iτ. The singular terms cancel in the combined expression,
+with the coincident case taken by continuity.
+
+ternary.tex L494-L506 (ternary:hybrid)
+Separation in real logarithmic coordinates uses the smooth compactly supported
+Fourier convention. With angular phases the inverse has a 1/(2π) factor per
+frequency. The integrable density is justified by the mixed derivative
+estimates and S08c.
+
+rational-7.tex L54-L74 (rat:cut)
+The inserted constant matches the residue already computed at the low-modulus
+step. The sum over d is a finite arithmetic cancellation at fixed D. The
+estimate of the remaining difference uses the later shift on positive annuli,
+with the diagonal at u = 0 treated separately.
+
+rational-7.tex L119-L127
+For the shifted low-modulus term use the continuation of the Euler series and
+the fixed-line zeta bound from D.3. The direct time integral is against the
+compactly supported weight. Rapid Mellin decay absorbs the polynomial growth.
+
+rational-8.tex L106-L116
+On a positive annulus the shift of the integral for B crosses the pole at one
+with the stated Euler factors. The residue is taken before estimating the
+remaining integral on the line δ.
+
+local.tex L163-L180 (local:box)
+Complete the smooth majorant in E and j on the q lattice. The linear shear
+j−zE gives h+zν in the first dual factor. The two scales give AB/q², with the
+zero mode isolated before the decay estimates.
+
+rational-4.tex L62-L82 (rat:common)
+For each disjoint finite short block, ζ(2s) contributes residue 1/2 at s =
+1/2. The gamma factor, conductor power and mask ratio are one there. The sum
+of residues equals the short residue with all its original local factors.
+
+rational-6.tex L121-L127 (rat:low)
+Invert the smooth positive-scale weight first on the line 2, where the Euler
+series is absolute. The ζ(v) pole at one gives Q C_s/(rs) after shifting to δ.
+Keep the character mask in the coefficient.
+
+rational-8.tex L72-L85
+For H ≤ 1 move rat:B right from 2 to 14. No pole is crossed. Rapid Mellin
+decay justifies removal of the horizontal segments. At u = 0 the original
+expression vanishes and the power on the new line has real exponent 13.
+
+rational-5.tex L66-L78
+Use the angular frequency normalization of rat:time in the two opposite row
+phases. Translating an interval changes the resulting coefficients by phases
+only.
+
+S09b
+
+kernel.tex L270-L293 (kernel:mass)
+For every real u ≥ 0 the argument (u−.01)/(u+.01) belongs to [−1,1]. This
+includes all shifted labels through .59. The two Legendre factors have modulus
+at most one, so the variation estimate follows by 2g(x)g(y) ≤ g(x)² + g(y)²
+before taking the marginals.
+
+unmarked.tex L35-L51 (unmarked:inverse)
+On the nonnegative real support each Legendre tag has modulus at most one by
+the same rational change of variable. Taking the supremum of one factor and
+the masses of the others gives 576 times 1.01^(K−1). The translate estimate
+then uses the geometric damping. This bound is on the real densities.
+
+slabs.tex L177-L198 (slabs:decay)
+A real site label in [0,Y] gives a Legendre argument in [−1,1]. At tilt 18
+each tagged vector has ℓ¹ norm at most the untagged zero-frequency mass L₀.
+The variation estimate on the remaining untagged factors supplies m_f.
+Together the entrywise bound is L₀² m_f^33. The complex disks for quadrature
+use a different bound.
+
+specification.tex L20-L38 (intro:trial)
+The normalization is P_a(1) = 1. For u ≥ 0 the map (u−.01)/(u+.01) is in
+[−1,1], so all the real tags have modulus at most one. The site formulas use a
+= 0,1,2,3, with the zeroth tag identically one. Complex evaluations elsewhere
+require separate estimates.
+
+unmarked.tex L20-L33 (unmarked:density)
+The two angular means separate according to equality of the chosen sites. P₀ =
+1 gives the empty tag. Real tags are bounded by one before transformation.
+
+unmarked.tex L184-L202
+The order-16 positive rule on each one-site piece uses exactness to degree 31.
+The disk of radius .001, subdivision at the cap and ratio at most 1/8 give the
+Taylor remainder through the stated general quadrature estimate. The explicit
+low-degree formulas on this disk supply the complex bound.
+
+unmarked.tex L208-L223
+The scaled primitive series has an analytic disk of radius 8. Inside the
+larger evaluation interval the ratio to the radius is below .12501. Apply the
+coefficient estimate from degree 22 and integrate the resulting absolute bound
+through each step.
+
+unmarked.tex L225-L257
+For the final shells, use order 14 and exactness through degree 27 after
+splitting at all branch changes. The half length is at most .0000415, so the
+.001 disk gives ratio at most .0415. The transform bound uses the earlier real
+tag estimate on the coefficient integrals before continuing in the total.
+
+slabs.tex L128-L145 (slabs:power)
+In the tagged convolution the real zeroth Legendre factor equals one. The
+diagonal and distinct-site terms use this identification before the cyclic
+product.
+
+slabs.tex L345-L359 (slabs:tinycost)
+The real angular means in the small-cut integral have absolute value at most
+one. Thus the sums of absolute profile coefficients give the indicated upper
+bounds for F and U, and their sum bounds R. No complex-domain estimate enters
+this step.
+
+virtual.tex L96-L118
+The first four normalized Legendre polynomials give the displayed low-degree
+formulas. The bound by one on the real interval charges the variable profile
+error to unsigned mass W_t0 even if a tag changes sign.
+
+virtual.tex L120-L137 (virtual:sup)
+Every mean w_a of the 34 retained real tags has absolute value at most one,
+with w₀ = 1. Thus the sum of coefficient radii bounds the error of the linear
+form, and the entrywise sum of absolute centres plus that radius gives the
+displayed supremum.
+
+virtual.tex L242-L254
+At the retained sites the same real-tag bound as in slabs:decay controls two
+tagged arrays by L₀. The convolution with 34 sites therefore uses L₀² m_f^32.
+The untagged integration-by-parts estimate supplies the frequency decay.
+
+virtual.tex L274-L295
+The 24-point rule on each rescaled half-cell is positive and exact through
+degree 47. The holomorphic disk of radius 5 and the explicit bound through
+570ω give the degree-48 geometric remainder. The error is charged to both the
+rule and the integral. Node and weight radii are carried separately.
+
+marked.tex L448-L464 (marked:prod)
+The estimate of discarded modes uses the bound by one on each shifted real
+Legendre factor, including orders through 23. The separate bound on the
+numbers T_lrs comes from the exact rational triangle calculation with its
+factor 2l+1.
+
+unmarked.tex L282-L297
+In the real error propagation each tag is bounded by one. The erased column
+norm is at most 80 times the unsigned one-site mass, then at most 80√(1.01Y)
+by Cauchy. This bounds the cost of the background replacement uniformly in the
+shell.
+
+marked.tex L26-L51 (marked:bg)
+For real labels the tags have modulus at most one. Take total variations as in
+kernel:mass before convolution. Normalizing the two angular sums by 35 gives
+the convex combinations of the product bounds.
+
+marked.tex L334-L351
+At the projection nodes the real angular factors cost at most one. The
+conversion and summation errors use this bound only for real arguments.
+Analytic continuation in marked:ellipse uses separate complex bounds.
+
+virtual.tex L338-L356 (virtual:tiny)
+The bounds for the real linear forms in virtual:sup, which used the tag bound,
+give the constants 4.2 and 2.1 on the two small-cut sums. No Legendre
+polynomial is assigned to the site carrying only the reciprocal weight.
+
+marked.tex L266-L293 (marked:fold)
+Expansion on a cell uses the shifted real Legendre polynomials with
+normalization at 1. Orthogonality gives the factor 2ℓ+1, the triangle
+expansion is exact rational algebra, and reflection yields the parity factor
+on the other triangle.
+
+virtual.tex L128-L137 (virtual:quad)
+The estimate of the linear-form error uses the real bounds on the w_a in
+virtual:sup and w₀ = 1. Squaring with 2ab ≤ a²/2 + 2b² gives the coefficients
+3/2 and 3 without any probabilistic independence assumption.
+
+Further use locations recorded during review
+- BG1 manuscript/chapters/rational-2.tex#rat:lift
+- BG2 manuscript/chapters/local.tex#local:matrix
+- BG2 manuscript/chapters/local.tex#local:periods
+- BG3 manuscript/chapters/bilinear.tex#bilinear:sieve
+- BG3 manuscript/chapters/rational-1.tex#rat:integer
+- BG3 manuscript/chapters/rational-3.tex#rat:fe
+- BG4 manuscript/chapters/slabs.tex#slabs:law
+- BG4 manuscript/chapters/slabs.tex#slabs:small
+- BG5 manuscript/chapters/hybrid.tex#hybrid:bound
+- BG5 manuscript/chapters/ternary.tex#ternary:opbound

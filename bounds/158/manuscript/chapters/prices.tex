@@ -1,0 +1,208 @@
+\section{Shell prices and bounds for erasure}\label{prices}
+
+Here we specify $p,q$ in \eqref{comparison:hits} by rational
+arithmetic. The choices needed to reproduce the comparison are the
+row data of \S\ref{spec:rows}, the mixture and residual data of
+Appendix~\ref{enclosure:data}, and the block records in
+Appendix~\ref{data:seed}. The purpose of rounding is to make the
+inner charge larger at every step. The final reciprocal therefore
+gives a valid lower value of $p$.
+
+\subsection{Inputs for one prefix}\label{prices:inputs}
+Read $a_l$ in ordinary exponent units for $\mathrm S_l$,
+$1\le l\le81$, put $\delta_l=a_l-.4$ and set $\delta_0=0$.
+These differences increase from $.000074$ to $.028231$.
+For clarity, the annular and exterior inputs from
+\eqref{costs:M} and \eqref{costs:J} are
+\begin{align*}
+ A_l&=\frac{3300\cdot625}{720}
+                (\delta_l^4-\delta_{l-1}^4),\\
+ J_l&=\bigl(1230-1100\min(\delta_l,.0264)\bigr)\delta_l^2
+ \begin{cases}
+ 1,&\delta_l\le .0264,\\
+ \displaystyle\frac{628}{617}
+       \left(\frac{.1472}{.2-2\delta_l}\right)^2,&\delta_l>.0264 .
+ \end{cases}
+\end{align*}
+The second branch occurs six times. Here $\delta_l$ denotes the
+quantity called $d_l$ in \S\ref{costs:five}. In this section we
+reserve $d_i$ for the prices of the five later rows and the
+terminal row.
+
+\begin{samepage}
+Let $t_1,t_2,t_3$ be the undiluted integer mixture shares of the
+unmarked radii $r_1=.0999$, $r_2=.2199$, $r_3=.2760$, and let
+$T_{\rm mix}$ be the sum of \emph{all} undiluted shares, including
+the marked ones. Its exact value is $999999999998$. For $j=1,2$ form
+\[
+ L_j=\frac{124}{125T_{\rm mix}}\sum_{a=1}^3 t_a r_a^j
+                +\frac{(.0699)^j}{125}.
+\]
+Then $L_1=K_P=33537418276914897/124999999999750000$ and
+$L_2=\sum_m\lambda_m s_m^2$.\par
+\end{samepage}
+By \eqref{comparison:terminal} take
+$d_6=10^{-18}\lceil 10^{18}(L_1-L_2)/L_1^2\rceil$.
+Use the first five $d_i$ directly from \eqref{costs:full}.
+The complete list in the order used below is
+\[
+ \begin{array}{c|r@{\qquad}c|r}
+ i&10^{18}d_i&i&10^{18}d_i\\ \hline
+ 1&550808538222859167&4&1065134067272878168\\
+ 2&625344697068963665&5&1335845685298959493\\
+ 3&803723422765155538&6&2700172048053611395
+ \end{array}
+\]
+The sixth entry already includes the correction. These are prices
+before division by the common share of a prefix.
+
+\subsection{Integer recurrence}\label{prices:recurrence}
+Set $E_0=10^{34}$, $R_p=10^{15}$ and $R_q=10^{13}$.
+Index the rows in increasing level by $i=0,\ldots,87$, with
+$\mathrm P$ at $0$, the $\mathrm S$ rows at $1,\ldots,81$,
+the $\mathrm C$ rows at $82,\ldots,86$, and the terminal row at
+$87$. For a level $T_i$ in integer millionths, including
+$T_{87}=10^6$, use the cut
+\[
+ k_i=\left\lfloor\frac{3477T_i}{286600}\right\rfloor .
+\]
+These are $k_i=6379+i$ through $i=81$, followed by
+$6464,6478,6492,6520,6566,12131$.
+
+Read the $282$ records in order as
+\[
+ (j_b,Q_b^{\rm int},(W_{b,1},\ldots,W_{b,81},W_{b,*})).
+\]
+Check that the ends increase strictly from $j_0=3190$ to $j_{282}=3477$,
+that the $Q_b^{\rm int}$ are positive and strictly increasing, and
+that all shares are nonnegative with $W_{b,81},W_{b,*}>0$.
+The first end is $3192$. Give shells $j_{b-1}<r\le j_b$ the
+integer $\widehat q_r=Q_b^{\rm int}$, with $\widehat q_r=0$
+for $r\le3190$. Use $Q_b=Q_b^{\rm int}/R_q$ and
+$\rho_b=1/Q_b-1/Q_{b+1}$ as in \S\ref{comparison:prefixes},
+the last subtracted reciprocal being zero.
+Start integers $I_r=0$ for $1\le r\le3189$.
+
+Within each record suppress $b$ on the shares. Divide by their
+own sum $W=W_*+\sum_{l=1}^{81}W_l$ to obtain $w_l=W_l/W$ and
+$w_*=W_*/W$. First compute suffix sums backwards, then a running
+sum forwards, both starting at zero,
+\begin{align*}
+ L_{82}'&=0,&
+ L_l'&=L_{l+1}'+\left\lfloor E_0w_l/J_l\right\rfloor
+                 &&(l=81,\ldots,1),\\
+ N_0&=0,&
+ N_i&=N_{i-1}+\left\lceil E_0^2 A_i/L_i'\right\rceil
+                 &&(i=1,\ldots,81).
+\end{align*}
+The integers for this prefix are
+\begin{align*}
+ R_i&=\left\lfloor E_0^2/N_i\right\rfloor
+                      +\left\lfloor E_0w_*/d_1\right\rfloor ,
+ &V_i'&=\left\lceil E_0^2/R_i\right\rceil
+                           &&(1\le i\le81),\\
+ &&V_{81+l}'&=\left\lceil E_0d_l/w_*\right\rceil
+                           &&(1\le l\le6).
+\end{align*}
+All denominators are positive, which can also be checked by
+testing $L_{81}'>0$, $N_1>0$ and $R_{81}>0$ in each record.
+Indeed $L_i'/E_0\le v_i$, so $N_i/E_0\ge c_i$ in
+\eqref{comparison:annuli}. It follows that
+$R_i/E_0\le 1/c_i+w_*/d_1$. Thus $V_i'/E_0$ bounds the
+corresponding scalar cost in \eqref{comparison:prefix} from above
+for every row, including the terminal one.
+
+To assign these integers set
+\[
+ l_i=\max(0,\min(3189,k_i-j_b))\qquad(0\le i\le87).
+\]
+For $i=1,\ldots,87$ add $\lceil\rho_b V_i'\rceil$ to
+\emph{each} $I_r$ with $l_{i-1}<r\le l_i$. This is exactly the
+first covering rule, leaving $r\le l_0$ free. Equal consecutive
+cuts make no contribution. After the final record set
+\begin{equation}\label{prices:values}
+ \widehat p_r=
+ \begin{cases}
+ \left\lfloor R_p E_0/(E_0+I_r)\right\rfloor,& r\le3189,\\
+ 0,& r>3189,
+ \end{cases}
+ \qquad p_r=\widehat p_r/R_p,\qquad q_r=\widehat q_r/R_q.
+\end{equation}
+The construction gives $I_r/E_0\ge D_r$ in
+\eqref{comparison:telescope}. Thus $p_r\le(1+D_r)^{-1}$ on
+the inner shells and $p_r q_r=0$ everywhere. As checks on all
+the integer operations one obtains
+\[
+ \begin{array}{ll}
+ \min_{r\le3189}\widehat p_r=22903243421763,&
+ \max_r\widehat q_r=4212462200511746,\\
+ \sum_r\widehat p_r=3103179033958398815,&
+ \sum_r\widehat q_r=20868669072882575 .
+ \end{array}
+\]
+In particular $p_r>0$ wherever the shorter test can contribute.
+
+\subsection{Three bounds for the erased errors}\label{prices:erasure}
+We record bounds in the limiting harmonic norms. They apply to
+the errors $B,C$ in the original arrays, without any assumption
+that the mask is a function of the retained total alone. We have
+\begin{equation}\label{prices:operators}
+ \begin{aligned}
+ \|\sqrt q\,EB\|^2&\le D_q\|B\|^2, & D_q&\le1.216,\\
+ \|EC/\sqrt p\|^2&\le D_p\|C\|^2, & D_p&\le1.50,\\
+ \|E(B-C)\|^2&\le D_1\|B-C\|^2, & D_1&\le1.05 .
+ \end{aligned}
+\end{equation}
+Here and in the computation of $D_p$ the reciprocal acts only on
+the first $3189$ shells. To see the bounds, take an array $A$
+supported on total at most $L$, and a nonnegative weight $m$ on the
+retained total. Write $x_i$ for the total at site $i$ and
+$s=\sum_i x_i$. The erased one-site measure has marginal $dt$ in
+its total $t$ before restrictions. An additional cap can only
+decrease this measure. At fixed retained total $z$, use Cauchy
+in the erased coordinate with weight $L-z+a t$, $a\ge0$. Since
+\[
+ \int_0^{L-z}\frac{dt}{L-z+a t}
+      =c(a),\qquad c(a)=\frac{\log(1+a)}{a},\qquad c(0)=1
+\]
+for $z<L$, summing over the $35$ sites gives
+\begin{equation}\label{prices:schur}
+ \|\sqrt m\, EA\|^2
+ \le \int |A|^2\, c(a)\sum_{i=1}^{35}
+       m(s-x_i)\bigl(L-s+(1+a)x_i\bigr).
+\end{equation}
+The integral uses the full harmonic measure. The boundary $z=L$
+has zero erased length.
+
+For the last line of \eqref{prices:operators} put $L=Y$, $m=1$
+and $a=34$. The sum inside \eqref{prices:schur} is $35Y$.
+For the first line put $L=Y$, $m=q$, $a=0$ and bound each term
+by its largest shell value, using the left endpoint for the
+remaining length. For the middle line put $L=X'$ and split
+$1/p=1+(1/p-1)$ on the inner support. With $a=1$ the first
+part costs at most $\log(2)(35X'-33s)$ at total $s$.
+With $a=0$ the second costs at most $35$ times the maximum of
+$(X'-z)(1/p(z)-1)$ over left endpoints $z\le s$.
+Since $C$ vanishes for $s\le .2133$, for each such endpoint
+we can replace $s$ in the decreasing first bound by
+$\max(.2133,z)$. This retains the dependence between the two
+bounds before taking their maximum.
+
+For an exact check write $z_r=(r-1)h$. We can therefore take
+\begin{align*}
+ D_1&=35Y(3.556)/34,\\
+ D_q&=\max_{1\le r\le3477}35(Y-z_r)q_r,\\
+ D_p&=\max_{1\le r\le3189}
+ \left\{.694\bigl(35X'-33\max(.2133,z_r)\bigr)
+              +35(X'-z_r)(1/p_r-1)\right\}.
+\end{align*}
+The exponential series through degree $18$ at $3.556$ exceeds
+$35$ and through degree $6$ at $.694$ exceeds $2$. Substituting
+\eqref{prices:values} and comparing rational numbers gives
+$D_1=8917559/8500000$. The maxima for $D_q,D_p$ are attained
+at $3477,2588$, respectively, with
+\[
+ \lceil10^9D_q\rceil=1215277778,\qquad
+ \lceil10^9D_p\rceil=1499895016.
+\]
+This proves \eqref{prices:operators}.

@@ -1,0 +1,109 @@
+\subsection{The functional equation and the time kernel}\label{rat:r3}
+
+We record the analytic facts in the normalization used here.
+Our Mellin transform is $\widehat w(s)=\int_0^\infty w(x)x^s\,dx/x$.
+For smooth compact support inside $(0,\infty)$ it is entire
+and decreases faster than every negative power of $1+|\Im s|$
+in any fixed closed vertical strip. This follows by integration
+by parts in $\log x$, where Mellin inversion is Fourier inversion.
+
+For an even primitive character $\phi$ of conductor $C$, put
+$L_\tau(s)=L(s-i\tau,\phi)L(s+i\tau,\bar\phi)$.
+We need
+\begin{equation}\label{rat:fe}
+ L_\tau(1-s)=C^{2s-1}\gamma_s(\tau)L_\tau(s),
+ \qquad
+ \gamma_s(t)=\pi^{1-2s}
+ \prod_{\pm}\frac{\Gamma((s\pm it)/2)}
+                   {\Gamma((1-s\pm it)/2)}.
+\end{equation}
+Here is a verification including the principal case. Write
+$\Theta_\phi(y)=\sum_{n\in\mathbb Z}\phi(n)e^{-\pi n^2 y/C}$
+and $\kappa=\mathbf1_{C=1}$. The zero term is $\kappa$.
+Summing the Fourier series of the Gaussian periodized modulo $C$
+on each residue class and applying the Gauss sum identity gives
+\[
+ \Theta_\phi(y)=\epsilon_\phi y^{-1/2}\Theta_{\bar\phi}(1/y),
+ \qquad \epsilon_\phi=C^{-1/2}\sum_{r\bmod C}\phi(r)e(r/C).
+\]
+Indeed the Fourier coefficients of the periodization are
+$(Cy)^{-1/2}\exp(-\pi m^2/(Cy))$, and
+$\epsilon_\phi\epsilon_{\bar\phi}=1$ by evenness.
+For $\Re s>1$ integrate $(\Theta_\phi(y)-\kappa)y^{s/2}dy/(2y)$.
+Splitting at 1 gives
+\[
+ (C/\pi)^{s/2}\Gamma(s/2)L(s,\phi)
+  = I_\phi(s)+\epsilon_\phi I_{\bar\phi}(1-s)
+       +\kappa\left(\frac1{s-1}-\frac1s\right),
+\]
+where
+\[
+ I_\phi(s)=\frac12\int_1^\infty(\Theta_\phi(y)-\kappa)y^{s/2}\frac{dy}{y}.
+\]
+The $I$ terms are entire. This proves the reflection law, hence
+\eqref{rat:fe} on taking the two factors. The only possible pole
+of the uncompleted function is at 1, with residue one when $C=1$.
+
+For clarity, polynomial strip bounds here require no estimate
+for $L$-values. Write $L(s,\phi)$ as
+$C^{-s}\sum_{j=1}^C\phi(j)\zeta(s,j/C)$. For $0<x\le1$ split
+off $x^{-s}$ from the Hurwitz series. Apply Euler--Maclaurin
+to $(u+x)^{-s}$ from $u=1$ through the fourth derivative
+(cf.~\cite[(2.10.1), \S25.11(iii)]{DLMF}). Take $m=2$ in
+the summation formula, separating the constant Bernoulli term
+in the integral by one integration. Pass to infinity first
+for $\Re s>1$, then continue by the convergent remainder. The integral term is
+$(1+x)^{1-s}/(s-1)$. The endpoint terms are one half of the
+function at 1 and constant multiples of its first and third
+derivatives there. The absolute error is bounded for $\Re s>-3$
+by
+\[
+ C_1 |s(s+1)(s+2)(s+3)|\int_1^\infty (u+x)^{-\Re s-4}du
+\]
+by boundedness of the periodic Bernoulli polynomial. This gives
+the required polynomial bounds on $-1\le\Re s\le 2$ away from
+the pole, also for the zeta function on the other fixed positive
+lines used below.
+
+\begin{lemma}\label{rat:time}
+Use a fixed smooth partition of unity of the real line consisting
+of a central cutoff at scale 1 and dyadic cutoffs $\omega_U$
+on $|t|\asymp U\ge1$, with $j$th derivatives $O_j(U^{-j})$.
+For $s=\sigma+iy$ with fixed $\sigma>0$ the Fourier transform
+in $t$ of $\omega_U(t)\gamma_s(t)$ satisfies
+\[
+ |\mathcal F(\omega_U\gamma_s)(v)|
+ \ll_\sigma (1+|y|)^{c_\sigma} U^{2\sigma}(1+U|v|)^{-2}.
+\]
+The central term uses $U=1$. We apply this at
+$\sigma=\delta,1/2-\delta,2$ with $0<\delta<1/4$.
+\end{lemma}
+\begin{proof}
+Such a partition follows by telescoping smooth dilates of a cutoff
+equal to one on $[-1,1]$ and zero outside $[-2,2]$. We claim
+that the derivatives of orders $0\le j\le2$ before transformation
+are
+$\ll_\sigma(1+|y|)^{c_\sigma}U^{2\sigma-1-j}$.
+For $|t|>2(1+|y|)$ the exponential factors in Stirling's formula
+cancel between numerator and denominator in the product, leaving
+$O_\sigma(|t|^{2\sigma-1})$. For logarithmic derivatives, pair
+arguments $(s\pm it)/2$ and $(1-s\pm it)/2$ of the same sign.
+The segment joining them has length $O_\sigma(1+|y|)$ and its
+imaginary part has absolute value $\gg|t|$. The digamma derivatives
+of orders one and two on that segment are $O_\sigma(|t|^{-1})$
+and $O_\sigma(|t|^{-2})$, respectively, by differentiated
+Stirling in a sector away from the negative real axis
+\cite[(5.11.1)--(5.11.3), (5.15.8)--(5.15.9)]{DLMF}. Integrating these derivatives on
+the segment gives bounds $O_\sigma((1+|y|)|t|^{-j})$
+for the logarithmic derivatives of orders $j=1,2$.
+For $|t|\le 2(1+|y|)$, pair the factors with equal absolute
+imaginary parts instead. The exponential factors again cancel.
+At bounded arguments the numerator stays away from poles
+and reciprocal gamma is entire. At $\sigma=2$ only the
+reciprocal factors have arguments of negative real part,
+namely $-1/2$. Derivatives up to order two
+therefore cost at most a polynomial in $1+|y|$, using Stirling
+again for the large arguments. Since $U\ll1+|y|$ here, this
+proves the claim, increasing the polynomial if necessary.
+Use the support length $O(U)$ and integrate twice by parts.
+\end{proof}

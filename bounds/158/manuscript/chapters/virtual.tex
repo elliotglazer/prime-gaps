@@ -1,0 +1,389 @@
+\section{Integrating the erased coordinate over the bad set}\label{virtual}
+
+The linear cost of a deletion involves an erased function paired with
+the erasure of the deleted part of a second function.  To estimate it,
+restore the missing coordinate in the pairing.  Only the bad set and a
+Cauchy weight will depend on this restored, or \emph{virtual}, coordinate.
+In particular it carries no factor $g^2$.  We first bound its integral
+and then convolve the laws of the other $34$ coordinates.
+
+\subsection{The two adjoints}
+
+At site $i$ use Lebesgue measure in the total $x$ and the independent
+Poisson--Dirichlet law of parameter one in the shape.  Write $d\mu_i$
+for this measure restricted to the individual cap of \S\ref{intro:trial},
+without renormalization.  Write $d\mu_{-i}$ for the product over the
+remaining sites and $s$ for their total, so the full total is $s+x$.
+For a function supported on $s+x\le L$,
+$E_i$ integrates against $d\mu_i$.  Its adjoint on this domain sends a
+function $A_i$ of the remaining sites to
+$\mathbf 1_{\{s+x\le L\}}A_i$.  Indeed this is just the product integral
+formula, without division by the measure of the available completions.
+
+Put $f_i=E_iF$, $u_i=E_iU$.  With the prices of
+Section~\ref{prices} evaluated at $s$, use
+\[
+ A_{F,i}=u_i-qf_i,\qquad A_{U,i}=f_i-u_i/p,
+ \qquad L_F=Y,\quad L_U=X'.
+\]
+For either subscript $H=F,U$ use $A_{H,i}$ only at $s<L_H$.
+In particular $p>0$ wherever the reciprocal is used.  Define
+\begin{equation}\label{virtual:def}
+ S_H=\sum_{i=1}^{35}\int_{s<L_H}|A_{H,i}|^2
+       \left(\int_{0\le x\le L_H-s}
+       \frac{\mathbf 1_{\mathcal B}}{L_H-s+34x}\,d\mu_i\right)d\mu_{-i}.
+\end{equation}
+Here $\mathcal B$ is the event of \S\ref{intro:mask} on the \emph{full} tuple.
+The adjoint formula and weighted Cauchy give, for $W$ supported on
+$\mathcal B$ and total at most $L_H$,
+\[
+ \left|\sum_i\langle E_i W,A_{H,i}\rangle\right|^2
+ \le S_H\sum_i\int |W|^2(L_H-s+34x)\,d\mu_i\,d\mu_{-i}
+ =35 L_H S_H\|W\|^2 .
+\]
+In the last equality each weight is $L_H$ minus the full total plus
+$35$ times the $i$th total.  The two choices of $W$ will be $B,C$.
+
+\begin{proposition}\label{virtual:bounds}
+In the normalization of the trial,
+\[
+                 10^6 S_F<21.5,\qquad 10^6 S_U<.432 .
+\]
+\end{proposition}
+
+We estimate the contributions from the two ranges of cuts separately.
+Both estimates use the same enclosures for the erased coefficients.
+
+\subsection{Enclosing the erased coefficients}
+
+Use $h=Y/3477$, so that $X'=3189h$ exactly.  For convenience use
+$I_m=[mh,(m+1)h)$ with $0\le m<3477$, closing the last shell at
+$Y$.  On $I_m$ use the exact rational prices $p_{m+1},q_{m+1}$ of
+\S\ref{prices:recurrence}.  Isolated endpoints have no effect on
+these integrals.  Put
+\[
+ w_a=\frac1{34}\sum_{\nu\ne i}\phi_a(x_\nu),\qquad
+ G_{-i}=\prod_{\nu\ne i}g(x_\nu).
+\]
+Then $w_0=1$ and $|w_a|\le1$.  For $H=F,U$ let $H_a$ denote the four
+piecewise affine profiles of Appendix~\ref{data:hats}, extended by zero.  Writing
+$d(y)=1-\log\max(1,y/.14825)$ on $[0,Y]$, the erasure formula gives
+\begin{equation}\label{virtual:erase}
+ \frac{E_iH}{G_{-i}}
+ =\int_0^Y g(y)d(y)
+ \left[H_0(s+y)+\frac1{35}\sum_{a=1}^3
+ H_a(s+y)\big(\phi_a(y)+34w_a\big)\right]\,dy .
+\end{equation}
+The variable $y$ is integrated out before testing $\mathcal B$ in
+\eqref{virtual:def}.  It is independent of the virtual $x$.
+
+Here and below real balls are specified by centre and radius.
+For $0\le t<3477$ enclose
+\[
+ W_{ta}=\int_{I_t}g(y)d(y)\phi_a(y)\,dy,\qquad 0\le a\le3,
+\]
+by summing $24$ enclosures.  For $k=0,\ldots,23$ evaluate the
+integrand on the ball with centre $h(48t+2k+1)/48$ and radius
+$h/48$, then multiply by $h/24$.  For $d$ use
+\[
+ r=\frac{(y-.14825)_+}{y+.14825},\qquad
+ d(y)=1-2\sum_{k=0}^{19}\frac{r^{2k+1}}{2k+1}+\epsilon,
+ \qquad |\epsilon|<10^{-17}.
+\]
+Indeed $|r|<.33$ and the tail is at most
+$2(.33)^{41}/(41(1-.33^2))$.  On a ball crossing zero the positive
+part of the numerator can be enclosed by replacing a negative centre
+by zero and retaining the radius.  Use zero if the entire ball is
+nonpositive.  Evaluate the Legendre factors at $a'=2y/(y+.01)-1$
+as $1,a',(3(a')^2-1)/2,a'(5(a')^2-3)/2$.
+
+For $s\in I_m$ and $y\in I_t$ the argument of each profile lies
+between $(m+t)h$ and $(m+t+2)h$.  On that interval take the range
+of each profile by clipping every intersecting affine piece and
+testing both of its endpoints.  Include zero for any exterior
+portion.  Take the midpoint and half-width of the resulting hull,
+denoted by $c_a,\rho_a$ for the current $H,m,t$.  The following
+updates to the four coefficient balls of \eqref{virtual:erase}
+start from zero and run over $0\le t<3477-m$.  Write $[c\pm\rho]$
+for a ball and $|W|^+$ for an upper bound on its absolute value.
+\[
+\begin{aligned}
+ b_0&\ \mathrel{\gets} b_0+ W_{t0}[c_0\pm\rho_0]
+       +\frac1{35}\sum_{a=1}^3
+          \big(c_a W_{ta}+[0\pm\rho_a |W_{t0}|^+]\big),\\
+ b_a&\ \mathrel{\gets} b_a+ \frac{34}{35}W_{t0}[c_a\pm\rho_a]\qquad(1\le a\le3).
+\end{aligned}
+\]
+The radius in the first line is charged against the \emph{unsigned}
+mass because $H_a(s+y)$ varies while $\phi_a(y)$ may change sign.
+
+Use the resulting vectors $b^F,b^U$ to form $b^U-qb^F$ and
+$b^F-b^U/p$ on their respective shells.  Denote the four centres
+of either vector by $\alpha_a$ and the sum of its radii by $e$.
+The following upper bounds are obtained by taking maxima over $m$.
+\begin{equation}\label{virtual:sup}
+ \sum_{a=0}^3|\alpha_a|+e <
+ \begin{cases}4.178365& (H=F),\\2.022037&(H=U).\end{cases}
+\end{equation}
+In particular these bound $|A_{H,i}|/G_{-i}$.  For the main
+integration retain the dependence on the $34$ sites.  Use
+\begin{equation}\label{virtual:quad}
+ \frac{|A_{H,i}|^2}{G_{-i}^2}
+ \le \frac32\left(\sum_a\alpha_a w_a\right)^2+3e^2
+ =\sum_{0\le a\le b\le3}\Gamma^{H,m}_{ab}w_aw_b .
+\end{equation}
+Thus $\Gamma_{ab}$ is $\tfrac32\alpha_a\alpha_b$ with off-diagonal
+entries doubled and $3e^2$ added to entry $00$.  The inequality
+follows by bounding the error in the linear form by $e$.
+
+\subsection{The virtual integral at a rounded cut}
+
+Put $\delta=.0005$.  At each of the $28$ cuts $v=.007+.0015l$,
+$0\le l<28$, let $\mathcal I_\nu$ be the first-crossing window
+\eqref{slabs:window} for the inner or outer threshold
+$\nu=\mathrm I,\mathrm O$, respectively.  Thus at $l=0$ the upper
+index is $1023$.  The upper endpoint $T$ of the full total and
+the erasure limit $L$ are given by
+\[
+\begin{array}{c|ccc}
+ (H,\nu)&(F,I)&(F,O)&(U,I)\\ \hline
+ L&Y&Y&X'\\
+ T&X'&Y&X'
+\end{array}
+\]
+There is no outer contribution to $S_U$.  In each of the three
+columns we drop the lower bound on the full total, keeping $s+x\le T$.
+
+For a rounded index $j$ at the virtual site set
+$x_j=\delta\max(0,j-1)$.  Use $M_j,D_i$ in the sense of
+\S\ref{slabs:site}, so $M_j$ bounds the mass in a single label
+of the large-fragment measure.  Dropping the factor $D_i\le1$ in
+\eqref{slabs:step} bounds the virtual measure by
+$\mathbf 1_{\{x\ge x_j\}}M_j\,dx$.  If $s<T-x_j$, extend the upper limit of integration to
+$L-s$.  After removing $M_j$ we obtain
+\[
+ \int_{x_j}^{L-s}\frac{dx}{L-s+34x}
+   =\frac1{34}\log\frac{35t}{t+34},\qquad t=(L-s)/x_j,
+\]
+with $t=\infty$ at $x_j=0$.  Otherwise use zero.  A step function bounding
+the integral from above, including the condition on $s$, is
+\begin{equation}\label{virtual:step}
+ \frac1{1000}\sum_{r} u_r\,\mathbf 1_{\{s<\min(T-x_j,L-rx_j)\}},
+ \qquad
+ \begin{array}{c|rrrrrr}
+ r&1&3/2&2&3&4&5\\ \hline
+ u_r&15&13&27&24&24&2 .
+ \end{array}
+\end{equation}
+In fact $\log(1+y)\le y$ bounds the displayed logarithmic integral
+by $(t-1)/(t+34)$.  Use right endpoints through $t=5$, and
+$\log 35<3.57$ thereafter.  For a nonnegative integrand one may
+round each endpoint in \eqref{virtual:step} up to a full shell.
+The resulting number of shells is
+\[
+ N_{jr}=\max\left(0,\left\lceil\frac{\min(T-x_j,L-rx_j)}h
+                      \right\rceil\right).
+\]
+Evaluate the ceiling with rationals.  It never exceeds $T/h$.
+
+\subsection{The remaining convolution}
+
+Keep $P_*=.64$,
+$\omega=2\pi/P_*$ and $z_f=18+\mathrm i\omega f$.  All the following
+arrays depend on the current cut $v$.  Form the one-site transforms
+$A_{ab}(z_f,j)$ in \eqref{slabs:transform}, with the factor $g^2$,
+both functions $\phi_a,\phi_b$ and the upper density
+$\mathbf 1_{\{j\le i+1\}}M_jD_{\max(0,i-j)}$ on
+$[i\delta,(i+1)\delta)$, $0\le i<574$.  Regard the array in $j$ as
+a polynomial in $\xi$ modulo $\xi^{1024}-1$, padding by zeros after
+$j=574$.  At this frequency set
+\begin{equation}\label{virtual:conv}
+ C^{(34)}_{ab}=\frac{A_{00}^{32}}{34}
+             \big(A_{00}A_{ab}+33 A_{a0}A_{0b}\big).
+\end{equation}
+The sites sampled in $w_aw_b$ coincide in $34$ of the $34^2$
+ordered choices.  This gives the first term, and distinct choices
+give the second.  The formula also applies when a subscript is zero.
+For example one can evaluate the polynomials at the $1024$th roots
+of unity, use \eqref{virtual:conv} pointwise, then invert to
+coefficients by the finite Fourier transform.
+
+For each column $(H,\nu)$, compute the prefix integrals and their weighted sum
+\begin{align*}
+ J_m(z)&=\int_{mh}^{(m+1)h}e^{zs}\,ds,\qquad
+ P_{ab}(k,z)=\sum_{m=0}^{k-1}\Gamma^{H,m}_{ab}J_m(z),\\
+ T_{ab}(j,z)&=\frac1{1000}\sum_r u_r P_{ab}(N_{jr},z).
+\end{align*}
+Thus $P_{ab}(0,z)=0$.  At frequency $f\ge0$ add the following to
+the column, with $\eta_0=1$ and $\eta_f=2$ for $f>0$.
+\begin{equation}\label{virtual:sum}
+ \frac{35\eta_f}{P_*}\operatorname{Re}
+ \sum_{0\le a\le b\le3}\sum_{j=0}^{574}
+     M_j T_{ab}(j,z_f)
+     \sum_{\substack{0\le y<1024\\(y+j)\bmod 1024\in\mathcal I_\nu}}
+                   [\xi^y]C^{(34)}_{ab}.
+\end{equation}
+The factor $35$ counts the erased sites.  Sum over the $28$ cuts,
+using the first two columns together for $S_F$ and the last for $S_U$.
+
+To see the direction of the estimate, Fourier inversion folds the
+density of the retained total with period $P_*$.  At $0\le s<L$
+the term from $s+kP_*$ has multiplier $\exp(-18kP_*)$ for $k\ge0$.
+Negative translates have zero mass.  Each term after contraction
+is an integral of the nonnegative quadratic form
+\eqref{virtual:quad} evaluated with coefficients at $s$.  The same
+reasoning applies to the cyclic sum of the integer labels.  No
+physical label is lost, since $Y+35\delta<1024\delta$.  This argument
+also justifies increasing the site densities and rounding the
+endpoints in \eqref{virtual:step}.  All these comparisons apply
+to the square as a whole.  Individual entries of the matrix in
+\eqref{virtual:conv} can have either sign.
+
+\subsection{Truncation and numerical details}
+
+Use $L_0,V_0,m_f$ from \S\ref{slabs:variation}.  The coefficient
+$\ell^1$ norm of $A_{00}$ is $m_f$, and each tagged array has
+norm at most $L_0$.  Submultiplicativity in \eqref{virtual:conv}
+gives
+\[
+ \sum_{y=0}^{1023}\big|[\xi^y] C^{(34)}_{ab}\big|
+ \le L_0^2 m_f^{32},\qquad
+ m_f\le\frac{V_0}{\omega f}\quad(f>0)
+\]
+by \eqref{slabs:decay}.  This proves absolute convergence and
+justifies the inversions above.
+
+For a given column put
+\[
+ D_* =35\left(\sum_j M_j\right)\,.105
+       \sum_{m<T/h}\sum_{a\le b}|\Gamma^{H,m}_{ab}|J_m(18).
+\]
+In absolute value the omitted frequencies $f>570$ together cost at
+most
+\[
+ D_*\,\frac{2L_0^2}{P_*}
+          \left(\frac{V_0}{570\omega}\right)^{32}\frac{570}{31}.
+\]
+This uses the integral test, $|J_m(z_f)|\le J_m(18)$ and
+$\sum_ru_r/1000=.105$.  For $1\le f\le570$ one may omit a term
+when $2L_0^2m_f^{32}/P_*<10^{-18}$, adding $D_*\,2L_0^2m_f^{32}/P_*$ to
+the error with outward rounding.  In both estimates the
+sum over a cyclic interval is bounded by the coefficient $\ell^1$
+norm without a factor for the number of indices.
+
+Use the disk conventions of \S\ref{slabs:quadrature}, including the
+radii of the quadrature nodes and weights.  In the enclosure of $W_{ta}$ perform the elementary
+operations on real balls in the order displayed in the trial
+formula, putting $y/Y$ into the rational factors of $g$.  Evaluate
+the polynomial for $d(y)$ by descending powers using Horner's rule
+in $r^2$.  For the profile hulls, interpolate rationally or enclose
+the clipped values by balls and use their outer endpoints.  As a
+check, the computed upper bounds in \eqref{virtual:sup} before
+rounding up are $4.17836410$ and $2.02203633$ to eight decimals.
+For the one-site transforms use the same $24$-point Gauss rule on
+each half of each $\delta$-cell as in Section~\ref{slabs}.  The
+increase in the frequency limit is harmless.  In the complex disk
+of radius $5$ after rescaling a half-cell to $[-1,1]$, the analytic
+integrand without the constant density is bounded by
+\[
+ 36^2\cdot81^2\exp(5600\cdot .000625+.01)<10^9,
+ \qquad 570\omega<5600 .
+\]
+The Taylor tail from degree $48$ on the real interval is bounded
+by $(5/4)5^{-48}10^9$.  Multiplying by twice the length for the
+integral and the positive rule gives room to use $10^{-22}$ per
+whole cell and tag before the density factors.  For the shell
+integral start with
+\[
+ J_0(z)=h\left(\sum_{k=0}^{32}\frac{(zh)^k}{(k+1)!}
+                       +\epsilon_z\right),\qquad
+ |\epsilon_z|<10^{-37},
+\]
+since $|z_fh|<.5$, and use $J_{m+1}(z)=e^{zh}J_m(z)$.
+Use outward bounds also in all finite transforms and prefix sums.
+The shell integrals and prefix sums may be reused across cuts at a
+fixed frequency.  They depend on $H$ and the profiles, while $v$
+enters the contraction through the site density and the window.
+The inner sum of \eqref{virtual:sum} can be taken by differences of
+prefix sums, splitting a wrapping interval into two.
+
+For reproducibility the following are upward bounds for blocks of
+seven consecutive steps, including the truncation and arithmetic
+errors.  Entries include the factor $35$ and are in units of $10^{-6}$.
+\[
+\begin{array}{c|rrr}
+ l&(F,I)&(F,O)&(U,I)\\ \hline
+ 0\text{--}6   &.020426&.022595&.000485\\
+ 7\text{--}13  &.047553&.197297&.004921\\
+ 14\text{--}20 &.830923&2.140083&.067747\\
+ 21\text{--}27 &6.891612&11.229363&.332943
+\end{array}
+\]
+Thus these cuts contribute less than $21.381$ and $.4061$ in the
+indicated units.
+
+\subsection{Cuts below \texorpdfstring{$.007$}{.007}}
+
+For these cuts use the actual failing deletion.  Outside its one
+exempt site the mass of fragments smaller than $v$ is less than
+$1.5v$, by the small-cut condition in Section~\ref{slabs}.  In
+particular the extra inner threshold $P_0/2-1.5v$ is at least
+the retained total minus $1.5v$, since $X'<P_0/2$.
+
+Put $\ell_r=.007(40/41)^r$, $0\le r\le331$.  The bins
+$[\ell_{r+1},\ell_r]$ cover the required range down to
+$2\cdot10^{-6}$.  On bin $r$, the mass of fragments smaller than
+$\ell_{r+1}$ on the nonexempt sites is less than $1.5\ell_r$.
+Insert the exponential of $-14$ times this mass divided by
+$\ell_{r+1}$, paying at most $\exp(21.525)$.  Drop the constraint
+on the virtual site, integrating its reciprocal weight for a cost
+at most $(\log 35)/34<.105$.  Of the remaining $34$ sites at least
+$33$ are nonexempt.  Drop the cap in their positive upper integrals.
+The single-site exponential estimate \eqref{slabs:small}, with
+parameter $14$ and then $\ell_{r+1}$ enlarged to $\ell_r$, gives
+\[
+ I=\int_0^Y g(x)^2\,dx,\qquad
+ J(\ell)=\int_0^Y g(x)^2\max(e^{-14x/\ell},1/14)\,dx .
+\]
+Here $I$ bounds the site left unrestricted and $J(\ell_r)$ bounds
+each of the other $33$.  If the exempt site was the virtual one,
+we may still leave one retained site unrestricted.  Consequently
+for $K_F=4.2$, $K_U=2.1$ from \eqref{virtual:sup} the small-cut
+part of $S_H$ is at most
+\begin{equation}\label{virtual:tiny}
+ 35\cdot .105\,K_H^2\cdot35\,e^{21.525}\, I
+                         \sum_{r=0}^{330}J(\ell_r)^{33}.
+\end{equation}
+The two factors of $35$ count the virtual site and the possible
+exempt site independently.
+
+Here is a rational check of \eqref{virtual:tiny}.  Write
+$e_n(t)=\sum_{k=0}^n t^k/k!$.  In $g^2$ replace $e^{-b x}$ by
+$1/e_2(bx)$, where $b$ is the exponential parameter of the trial.
+Call this decreasing upper $G(x)$.  Subdivide $[0,Y]$ at
+$(Y/164)2^j$, $0\le j\le7$, and use $512$ equal left rectangles
+on each of the nine intervals.  This gives $I<1.008723$.  For $J$
+use the unrounded rectangle upper for $I$ divided by $14$, plus
+the left sum with $800$ equal steps on $[0,3\ell/14]$ for
+\[
+ G(x)\max\left(0,\frac1{e_{10}(14x/\ell)}-\frac1{14}\right).
+\]
+The excess vanishes beyond this interval since $e_5(3)>14$.
+Taking the largest $\ell_r$ within each group gives
+\[
+ \begin{array}{c|rrrr}
+ r&0\text{--}6&7\text{--}14&15\text{--}24&25\text{--}330\\ \hline
+ J(\ell_r)\text{ upper}&.226181&.206984&.187316&.166003 .
+ \end{array}
+\]
+One may round each rectangle area and each group argument $\ell$
+up to a multiple of $10^{-16}$.  Finally, at $t=21.525$,
+$e^t\le e_{80}(t)+t^{81}/(81!(1-t/82))<2229403728$.
+
+\begin{proof}[Proof of Proposition~\ref{virtual:bounds}]
+Substitution in \eqref{virtual:tiny} gives less than $.020$ and
+$.005$ for $S_F,S_U$, respectively, in units of $10^{-6}$.
+Combining with the large-cut bounds gives
+$10^6S_F<21.381+.020<21.5$ and $10^6S_U<.4061+.005<.432$.
+\end{proof}
+

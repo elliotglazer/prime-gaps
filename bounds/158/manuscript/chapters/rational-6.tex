@@ -1,0 +1,137 @@
+\subsection{Enlarging the character family and removing low conductors}
+\label{rat:r6}
+
+We now prove \eqref{rat:ba}, independently of the calculation
+of \eqref{rat:ab}. Assume $\mathcal B(\nu)$, $1<\nu\le2$.
+Work on a block $N/2<ab\le N$ in a box of ratio at most two in
+each coordinate. Group the characters modulo $k$ by conductor
+$h\mid k$. In the coefficients insert the common mask $(ab,k)=1$.
+Replace the fixed characters in this group by their inducing
+primitive characters and enlarge the time interval to
+$[-kT/h,kT/h]$. Since $(q,k)=1$, the two primitive factors
+give a primitive character modulo $qh$ and determine one another
+from their product and the two moduli. Enlarge by positivity
+to all $q$ in the range and all primitive characters modulo $qh$.
+Both $Q^2h(kT/h)=F$ and $Qh(kT/h)=QkT$ are unchanged.
+There are at most $\tau(k)$ groups. Renaming the parameters,
+we need only bound the expression
+\begin{equation}\label{rat:enlarged}
+ \sum_{Q/2<q\le Q}\sum_{\psi\bmod qk}^{*}
+ \int_{-T}^T\left|\sum_{a,b}\alpha_{a,b}[a,b]_{\psi,t}\right|^2dt ,
+ \qquad (ab,k)=1\ \text{on the support}.
+\end{equation}
+Here $q$ may have common factors with $k$.
+
+Use $w$ as above in the modulus sum and let $w_0$ be smooth,
+nonnegative and compactly supported on the real line, at least
+one on $[-1,1]$. Write $G(x)=\int_\mathbb R w_0(t)e^{itx}\,dt$.
+This function and all its derivatives decrease faster than
+any fixed inverse power by integration by parts.
+If $N\le QkT$, enlarge to all characters modulo $qk$ with time
+weight $w_0(t/T)$. Orthogonality groups the fractions into unit
+residue classes. Within one such class distinct log-ratios
+have spacing $\gg qk/N$, since the nonzero cross difference
+is divisible by $qk$ and both cross products are $O(N)$ on
+our box. Thus the row sum of $|G(Tz)|$ over differences $z$
+of these log-ratios is $\ll1+N/(qkT)$. Multiplying by
+$T\varphi(qk)$ and summing over $q$ bounds
+\eqref{rat:enlarged} by $O(F+QN)\|\alpha\|^2\ll F\|\alpha\|^2$.
+
+Take
+\begin{equation}\label{rat:J}
+ J=\frac N{QkT}>1,\qquad F\ge4N,\qquad
+ P=J^2 kT=\frac{N^2}{F}.
+\end{equation}
+Our goal in this range is a bound
+$\preccurlyeq (F+(F/N)P^\nu)\|\alpha\|^2$.
+The extra condition on $F$ will be arranged at the end.
+Write $q=r l$ with $r\mid k^\infty$ and $(l,k)=1$.
+Each character modulo $qk$ consists of one modulo $kr$ and
+one modulo $l$. Let $s\mid l$ be the conductor of the second.
+Let $S$ sum over all $q$ and characters with the weights
+\[
+     w(q/Q)\frac{qk}{\varphi(qk)}\, w_0(t/T)
+\]
+in \eqref{rat:enlarged}, now integrating over the real line.
+Write $S_0$ for its part with $rs\le J$. A primitive character
+of the desired range has $rs=q>Q/2>J$ by \eqref{rat:J}.
+Thus $S-S_0$ majorizes \eqref{rat:enlarged}.
+
+\paragraph{A pair of columns.}
+Expand both squares. For two reduced pairs in the support put
+\begin{align*}
+ g_1&=(a_1,a_2),& g_2&=(b_1,b_2),& g&=g_1g_2,& M&=N/g,\\
+ u_i&=a_i/g_1,& v_i&=b_i/g_2,& n_i&=u_i v_i,& M/2&<n_i\le M .
+\end{align*}
+Let $X=u_1 v_2,\ Z=u_2 v_1,\ m=|X-Z|,\ z=\log(X/Z)$.
+Then $(X,Z)=1$ since $(u_i,v_i)=(u_1,u_2)=(v_1,v_2)=1$.
+We have
+\begin{equation}\label{rat:difference}
+       m=2\sqrt{n_1 n_2}\,|\sinh(z/2)|,\qquad |z|\le\log4 .
+\end{equation}
+In both expressions we suppress the common factor
+$\alpha_{a_1,b_1}\overline{\alpha_{a_2,b_2}}T G(Tz)$.
+Write $\psi[X,Z]=\psi(X)\overline{\psi(Z)}$, with both entries
+required to be units. Cancellation of $g$ in a character of
+modulus $qk$ requires $(q,g)=1$ since $(g,k)=1$.
+
+\paragraph{Local series.}
+Put $L_0=kgXZ$. For $(s,L_0)=1$ define
+\[
+ b_s(n)=\prod_{\substack{p\mid n\\p\nmid s}}(1-1/p)^{-1},
+ \qquad \mathcal Z_s(v)=\sum_{(n,L_0)=1}b_s(n)n^{-v}
+ \quad(\Re v>1).
+\]
+Here and below $v$ without a subscript is the Mellin variable.
+For each prime write $l_p=p^{-v}$ and put
+\[
+ \nu_p(v)=(1+l_p/(p-1))^{-1},\qquad
+ \delta_p(v)=(1-l_p)\nu_p(v),
+\]
+using products over distinct prime divisors for composite
+subscripts. The letter $\nu$ without a subscript still denotes
+the exponent of $\mathcal B(\nu)$. Then
+\begin{equation}\label{rat:euler}
+ \mathcal Z_s(v)=\zeta(v)\prod_p(1+l_p/(p-1))
+                       \nu_s(v)\delta_{L_0}(v).
+\end{equation}
+The local factors of the original series are $(1-l_p)^{-1}$
+at $p\mid s$, 1 at $p\mid L_0$, and
+$(1+l_p/(p-1))/(1-l_p)$ elsewhere. This proves the formula
+and continues it to $\Re v>0$, with only the pole at 1.
+The infinite product after zeta converges absolutely there,
+locally uniformly. The finite adjustments and their reciprocals
+cost a subpower on $\Re v\ge\delta>0$ by the divisor estimates.
+Write
+\[
+             C_s=\widehat w(1)\operatorname*{Res}_{v=1}
+                                         \mathcal Z_s(v).
+\]
+
+\paragraph{The short part.}
+In $S_0$ put $l=sn$ and induce from the primitive character
+modulo $s$. Its nonunit mask is $(n,XZ)=1$. We obtain for
+the pair, with the common factor suppressed,
+\begin{equation}\label{rat:low}
+ \sum_{\substack{r\mid k^\infty,\ rs\le J\\(s,kg)=1}}
+ \frac{kr s}{\varphi(kr)\varphi(s)}
+ \sum_{\theta\bmod kr}\ \sum_{\chi\bmod s}^{*}
+       (\chi\theta)[X,Z]
+ \sum_{(n,L_0)=1} b_s(n)\,w(rs n/Q).
+\end{equation}
+Indeed $sn/\varphi(sn)=s b_s(n)/\varphi(s)$ also at primes
+dividing both $s$ and $n$. A term with $(s,XZ)>1$ vanishes.
+For the inner sum insert
+$\int_{(2)}\widehat w(v)(Q/(rs))^v\mathcal Z_s(v)$.
+Moving to $\Re v=\delta$, $0<\delta<1/4$, gives a residue
+$Q C_s/(rs)$. We estimate the shifted integral below.
+
+In both terms the coefficients used in the recursive inequality
+may depend on their own reduced pair, fixed common factors,
+M\"obius and Euler divisor indices, the block and the auxiliary
+Mellin and height frequencies. Apart from scalar bounds outside
+the sums, these are masks, phases or weights of subpower size.
+In particular neither side coefficient may vary with the primitive
+modulus $s$, the two characters or the common time frequency
+of that inequality. We keep the multipliers that do vary with
+these variables outside the two sums.

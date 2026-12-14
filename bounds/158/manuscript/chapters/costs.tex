@@ -1,0 +1,598 @@
+\section{Positive majorants and the cost of the signed tests}
+\label{costs:main}
+
+What remains after the subtractions in \S\ref{signed:section}?
+On a rectangle with disjoint supports each subtracted test has
+mixed sum $o(1)$. Thus the unknown mixed sum with the prime indicator
+is unchanged up to $o(1)$ if we use what remains. In
+\eqref{signed:fiveform} this is $24$ on a set of five-prime
+products and zero elsewhere. In \eqref{signed:laterform} it is
+$P-V$ on the survivors, which can have either sign. Beyond the last
+of these rows we simply keep $P$.
+
+Suppose several disjoint groups of inner shells can all be paired
+with the same exterior interval. At one integer let $U_i$ be the
+inner divisor sums, $u_i$ the corresponding residuals and $U$ the
+exterior divisor sum. Completing one square gives
+\[
+ 2U\sum_i u_iU_i\ \ge\
+ -\frac{(\sum_i u_iU_i)^2}{K}-KU^2 .
+\]
+For this inequality $K$ need only be nonnegative and positive
+wherever some $u_i$ is nonzero. Set the quotient to zero where
+$K=0$. To sum the first square we require every $u_i u_j/K$ to be
+a bounded factorization test as in \eqref{arithmetic:exact}.
+We use a multiple of a five-factor indicator or of the bin
+weight \eqref{costs:Kzero} in this denominator. We verify the
+joint test condition in \S\ref{comparison:squares}. The residuals
+can overlap on the integers, but the inner law removes the cross
+terms after summation because the \emph{shells} are disjoint.
+Thus each inner
+group pays for $u_i^2/K$, while the exterior pays for $K$ just
+once. The full comparison is in \S\ref{comparison:main}.
+
+Fix a detected site $i$, put $N=n+h_i$, and retain the other $34$
+sites. We use the normalization $B_0=(\phi(W)/W)\log x$,
+$C_0=x/(WB_0^{35})$ and the forms $A_{34},M_x$ of \S\ref{arithmetic:weight}. Write $\mu_x$ for the one-site measure giving a
+squarefree $r$ prime to $W$ weight $1/(B_0\phi(r))$ at $\log_x r$,
+retaining its prime factors when required. Norms at finite $x$ use
+the product of these measures, with arrays extended by zero. Our
+ordinary upper bounds apply to bounded real arrays $g$ supported on
+\begin{equation}\label{costs:domain}
+  O_0\cap\{\text{retained total}>.236980\}.
+\end{equation}
+In particular, each of the two roots in a square independently
+satisfies the exterior tail bounds. All estimates also hold on
+summing over the $35$ choices of $i$, using the direct sum norm.
+We write $\Lambda$ for unordered mass on the simplex of prime
+exponents. Thus a symmetric integrand on $d$ labelled factors has
+measure $du_1\cdots du_{d-1}/(d!\prod_j u_j)$ with $\sum u_j=1$.
+The prime atom has mass one.
+
+\subsection{Inserting an auxiliary square}\label{costs:aux}
+The exterior square can reach modulus exponent $2Y=.573200$.
+We can bound it by an ordinary sum if we leave a smooth variable
+of exponent at least $.448$. We therefore mark some prime factors
+of $N$ and insert a squared divisor sum on the cofactor. Marks of
+total at most $V$ and two divisors of exponent at most $s$ leave
+at least $1-V-2s$ for that variable. Increasing $s$ lowers the
+factor $1/s$ in the bound below but leaves less room for marks.
+
+For fixed $s>0$ put $\mu_s=\mu_x([0,s])$ and
+\[
+ W_s(k)=\frac{1}{B_0\mu_s}
+  \sum_{\substack{u\le x^s,\ (u,W)=1\\ \mu^2(u)=1}}
+   \prod_{p\mid u}\frac{1-p\mathbf{1}_{p\mid k}}{p-1}.
+\]
+A placement specifies distinct prime marks with product $M_0$,
+including the possibility $M_0=1$. Each mark has exponent greater than $s$,
+and we require $\log_x M_0\le V$ with $V+2s\le .552000$.
+Allow bounded nonnegative weights $c(M_0)$ depending on the marks
+alone, summing separately over any fixed finite set of orientations.
+
+\begin{lemma}\label{costs:ordinary}
+For arrays as in \eqref{costs:domain},
+\begin{equation}\label{costs:lift}
+ \frac{1}{C_0}\sum_{n\equiv b\bmod W}\psi(n/x)
+   \sum_{M_0\mid N}c(M_0)
+      \big|A_{34}(g)W_s(N/M_0)\big|^2
+ \le \left(\sum_{M_0}\frac{c(M_0)}{M_0}\right)
+       \frac{\|g\|^2}{s}+o(1).
+\end{equation}
+The cofactor $N/M_0$ is unrestricted in this sum, including
+integers divisible by prime squares.
+\end{lemma}
+
+\begin{proof}
+Expand the two retained roots, selecting the divisibility indicators
+in the local factors. Discard inconsistent selections. The retained
+conditions specify one unit class of $N$ modulo $q$, where $q$ is
+$W$ times the least common multiple of the selected divisors.
+Indeed the class is $b+h_i$ on $W$ and $h_i-h_j$ at a prime
+assigned to site $j\ne i$. Distinct owners at one selected prime
+are incompatible for large $x$. In the two auxiliary roots let $e$
+be the least common multiple of their selected divisors. It is
+coprime to $M_0$ by size, and the auxiliary condition is
+$N=mk$ with $m=M_0e\le x^{.552000}$. Thus a unit class requires
+$(q,m)=1$ and then specifies one class of $k$. If $(q,m)>1$,
+both the progression sum and its coprime mean vanish. We can
+leave these pairs in the discrepancy sum, keeping its two
+coefficient sequences separate.
+
+Before summing any progression errors in absolute value, apply the
+ordinary estimate $\mathrm O$ of Proposition~\ref{smooth:terminal}. Here are its
+hypotheses in this application. The coefficients on the retained
+modulus and on $m$ are separate. The choices of selected divisors
+in each are bounded by fixed divisor powers, and the remaining
+unselected factors cost at most a fixed power of
+$\prod_{p\le x}(1+1/(p-1))$. Mark allocations have bounded
+multiplicity for each choice of mark product. These bounds give
+subpower coefficients. The coherent class reduction of the arithmetic
+construction applies by assigning one owner independently at each
+prime outside $W$ and compensating by $34^{\omega(q/W)}$.
+A common prime of the two selected parents can be assigned to
+either one for the tail test. Both parents have cap $.149$ and
+\[
+ T(v)\le\max(.200,.2866-1.5v)\qquad(v\ge .000002).
+\]
+Hence $q\le W x^{.573200}$ admits the ordinary padding to
+$[.573204,.573210]$ in exponent, with these same two parents.
+The length in $k$ is $\asymp x/M$ on $m\asymp M$, of exponent
+at least $.448000-O(1/\log x)$. On compact rescaled boxes write
+$r=m/M$, $v=kM/x$ and multiply $\psi(rv-h_i/x)$ by smooth cutoffs
+equal to one on the required support. Expand in $r$ alone on a
+fixed period larger than its support. Integration by parts bounds
+the Fourier coefficients $a_l(v)$ and each fixed $v$-derivative by
+$O_A((1+|l|)^{-A})$ for every $A$, uniformly in $x$. Absorb
+the phase into the $m$ coefficient and use $(1+|l|)^2a_l(v)$
+as the compact smooth weight in $\mathrm O$. Its derivative
+bounds are uniform, and the remaining $(1+|l|)^{-2}$ is summable.
+The power saving of $\mathrm O$ and the padding reduction now
+give aggregate error $o(C_0)$.
+
+For compatible $m$ the free variable $k$ supplies the density
+$\phi(q)/q$ of units. Indeed inclusion-exclusion in the coprime
+mean gives
+\[
+ \frac{1}{\phi(q)}\sum_{(k,q)=1}\psi((mk-h_i)/x)
+       =\frac{x}{qm}+O_\psi\left(\frac{\tau(q)}{\phi(q)}\right).
+\]
+Indeed each divisor condition $d\mid k$ gives $x/(md)+O_\psi(1)$.
+Summing the error costs at most $x^{.552000+o(1)}=o(C_0)$.
+
+For each placement, extract $x/(WM_0)$. The remaining main term
+is precisely the local average conditional on $M_0\mid N$, by
+the Chinese remainder theorem applied to the selected indicators.
+At a mark, an occurrence on a retained site has value $1/(p-1)$,
+and there is no auxiliary occurrence. Elsewhere outside $W$, the
+auxiliary zero class and the $34$ retained classes are distinct.
+For a uniform residue, one occurrence has mean zero, two at the
+same site have mean $1/(p-1)$, and two at distinct sites have
+mean $-1/(p-1)^2$. With at least three occurrences the absolute
+mean is $O(p^{-2})$, since at most two occurrences can be at the
+same site. This also handles prime sharing between the auxiliary
+and retained roots.
+
+To quantify the diagonal extraction, bound the arrays by their
+suprema after taking each local mean. The product of absolute
+local sums off the marks is at most
+$\prod_{w<p\le x}(1+35/(p-1)+O(p^{-2}))\ll B_0^{35}$
+by Mertens' estimate. Terms with any
+exceptional local pattern cost
+$O(B_0^{35}\sum_{p>w}p^{-2})$ before normalization. Omitting all
+mark occurrences and restoring the ordinary diagonal at the marks
+costs $O(B_0^{35}\sum_{p\mid M_0}1/p)=o(B_0^{35})$ uniformly.
+The same exceptional bound permits coincident primes when
+completing the product of diagonal measures. The diagonal sum is
+therefore
+$B_0^{35}(\|g\|^2\mu_s+o(1))$ before the factors
+$B_0^{-70}\mu_s^{-2}$. On dividing by $C_0$ this gives
+$(\|g\|^2/\mu_s+o(1))/M_0$. Finally $\mu_s\to s$ and
+$\sum c(M_0)/M_0=O(1)$ by the bounded number of marks and
+$\sum_{x^a<p\le x^b}1/p=\log(b/a)+o(1)$ for fixed $0<a<b$,
+again by partial summation from the prime number theorem.
+\end{proof}
+
+Since the auxiliary index is squarefree, $W_s(p^2r)=W_s(pr)$
+for distinct primes $p,r$. The upper sum \eqref{costs:lift}
+keeps all cofactors. We use the response only on squarefree ones.
+For such a
+cofactor with exponents $\mathbf u=(u_1,\ldots,u_d)$ bounded
+below by $.05$ and $d$ bounded, we have
+\begin{equation}\label{costs:response}
+ R_s(\mathbf u)=\sum_{A\subseteq\{1,\ldots,d\}}(-1)^{|A|}
+       \left(s-\sum_{j\in A}u_j\right)_+,\qquad
+ W_s=\frac{R_s(\mathbf u)+o(1)}{\mu_s}.
+\end{equation}
+Indeed a selected subset of the cofactor primes contributes
+$\prod_{j\in A}(-p_j/(p_j-1))$ times the residual harmonic mass
+up to $s-\sum_{j\in A}u_j$, with those primes excluded. The
+exclusions cost $o(1)$ uniformly, and cumulative harmonic masses
+converge uniformly on compact intervals, with zero mass at negative
+cutoffs. This proves the formula including cutoffs tending to zero.
+If every cofactor exponent exceeds $s$, then $W_s=1$ exactly.
+
+\subsection{The nested five-factor sets}\label{costs:five}
+Write $a_i=.4+d_i$ on the $81$ rows of type $\mathrm S$,
+and put $d_0=0$. Use $S_i$ for the five-prime set $S_{a_i}$
+and $S_0=\varnothing$. The sets are nested. A product entering
+at index $l$ is counted by every subsequent indicator. We therefore
+need the mass gained at each step, as well as the ordinary cost of
+the entire set. For any array $g$ in \eqref{costs:domain}, we have
+\begin{align}
+ 24\Lambda(S_i\setminus S_{i-1})&\le A_i,
+ &A_i&=\frac{3300\cdot5^4}{720}(d_i^4-d_{i-1}^4),\label{costs:M}\\
+ M_x(24\mathbf1_{S_i};g,g)&\le J_i\|g\|^2+o(1),
+ &J_i&=d_i^2\,L(d_i),\label{costs:J}
+\end{align}
+where
+\[
+ L(d)=\begin{cases}
+ 1230-1100d,&d\le .0264,\\
+ 1200.96\,\dfrac{628}{617}
+ \left(\dfrac{.1472}{.2-2d}\right)^2,&d>.0264 .
+ \end{cases}
+\]
+
+For \eqref{costs:M} order the five exponents increasingly on
+$\sum u_j=1$, so the ordering absorbs the permutation factor.
+Let $\delta_j=u_{j+1}-u_j$ and $c=(2,4,6,3)$. Substitution of
+$5u_1=1-\sum_{j=1}^4(5-j)\delta_j$ gives
+$5(u_4+u_5)=2+R$, where $R=\sum c_j\delta_j$. The smallest
+exponent exceeds $1-2a_i$ by pairing the other four. The absolute
+Jacobian from the gaps to the first four exponents is $1/5$
+(the map to the sum and four gaps has determinant of modulus $5$).
+Thus the ordered volume is
+\[
+ \frac{(5a_i-2)^4}{5\cdot 4!\cdot2\cdot4\cdot6\cdot3}.
+\]
+At fixed $R>0$ the proportions $c_j\delta_j/R$ have uniform
+simplex measure, since the radial factor in the Jacobian is
+proportional to $R^3$. The reciprocal product $\prod u_j^{-1}$
+is convex by log convexity. Its average is bounded above by the
+average at the four vertices, since each barycentric coordinate
+has mean $1/4$. This vertex average is itself convex in $R$.
+At zero it is $3125$. At the largest possible $R=.141155$
+the $j$th vertex has single gap $t=.141155/c_j$ and value
+$1/(u^j(u+t)^{5-j})$, where $u=(1-(5-j)t)/5$. The four ceilings
+are $3315,3186,3151,3190$, of average less than $3300$.
+Consequently the bound by $3300$ applies on every slice.
+Integrating it over $5d_{i-1}\le R<5d_i$ proves \eqref{costs:M}.
+Taking the difference of two upper bounds on cumulative masses
+would not justify this step.
+
+\subsection{Covering a five-factor product by marked pairs}
+\label{costs:pairs}
+To prove \eqref{costs:J}, write $a=a_i$, $\delta=(a-.4)/2$,
+so $0<\delta\le .0141155$. On an actual product in $S_i$ put
+$x_j=(u_j-.2)/\delta$ and $\sigma=\sum x_j$. Then
+$\sigma=(\log_x N-1)/\delta>0$ and $x_j+x_k<2$ for $j\ne k$.
+Every pair $(X,Y)$ of these coordinates lies in the polygon
+\begin{equation}\label{costs:polygon}
+ -4<X,Y<8/3,\qquad -3<X+Y<2,\qquad 2Y-X<6,\quad 2X-Y<6 .
+\end{equation}
+Pairing the remaining four gives the lower bound on one coordinate,
+and summing its four pair inequalities gives $3X+\sigma<8$.
+The three complementary coordinates sum to less than three by
+their own pair inequalities. Their inequalities with $Y$ give
+$\sigma+2Y-X<6$, and interchange of $X,Y$ gives the last bound.
+
+On this polygon use the nonnegative symmetric function
+\[
+ b(X)=\max(4X-2/5,-5X-4),\qquad
+ \Omega(X,Y)=\big[12/5+b(X)(X/4+Y)+b(Y)(Y/4+X)\big]_+ ,
+\]
+and put $\Omega=0$ outside. In the sum over the ten unordered
+pairs before taking positive parts, the coefficient of $b(x_j)$
+is $x_j+\sum_{k\ne j}x_k=\sigma$. Thus the sum after taking
+positive parts is at least
+\[
+ 24+\sigma\sum_j b(x_j)\ \ge\ 24+4\sigma^2-2\sigma .
+\]
+This covers $24$ up to a factor $1+o(1)$ uniformly, since there
+are finitely many fixed $\delta>0$ and $\sigma=O(1/\log x)$.
+
+First suppose $\delta\le .0132$. Use these pairs as placements in \eqref{costs:lift} with radius
+$s=.0628$. On the polygon the marked exponents
+$u=.2+\delta X$, $v=.2+\delta Y$ exceed $.1472$ and
+$u+v<.4264$, with $.4264+2s=.552$. On the product being
+covered every remaining exponent exceeds $1-2a\ge .1472$.
+Hence the auxiliary factor is exactly one there. Positivity
+allows us to keep all the other terms in the upper sum.
+Mertens' reciprocal-prime estimate on the bounded polygon gives
+\[
+ M_x(24\mathbf{1}_{S_i};g,g)
+ \le (a-.4)^2 I(\delta)\|g\|^2+o(1),\qquad
+ I(\delta)=\frac18\iint_{\eqref{costs:polygon}}
+             \frac{\Omega(X,Y)}{uvs}\,dX\,dY .
+\]
+Indeed the boundary has measure zero, repeated primes have
+negligible reciprocal mass, and the factor is
+$\frac12\delta^2/(a-.4)^2=1/8$. This upper sum is bounded, so the
+relative coverage error is harmless.
+
+Here is a rational check of the two endpoint bounds needed for
+$I$. The reciprocal $1/(uvs)$ is log convex in $\delta$, so
+$I$ lies below its endpoint chord. Take $m=80$ and use grid
+cells of side $1/m$ with lower corners $(i/m,j/m)$ in the range
+\[
+ -4m\le i\le j<\lceil 8m/3\rceil,\qquad
+ i+j<2m,\quad i+j+2>-3m,\quad 2j-i-1<6m.
+\]
+By \eqref{costs:polygon} these cover the required half up to
+symmetry. Count off-diagonal cells twice and diagonal cells once.
+Extend the positive-part formula to the full cell. Its kink in
+$b$ is a grid line. Before taking the positive part the pure
+quadratic coefficients are $1$ or $-5/4$. Thus the excess over
+bilinear interpolation is at most $5/(16m^2)$ per coordinate,
+since the excess for $-t^2$ on an interval of length $1/m$ is
+at most $1/(4m^2)$. The positive part is convex and $1$-Lipschitz,
+so the cell mean is at most the average of the four positive
+vertex values plus $5/(8m^2)$.
+
+For explicit integer summation define
+\begin{align*}
+ b_i&=\max(20i-2m,-25i-20m),\\
+ F_{ij}&=\max(0,48m^2+b_i(i+4j)+b_j(j+4i)),\\
+ U_{ij}&=(1+\mathbf{1}_{i<j})
+   \left(50+\sum_{e,f\in\{0,1\}} F_{i+e,j+f}\right),\\
+ V_{ij}&=\left\lceil
+ \frac{10^6(2500m)^2\,2500}{(500m+33i)(500m+33j)157}
+ \right\rceil .
+\end{align*}
+Here $F_{ij}$ equals $20m^2$ times the extended vertex value
+and $V_{ij}$ bounds $10^6/(uvs)$ at $\delta=.0132$ by using the
+lower corner. At $\delta=0$ use $V_{00}$ throughout. Summing over
+the displayed range gives
+\[
+ \begin{array}{c|r|r}
+ \#\text{ cells}&
+ \left\lceil\sum U_{ij}V_{00}/(640m^4)\right\rceil&
+ \left\lceil\sum U_{ij}V_{ij}/(640m^4)\right\rceil\\ \hline
+ 67067&1227051379&1199865840
+ \end{array}
+\]
+where the denominator includes the cell area, the vertex mean
+and the factor $1/8$. After division by $10^6$ both bounds lie
+below the corresponding endpoints $1230,1200.96$ of the line
+$1230-2200\delta$. This proves the first case of \eqref{costs:J}.
+
+For $\delta>.0132$ use $s=.0617$. Now $a_i+2s\le .551631<.552$
+and every remaining exponent is greater than $1-2a_i>s$.
+The same polygon and the same $\Omega$ apply. For $X\ge-4$,
+\[
+ \frac{.2+.0132X}{.2+\delta X}
+ \le \frac{.1472}{.2-4\delta}
+\]
+by monotonicity. Using this twice in the integral, and multiplying
+by $.0628/.0617$ for the change of radius, gives the second case
+of \eqref{costs:J}.
+
+\subsection{One positive weight for all signed residuals}
+\label{costs:mixture}
+For the later rows we need a weight positive even at the prime.
+We combine auxiliary squares of unit exterior cost. The marked
+terms concentrate weight on particular factorizations, reducing
+their inner charge, while a small unmarked term guarantees a
+uniform lower bound throughout the required support.
+
+We use the integer shares in Appendix~\ref{enclosure:data}, normalized by their sum. The construction below works
+for any such positive shares. An unmarked component with
+$s=.0999,.2199$ or $.2760$ uses $sW_s(N)^2$, with limiting
+response $R_s^2/s$ by \eqref{costs:response}. A marked component
+specifies a multiset $J$ of one to four bin indices
+$j=\lfloor200u\rfloor\ge20$. With $m_j$ their multiplicities set
+\[
+ s=\min\left(.0999,.2760-\sum_{j\in J}\frac{j+1}{400}\right),
+ \qquad L_J=\left(\prod_{j\in J}j\right)\prod_j m_j! .
+\]
+Every radius is positive. Give an unordered placement in these
+bins weight $sL_J$ in \eqref{costs:lift}. The marks all exceed
+$s$ in exponent. Taking $V=\sum_{j\in J}(j+1)/200$ ensures
+$V+2s\le .552$. The reciprocal sum of the placements is at most
+\[
+ \frac{\prod_{j\in J}\log(1+1/j)}{\prod_j m_j!}+o(1)
+ \le \frac{1}{L_J}+o(1).
+\]
+Indeed, allowing repetitions in ordered reciprocal-prime sums
+only increases the bound after division by the indicated
+multiplicities. Its response per actual placement is
+$L_J R_s(\text{cofactor})^2/s$. By \eqref{costs:lift} each
+component costs at most $\|g\|^2+o(1)$.
+
+Let $K_x$ consist of $124/125$ times this normalized mixture of
+actual squares plus $1/125$ times the unmarked component at radius
+$.0699$. On products of distinct primes with all exponents
+$\ge .070$ let $K$ be the corresponding mixture of responses,
+and put $K=0$ elsewhere. This set includes the prime and every
+required residual, since $1-2a\ge .070$ on the five rows of type
+$\mathrm C$. The last component on this set contributes
+$.0699/125$ exactly to both $K_x$ and $K$. The number of placements
+is bounded, so \eqref{costs:response} gives a uniform additive
+$o(1)$ there. The positive floor converts this into
+$K\le(1+o(1))K_x$ everywhere, and hence
+\begin{equation}\label{costs:K}
+ K\ge .0699/125\ \text{on the stated set},\qquad
+ M_x(K;g,g)\le \|g\|^2+o(1).
+\end{equation}
+In particular the response error has been absorbed before
+taking a normalized sum over integers.
+
+\subsection{A lower bound constant on bins}\label{costs:bins}
+We next construct $K_0\le K$ with the same floor. Decreasing $K$
+preserves the exterior upper bound and increases the inner price
+where the residual is nonzero. In return, we can compute that price
+using a denominator constant on each list of bins. Its definition
+uses the actual exponents $u_i=\log_x p_i$ on that set, without
+imposing the simplex equation. Write $q_i=\lfloor200u_i\rfloor$,
+$y_i=200u_i-q_i$ and $t=10000s$. For the prime use the empty
+list of bins, since there are no eligible marked components on
+it and every unmarked response is $s$. For each unmarked
+$t=999,2199,2760$ form an interval $[b_t,c_t]$ for $10000R_s$.
+For each subset $A$ of positions of size at most three use
+\[
+ \left[\left(t-50\sum_{i\in A}(q_i+1)\right)_+,
+       \left(t-50\sum_{i\in A}q_i\right)_+\right].
+\]
+Add the interval for even size and subtract it with the endpoints
+reversed for odd size. Four factors already have total at least
+$.28$. On a nonempty list increase $b_{2760}$ by
+\[
+ 50\left(200-\sum_i q_i-\#\{i:q_i\ge55\}\right)_+ .
+\]
+Indeed $\sum y_i\ge200-\sum q_i$ on $N>x$ and also on the
+limiting simplex. Every bin $q_i\le54$ returns exactly $50y_i$
+above the lower endpoint of its negative singleton term, since
+$50(q_i+1)\le2750$. Every other position takes less than one
+unit of fractional part. The other terms retain their bounds.
+Consequently the squared lower in these units is
+$\max(0,b_t,-c_t)^2$.
+
+For a marked radius $t\le999$ only singletons can give deficits
+from $t$, and the marked positions have $50q_i\ge1000$.
+Thus a squared lower for the cofactor is
+\[
+       \left(t-\sum_i(t-50q_i)_+\right)_+^2 .
+\]
+Use this for each eligible subset of positions, including every
+placement in repeated bins. Let $\ell$ be the least common multiple
+of the integer radii in the mixture and $\mathcal W$ be $\ell$
+times the sum of its shares. Form $w$ by multiplying every squared
+lower by its integer share and $\ell/t$, with the additional
+factor $L_J$ per marked placement, and adding. Then
+\begin{equation}\label{costs:Kzero}
+ K_0=\frac{124w+699\mathcal W}{125\cdot10000\mathcal W}
+ \quad\text{on the stated set},\qquad K_0=0\quad\text{elsewhere}.
+\end{equation}
+This follows from $R_s^2/s=(10000R_s)^2/(10000t)$.
+The value is exact at the prime. In summary, on the actual range $x<N\le3x$,
+\[
+        0\le K_0\le K\le(1+o(1))K_x ,
+\]
+so the bound \eqref{costs:K} applies to $K_0$. No test that rejects a bin
+list for having zero limiting volume enters \eqref{costs:Kzero}.
+
+\subsection{Pricing a residual on the simplex}\label{costs:price}
+For each row of type $\mathrm C$ let $u$ denote the prime indicator
+minus the signed sum of the marked subsets and short blocks, on the
+rough survivors of that row, and zero elsewhere. We bound
+$\Lambda(u^2/K_0)$, using zero for a quotient off its support.
+Only in this integral do we use the following rejections.
+
+Write $a_0=200a$, $z_0=200\zeta$, $r_0=200r$ and
+$\rho=200-2a_0\ge14$. Apart from the prime, a bin list of
+positive mass can be written
+\[
+ 2\le n\le\lfloor199/\rho\rfloor,\qquad
+ \rho\le q_1\le\cdots\le q_n,\qquad
+ H=200-\sum q_i=\sum y_i\in\{1,\ldots,n-1\}.
+\]
+Equality $n\rho=200$ or $H=0$ would have zero volume.
+For example, five distinct primes just above $x^{.2}$ give five
+bins $40$. This list has $H=0$ but must be covered on actual
+integers by \eqref{costs:Kzero}. Positions in equal bins remain
+distinct. For each subset let $v$ be its bin
+sum and $k$ its cardinality. If $v<a_0$, then
+$k\le\lfloor(a_0-1)/\rho\rfloor\le\rho$ on every row. Its true
+scaled sum is less than $200-a_0$ and must be less than $a_0$ on a
+survivor. If $v\ge a_0$, it cannot be small. Complementary subsets
+have opposite flags. Reject a list if any subset violates
+\begin{equation}\label{costs:flags}
+ (v<a_0)\ \Longleftrightarrow\ (200-H-v\ge a_0),
+ \qquad
+ v\ge a_0\ \Longrightarrow\ v+k>200-a_0 .
+\end{equation}
+The second implication excludes subsets wholly in the forbidden
+interval. To enumerate the lists, start with attained pairs
+$\{(0,0)\}$ and append each possible bin at least the previous one,
+starting at $\rho$. For $d$ entries still to be appended with
+remaining total $R=200-\sum_{\rm prefix}q_i$, the next bin is at
+most $\lfloor(R-1)/d\rfloor$. Update the pairs by adjoining
+$(v+q,k+1)$ for each old $(v,k)$ when appending $q$.
+At the end impose the displayed range of $H$ and \eqref{costs:flags}.
+The second implication may be checked as soon as a pair appears.
+This enumerates each sorted list once.
+
+The value of $u$ on the surviving part of a list now extends to a
+constant $u(\mathbf q)$ on the whole list. Indeed, in the marked
+rule the smallness test uses only the bin sum. If an extra prime
+is needed, drop the largest eligible bin below $z_0$, which minimizes
+the remaining sum. The subset is counted just once. For the short
+block rule, $r_0\le2\rho$ forces every short block to be a singleton.
+For each position with $q_i<r_0$ count all divisions of the remaining
+positions into two nonempty parts of sums below $a_0$, counting a
+division and its interchange just once. This counts each short block
+of each qualifying partition with the specified coefficient.
+The prime has just the empty marked subset and no short block.
+Thus all evaluations use precisely the signed coefficients specified
+in the numerical certificate.
+
+For a retained list put $q_*=\min_i q_i$, $m=2(q_*+1)$,
+$m_j=\#\{i:q_i=j\}$, and
+\[
+ E=\sum_{i=0}^{H-1}(-1)^i\binom ni(H-i)^{n-1}.
+\]
+The slice $0\le y_i<1$, $\sum y_i=H$, in the first $n-1$
+coordinates has volume $E/(n-1)!$ by inclusion-exclusion on the
+translated simplices. After extracting $200/\prod q_i$ from the
+scaled measure, its density is $\prod q_i/(q_i+y_i)$. With
+$b_i=y_i/(q_i+1)$, convexity on $[0,1]$ bounds each factor above
+by the chord $1-b_i$. Hence
+\[
+ \prod_i\frac{q_i}{q_i+y_i}
+ \le 1-\sum_i b_i+\sum_{i<j}b_i b_j
+ \le 1-(1-H/m)\sum_i b_i .
+\]
+The first inequality uses the two-term inclusion-exclusion lower
+bound for the union of independent events of probabilities $b_i$.
+The second uses $\sum b_i\le H/(q_*+1)$. The mean of each $y_i$
+on the full slice is $H/n$ by symmetry.
+
+If some pair satisfies $q_i+q_j=a_0-1$, choose one such pair and
+put it first by relabelling. A survivor must have $y_1+y_2<1$ by
+the smallness test. Write $g/(n-1)!$ for the volume excluded by
+$y_1+y_2\ge1$, and take $g=0$ if no pair was chosen. On this
+excluded part the true density is at least $1-H/q_*$, since
+$\sum_i y_i/(q_i+y_i)\le H/q_*$. Thus a mass upper for the
+surviving part is
+\begin{equation}\label{costs:mass}
+ \mathcal V(\mathbf q)=
+ \frac{200}{(n-1)!\prod_i q_i\prod_j m_j!}
+ \left[
+ E\left(1-\left(1-\frac{H}{m}\right)
+             \frac{H}{n}\sum_i\frac{1}{q_i+1}\right)
+ -g\left(1-\frac{H}{q_*}\right)
+ \right].
+\end{equation}
+The factorial correction comes from the $n!/\prod m_j!$
+labellings of the bin list before division by $n!$. Apply that
+symmetry to the original surviving integral, then bound one
+labelled integral by excluding the chosen pair. The exclusion
+itself need not be symmetric in positions of equal bin.
+
+The excluded volume uses the same slice formula. Write $E_n(H)$
+for $E$ above and set $E_n(0)=0$ for $n\ge2$. If a pair was
+chosen then $n\ge3$, since for $n=2$ the two bins sum to $199$.
+Put $u=y_1+y_2-1$ on the excluded part. The change from
+$(y_1,y_2)$ to $(y_1,u)$ has Jacobian one. At fixed $0\le u<1$
+the possible $y_1$ form an interval of length $1-u$. Thus we
+integrate $1-u$ over the unit cube slice in $u,y_3,\ldots,y_n$
+of sum $H-1$. Its volume is $E_{n-1}(H-1)/(n-2)!$ and, when
+positive, its mean $u$ is $(H-1)/(n-1)$ by symmetry. Multiplying
+by $(n-1)!$ gives
+\[
+                  g=(n-H)E_{n-1}(H-1),
+\]
+also valid when $H=1$ and the excluded volume is zero.
+
+Let $\lceil y\rceil_b=10^{-b}\lceil10^b y\rceil$. Include the
+prime as the empty list with $\mathcal V=1$. With the integer
+shares and signed coefficients of the certificate, the full prices
+are given by
+\begin{equation}\label{costs:full}
+ \Lambda(u^2/K_0)\le d_{\mathrm C_i}
+ =\left\lceil\sum_{\mathbf q}
+    \left\lceil\frac{\mathcal V(\mathbf q)u(\mathbf q)^2}
+                        {K_0(\mathbf q)}\right\rceil_{38}
+   \right\rceil_{18},\qquad
+ d_{\rm end}=\left\lceil 1/K_0(\varnothing)\right\rceil_{18}.
+\end{equation}
+The terminal representative is $P$ alone. The following totals
+include the prime in the number of lists.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Row & Lists & $10^{18}$ times full price\\
+\midrule
+$\mathrm C_1$ & 2990   & 550808538222859167\\
+$\mathrm C_2$ & 4607   & 625344697068963665\\
+$\mathrm C_3$ & 7480   & 803723422765155538\\
+$\mathrm C_4$ & 21963  & 1065134067272878168\\
+$\mathrm C_5$ & 168233 & 1335845685298959493\\
+Terminal      & 1      & 3727180159415918365\\
+\bottomrule
+\end{tabular}
+\end{center}
+The terminal entry still contains the entire prime contribution.
+The comparison below will reduce it by retaining the individual
+responses of the unmarked components at a prime.

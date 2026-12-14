@@ -1,0 +1,150 @@
+\subsection{Enlargement and the pairs of characters}\label{rat:r2}
+
+\begin{lemma}\label{rat:lift}
+For a block $(N/2,N]$ and $B\ge N$, there is a prime $p$ such
+that
+\[
+ B\le pN\ll B\log W,\qquad
+ \mathcal D_{(N/2,N]}\le4\mathcal D_{(pN/2,pN]} .
+\]
+The parameters $Q,k,T$ are unchanged.
+\end{lemma}
+\begin{proof}
+We recall an elementary prime count. Let
+$\vartheta(y)=\sum_{p\le y}\log p$. Primes $n<p\le2n$ divide
+$\binom{2n}n\le4^n$, so dyadic summation at powers of two gives
+$\vartheta(y)\ll y$. On the other hand each exponent of $p$ in
+the binomial coefficient is at most $\lfloor\log(2n)/\log p\rfloor$
+by the factorial formula. The primes up to $\sqrt{2n}$ therefore
+contribute at most $\sqrt{2n}\log(2n)$ to its logarithm. Since
+$\binom{2n}n\ge4^n/(2n+1)$, this gives $\vartheta(y)\gg y$
+for all sufficiently large $y$ by taking $n=\lfloor y/2\rfloor$.
+Consequently for some fixed $C$ the interval $[P,CP]$ contains
+$\gg P/\log P$ primes. Take
+$P=\max(B/N,C_0\log W)$ with $C_0$ a sufficiently large absolute
+constant. An integer $m\le W$ has at most $\log W/\log P$
+such prime divisors. After removing primes dividing $k$, the
+proportion dividing any one $q$ or any one column product $ab$
+is at most $1/32$.
+
+Write $\mathcal T$ for the block operator and $c$ for a unit
+maximizing vector, omitting the trivial case of empty support.
+For a remaining prime let $L_p$ delete the columns with $p\mid ab$
+and $R_p$ delete the rows with $p\mid q$. Averaging over these
+primes, the root mean square of
+$\|\mathcal T c-R_p\mathcal T L_p c\|$ is at most
+\[
+ \big(\mathbb E\|(1-R_p)\mathcal T c\|^2\big)^{1/2}
+ +\|\mathcal T\|\big(\mathbb E\|(1-L_p)c\|^2\big)^{1/2}
+ \le2\|\mathcal T\|/\sqrt{32}.
+\]
+For some $p$ the retained norm is at least half the original.
+Send $(a,b)$ to $(pa,b)$ on the retained columns. The map is
+injective and the new pairs are reduced. The extra row factor
+$(\chi\theta)(p)p^{it}$ is a unit phase on the retained rows.
+The asserted comparison follows on squaring. We will use only
+this selected enlargement.
+\end{proof}
+
+\paragraph{Pair decomposition for \eqref{rat:ab}.}
+In \eqref{rat:dual} it suffices to take one parity of $\chi\theta$
+at a time by Cauchy. On expanding the square use subscripts $1,2$
+for the two rows and set $\tau=t_1-t_2$. The quotient of the
+finite parts is even. We describe the decomposition in detail so
+that the modulus used for the functional equation is distinguished
+from the moduli used for subsequent inequalities.
+
+For $i=1,2$ write
+\[
+ q_i=s_i A_i B_i r .
+\]
+A prime occurring on only one side goes with its entire power
+into $s_i$ on that side. For distinct positive exponents put
+the higher power in $A_i$ and the lower in $B_{3-i}$. Equal
+positive powers give $r$. In particular $B_{3-i}\mid A_i$.
+Restrict the primitive characters to their respective prime-power
+factors by the Chinese remainder theorem. On the common part $r$
+let $f$ be the conductor of the quotient of their two restrictions,
+and let $h\mid k$ be the conductor of $\theta_1\bar\theta_2$.
+Use $D$ for the largest divisor of $rk$ coprime to $fh$. Then
+the primitive character $\phi$ inducing the quotient has conductor
+\begin{equation}\label{rat:cond}
+                      C=s_1s_2 A_1 A_2 f h.
+\end{equation}
+At a higher exponent a twist from the lower exponent is trivial
+on the kernel of reduction by one power of that prime, where
+the primitive factor is nontrivial. This proves the only
+non-immediate local assertion. The product of the first kernel
+with the conjugate of the second on a column $(a,b)$ is
+\begin{equation}\label{rat:mask}
+          \mathbf1_{(ab,D)=1}[a,b]_{\phi,\tau}.
+\end{equation}
+In particular primes on which the quotient becomes trivial may
+not be forgotten in the unit restrictions.
+
+In the character group modulo $r$ fix representatives of the
+cosets of the subgroup lifted from modulus $f$. Both restrictions
+belong to the same coset. Write them as its representative times
+lifts of characters modulo $f$. Do the same at $k$ with $h$.
+Keep fixed $A_i,B_i,r,f,h$ and the two coset representatives,
+calling this choice a stratum. Only compatible factorizations
+are used. For $i=1,2$ the primes of $B_i$ are precisely those
+of $A_{3-i}$, with fixed exponents
+$1\le v_p(B_i)<v_p(A_{3-i})$. The supports of $A_1,A_2,r,k$
+are pairwise disjoint. Keep
+$(s_i,A_1 B_1 A_2 B_2 r k)=1$ on side $i$. In particular
+$(s_2,A_1 B_1 r)=1$, regardless of the value of $s_1$.
+For each row retain the original individual restrictions,
+including its modulus range, parity and primitivity at every
+prime of $q_i$, on the coefficient of that row. Removing the common representatives
+leaves a character $\phi_i$ which is a primitive character
+modulo $s_i$ times a character modulo
+\begin{equation}\label{rat:family}
+ K_i=A_i B_i f h,\qquad R_i=Q/(A_i B_i r),\qquad R_i/2<s_i\le R_i .
+\end{equation}
+Here $(s_i,K_i)=1$ and the map on each side is injective for
+fixed stratum. We have $\phi(n)=\phi_1(n)\overline{\phi_2(n)}$
+on all integers, since $B_i$ introduces no new prime in the
+product and the omitted primes are handled by \eqref{rat:mask}.
+
+Two joint restrictions remain. Detect $(s_1,s_2)=1$ by
+$\sum_{d\mid(s_1,s_2)}\mu(d)$. Write $\psi_i$ for the factor
+modulo $fh$ of $\phi_i$. Its quotient must be primitive there.
+An exact indicator is
+\begin{equation}\label{rat:detect}
+ \sum_{d\mid fh}\frac{\mu(d)}{|G_d|}
+    \sum_{z\in G_d}\psi_1(z)\overline{\psi_2(z)},
+ \qquad G_d=\ker\big((\mathbb Z/fh)^\times
+                       \to(\mathbb Z/(fh/d))^\times\big).
+\end{equation}
+The average detects descent to $fh/d$ by orthogonality on the
+kernel of this surjection. M\"obius inversion gives the formula,
+including $fh=1$. Its coefficient variation is at most $\tau(fh)$.
+For the first detector each squared side norm restricted by
+$d\mid s_i$ is summed at most $\tau(s_i)$ times per row.
+
+For reference, the sum over strata of the squared side norms
+satisfies
+\begin{equation}\label{rat:mass}
+        \sum_{\text{strata}}\|\beta_i\|^2
+                   \preccurlyeq \|\beta\|^2,\qquad i=1,2 .
+\end{equation}
+Indeed a row on side $i$ fixes its modulus, with divisor-many
+choices for its factorization and for $f,h$. It fixes both
+cosets once these have been chosen. The other $B_{3-i}$ divides
+$A_i$ and the other $A_{3-i}\le Q$ is supported on primes of
+$B_i$, covered by \eqref{rat:supported}. The remaining modulus
+$s_{3-i}$ varies inside the other sum and is not a stratum index.
+Cauchy therefore suffices for products of the two side norms.
+
+Finally for $1\le U\ll T$ set
+\begin{equation}\label{rat:P}
+ P=\frac{Q^2 f h U}{B_1 B_2 r^2}.
+ \qquad CU\asymp P,\qquad
+ F_i=R_i^2K_i U=P\frac{B_{3-i}}{A_i}\le P,\qquad PD\ll F .
+\end{equation}
+The last inequality uses $fhD\mid rk$. In these comparisons
+we need only strata with both sides nonempty. The conductor
+factorizes as $(s_1 A_1\sqrt{fh})(s_2 A_2\sqrt{fh})$.
+The two $B_i$ occur in the family parameters \eqref{rat:family},
+where their characters are still needed.

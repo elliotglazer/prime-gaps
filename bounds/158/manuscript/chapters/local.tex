@@ -1,0 +1,904 @@
+\section{Reciprocal phases and two periods in the dual plane}\label{local}
+
+Two distribution estimates in the following sections require
+cancellation in the same sum. A divisor $d$ varies, while a second
+modulus $m_0$ stays fixed. The phase uses the inverse of $n$ modulo
+$d$ and the inverse of $n+Bd$ modulo $m_0$. The shift coefficient
+$B\bmod m_0$ and the weights $c_y$ of the frequencies must be the
+same for every $d$. In \eqref{smooth:phase} the frequency $y$ is a
+single Fourier index. In \eqref{bilinear:lift} it is a difference,
+and we will collect all contributions to the same difference before
+estimating the sum.
+
+To see the matrix behind this requirement, consider first
+$(y,dm_0)=1$ and work on units of the denominators. Fixing
+$j\equiv n/y\bmod d$ fixes the character at $d$. Write $n=jy+dk$.
+The other character now has argument
+\[
+ \frac{A'y}{d(n+Bd)}
+     =\frac{A'}{dj+d^2 b}\pmod {m_0},\qquad b=(k+B)/y\bmod m_0 .
+\]
+Thus Cauchy's inequality in the rows $(d,j)$ removes the first
+character. The columns are the fractions $b$, and weights on equal
+fractions add. Lemma~\ref{local:incidence} carries this out including
+the common factors. Its two bounds use respectively the operator
+norm and the largest entry of a complete matrix. For the bilinear
+estimate we will sometimes need a further saving. We obtain it in
+Corollary~\ref{local:refined} by translating both dual coordinates
+twice and estimating entries of the resulting product of four
+matrices.
+
+Write $e(t)=\exp(2\pi i t)$, $e_q(t)=e(t/q)$ and
+\[
+ F_q(a,b)=
+ \begin{cases}e_q(a b^{-1})&(b,q)=1,\\0&\text{otherwise}.\end{cases}
+\]
+At modulus one this function is identically one. All inverses inside
+additive characters are modular. We write $\lesssim$ for an inequality
+up to $x^{o(1)}$ and take the integer parameters and scales to be
+polynomially bounded in $x$. Norms on residue classes use counting
+measure. Our Fourier transform has kernel $e(-t\xi)$. In particular
+the progression formula for a smooth compactly supported $W$ is
+\begin{equation}\label{local:poisson}
+ \sum_{m\equiv a\bmod q} W(m/M)
+  =\frac Mq\sum_{h\in\mathbb Z}\widehat W(hM/q)e_q(ha).
+\end{equation}
+This follows by taking the Fourier series of the periodized function.
+We use its multidimensional version in the same way. Integration by
+parts gives arbitrary inverse powers of the rescaled frequencies,
+at a cost controlled by finitely many derivatives for each fixed power.
+
+\subsection{A complete matrix over a prime field}
+For the matrix calculation and completion in a sheared box
+we follow \cite[\S\S3--4]{Incidence}. We also keep the entrywise estimate for short frequency
+ranges. For $t\in\mathbb F_p^\times$ we use
+\begin{equation}\label{local:kloosterman}
+ K_r(t)=p^{(1-r)/2}
+ \sum_{x_1\cdots x_r=t} e_p(x_1+\cdots+x_r),
+ \qquad |K_r(t)|\le r\quad(r=2,3,4).
+\end{equation}
+Indeed \cite[4.1.1]{KatzGKM} with trivial multiplicative characters
+gives $r$ eigenvalues of modulus $p^{(r-1)/2}$ and trace equal to
+the unscaled sum times $(-1)^{r-1}$ for a nontrivial additive character.
+We extend $K_3$ by the formula
+$pK_3(t)=\sum_{u,v\ne0} e_p(u+v+t/(uv))$, so $pK_3(0)=1$.
+
+For $C$ a unit modulo a squarefree $q$, define
+\[
+ R_{E,j}(b)=F_q(C,Ej+E^2b),\qquad
+ D_{h,\nu}(b,b')=\sum_{E,j\bmod q}e_q(hE+\nu j)
+                  \overline{R_{E,j}(b)}R_{E,j}(b').
+\]
+We claim that for $q=p$ prime,
+\begin{equation}\label{local:matrix}
+ \|D_{h,\nu}\|_{2\to2}\ll p^{3/2}(p,h,\nu)^{1/2},
+ \qquad \max_{b,b'}|D_{h,\nu}(b,b')|\ll p(p,h,\nu).
+\end{equation}
+Write $D=D_{h,\nu}$. On the diagonal, subtracting the line $j=-Eb$
+from the sum over $E\ne0$ gives
+\[
+ D(b,b)=p(p\,1_{h=0}-1)1_{\nu=0}-p\,1_{h=\nu b}+1.
+\]
+For $d=b'-b\ne0$ use $u=j+Eb$, $v=j+Eb'$. The domain becomes
+$uv\ne0$, $u\ne v$, and the phase is
+\[
+ -\frac{Cd}{uv}+\frac{\nu b'-h}{d}u+\frac{h-\nu b}{d}v.
+\]
+Rescale by the two linear coefficients when both are nonzero.
+When just one vanishes, summing the corresponding variable gives
+$-1$ and then the other sum contributes another factor $-1$.
+When both vanish the unrestricted double sum is $1-p$.
+Removing $u=v$ therefore gives
+\begin{equation}\label{local:exact}
+ \begin{split}
+ D(b,b')&=pK_3\left(\frac{C(h-\nu b)(h-\nu b')}{d}\right)
+             -T(d)-p1_{h=\nu=0},\\
+ T(d)&=\sum_{u\ne0}e_p(-Cd/u^2+\nu u).
+ \end{split}
+\end{equation}
+This proves the entry estimate. At $(h,\nu)=(0,0)$, all diagonal
+entries are $(p-1)^2$ and the other entries are $O(p)$, giving
+the required norm by absolute row and column sums.
+
+At the remaining frequencies, the circulant with entries $T(d)$,
+including $d=0$, has norm at most $2p$. Indeed its Fourier transform
+at $k$ restricts $u$ to a single prescribed value of $C/u^2$, with
+at most two solutions. Correcting the diagonal costs $O(p)$ in norm.
+For the first term of \eqref{local:exact} put
+\[
+ (X(b),a)=
+ \begin{cases}
+ (b,-Ch^2)&\nu=0,\\
+ (1/(\nu(h-\nu b)),-C)&\nu\ne0,\ h\ne\nu b .
+ \end{cases}
+\]
+Keep $d=b'-b$ as in \eqref{local:exact}. The difference $X(b)-X(b')$
+is $-d$ in the first case and $-d/((h-\nu b)(h-\nu b'))$ in the
+second, away from the pole. Thus in both cases $a/(X(b)-X(b'))$
+is exactly $C(h-\nu b)(h-\nu b')/d$. In the adjoint both the
+interchange of indices and conjugation reverse the sign of the
+argument, since $(u,v)\mapsto(-u,-v)$ gives
+$\overline{K_3(t)}=K_3(-t)$.
+In the second case the change of coordinates maps the complement of the pole bijectively to
+$\mathbb F_p^\times$. One can compress to these coordinates and
+restore the missing off-diagonal entries at the pole, all equal to
+one, at cost $O(\sqrt p)$ by their squared sum. The full convolution
+kernel is $pK_3(a/X)$ for $X\ne0$ and zero at zero. Its eigenvalues
+are
+\[
+ \sum_{X\ne0}pK_3(a/X)e_p(-kX)
+  =\begin{cases}-1&k=0,\\ p^{3/2}K_4(-ka)&k\ne0.\end{cases}
+\]
+Indeed the first sum at zero runs through all triples of nonzero
+elements, and otherwise the fourth variable is $-kX$. Fourier
+diagonalization and \eqref{local:kloosterman} prove \eqref{local:matrix}.
+
+\subsection{Completion in a sheared box}
+For squarefree $q$, the Chinese remainder theorem expresses $D$ as
+a tensor product of the prime matrices, with $C,h,\nu$ multiplied
+locally by the same unit $(q/p)^{-1}\bmod p$. Consequently
+\[
+ \|D_{h,\nu}\|_{2\to2}\lesssim q^{3/2}(q,h,\nu)^{1/2},
+ \qquad \max_{b,b'}|D_{h,\nu}(b,b')|\lesssim q(q,h,\nu).
+\]
+The constants grow at most as a fixed power of the divisor function.
+
+\begin{lemma}\label{local:box}
+For any $A,B>0$, $z\in\mathbb R$, and vector $V$ on $\mathbb Z/q$,
+\begin{equation}\label{local:form}
+\begin{split}
+ &\sum_{\substack{|E|\ll A\\ |j-zE|\ll B}}
+ \left|\sum_{b\bmod q}V_b R_{E,j}(b)\right|^2\\
+ &\quad\lesssim AB\|V\|_2^2+
+ \min\left\{(\sqrt q(A+B)+q^{3/2})\|V\|_2^2,
+                    (q+A+B)\|V\|_1^2\right\}.
+\end{split}
+\end{equation}
+The box constants are fixed.
+\end{lemma}
+For $s$ occupied columns, $\|V\|_1^2\le s\|V\|_2^2$.
+The two coefficients inside the minimum have ratio $\sqrt q$,
+so the entry bound can improve on the norm bound when $s<\sqrt q$.
+\begin{proof}
+Majorize by a nonnegative smooth function of $E/A,(j-zE)/B$.
+Complete both variables modulo $q$. The multiplier of $V^*D_{h,\nu}V$
+is bounded by
+\[
+ \ll \frac{AB}{q^2}
+ (1+|h+z\nu|A/q)^{-4}(1+|\nu|B/q)^{-4}.
+\]
+The integer pair $(0,0)$ contributes $\lesssim AB\|V\|_2^2$.
+For $k\mid q$, the sum of the two decay factors multiplied together
+over all other pairs with $k\mid h,\nu$ is
+\[
+ \ll \frac{q^2}{ABk^2}+\frac q{Ak}+\frac q{Bk}.
+\]
+For $\nu\ne0$ the translated $h$ sum is $O(1+q/(Ak))$ and the
+remaining sum is $O(q/(Bk))$. For $\nu=0$ omit $h=0$.
+Bound $(q,h,\nu)^\alpha$ by $\sum_{k\mid(q,h,\nu)}k^\alpha$
+for $\alpha=1/2$ or $1$ and apply the respective matrix bounds.
+This also covers $q=1$, even for a width below one.
+\end{proof}
+
+\subsection{The common incidence estimate}
+The proof must control two costs. Restricting $j/d$ to short
+intervals separates the row and column weights but requires several
+applications of \eqref{local:form}. Counting pairs of equal fractions
+bounds the squared norm of the column vector. These costs give $J$
+and $\mathcal C$, respectively, below.
+
+\begin{lemma}\label{local:incidence}
+Let $m_0$ be squarefree, $A'$ a unit modulo $m_0$ and $B$ any
+residue there. Let $d\asymp\Delta$ run over squarefree integers
+prime to $m_0$, with arbitrary units $A_d\bmod d$ and $|b_d|\le1$.
+For $y\in\mathbb Z$ with $0<|y|\asymp Y$ let $c_y$ have support of
+size $\ll N/\Delta$. Put
+\[
+ E_2=\sum_y|c_y|^2,\quad J=1+Y\Delta/N,\quad
+ \mathcal C=1+YN/(m_0\Delta).
+\]
+For $\Psi$ smooth of fixed compact support, set
+\[
+ S=\sum_{d,y,n}b_dc_y\Psi(n/N)
+      F_d(A_d y,m_0 n)F_{m_0}(A'y,d(n+Bd)).
+\]
+Both denominator conditions hold even at primes dividing $y$. Then
+\begin{equation}\label{local:I}
+ \frac{|S|^2}{(\Delta N)^2}
+ \lesssim \frac{\mathcal C E_2}{\Delta N}
+ \left[\Delta^2+J\min\left\{\sqrt{m_0}\Delta+m_0^{3/2},
+                            (m_0+\Delta)\frac{YN}{\Delta}\right\}\right].
+\end{equation}
+The cost is polynomial in finitely many smooth seminorms.
+\end{lemma}
+\begin{proof}
+Assume the support is nonempty, so $N/\Delta\gg1$.
+Group by $w=(d,y)\asymp W_1$ in dyadic ranges, at logarithmic cost.
+Write $d=we$, $y=w\lambda$. Then $(\lambda,e)=1$ and the first
+character on units is $F_e(A_d,m_0 j_0)$ with
+$j_0\equiv n/\lambda\bmod e$. Apply Cauchy--Schwarz over
+$w,e,j_0$. There are $O(\Delta^2/W_1)$ rows. The other factor
+in the squared bound is the sum of squares of
+\begin{equation}\label{local:row}
+ \sum_{(\lambda,e)=1}c_{w\lambda}
+ \sum_{n\equiv j_0\lambda\bmod e}
+ \Psi(n/N)1_{(n,w)=1} F_{m_0}(A'\lambda,e(n+Bwe)).
+\end{equation}
+We can now include every $j_0\bmod e$ and drop any selection on $d$,
+retaining squarefreeness and $(we,m_0)=(w,e)=1$.
+
+Invert $(n,w)=1$ over $f\mid w$, using Cauchy over the divisors
+before relabelling $j_0$ by $j_0/f$ modulo $e$. With the new
+representative $0\le j_0<e$ write $n=f(j_0\lambda+ek)$.
+Invert $(\lambda,e)=1$ over $s_1\mid(e,\lambda)$ and sort by the
+largest divisor $w_2$ of $|\lambda|$ supported on primes of $m_0$.
+Cauchy over these choices also costs $x^{o(1)}$ per row. Indeed
+$s_1\mid e$ and the number of possible $w_2\le C_0Y$ is at most
+\[
+ (C_0Y)^\theta\prod_{p\mid m_0}(1-p^{-\theta})^{-1}
+ \quad(\theta>0).
+\]
+For fixed $\theta$ the product is $x^{o(1)}$ since
+$\omega(m_0)=o(\log x)$, and $\theta$ is arbitrary.
+
+Fix $w,f,s_1,w_2$ and set
+\[
+ e=s_1 E,\quad \lambda=s_1w_2u,\quad (u,m_0)=1,\qquad
+ g=(m_0,w_2),\quad q=m_0/g.
+\]
+The condition at $g$ is $(k+Bw/f,g)=1$, since $g\mid\lambda$ and
+$ef$ is a unit there. Modulo $q$ put
+\[
+ b=\frac{k+Bw/f}{w_2u},\qquad
+ e(n+Bwe)=fs_1^2 w_2u(Ej_0+E^2 b).
+\]
+Here $w_2$ is invertible at $q$ by squarefreeness. Dividing the
+numerator and modulus by $g$ in the character of \eqref{local:row}
+gives precisely $R_{E,j_0}(b)$ with $C=A'/(fgs_1)\bmod q$,
+subject to the condition at $g$ just found. That condition is
+independent of the row. These formulas include $q=1$.
+
+Put
+\[
+ K=\frac{Nw}{f\Delta},\qquad L=\frac{Y}{w w_2s_1},\qquad
+ J_0=\left\lceil 1+\frac{Y}{wK}\right\rceil.
+\]
+Divide $[0,1)$ for $j_0/e$ into $J_0$ equal intervals of centres $z$.
+In one interval $|k+z\lambda|\ll K$. In the variables
+\[
+ a_1=ew/\Delta,\quad a_2=J_0(j_0/e-z),\quad
+ a_3=\lambda w/Y,\quad a_4=(k+z\lambda)/K
+\]
+the argument $n/N$ equals $a_1(a_4+a_2a_3Y/(wKJ_0))$.
+All four variables are bounded and $Y/(wKJ_0)\le1$.
+Multiply by smooth cutoffs equal to one on this box and expand on
+a larger fixed box by Fourier series. The coefficients have bounded
+absolute sum by integration by parts. Keep the column restrictions
+$|u|\asymp L$, $|k+z\lambda|\ll K$ and the condition at $g$.
+Cauchy with the absolute Fourier coefficients reduces to one mode
+at a time, with separate factors of modulus at most one on rows and
+columns. Removing the row factors and enlarging by positivity gives
+the box in Lemma~\ref{local:box} with
+\[
+ A=\Delta/(ws_1),\qquad B_{\rm box}=\Delta/(wJ_0),\qquad
+ \text{slope }zs_1.
+\]
+In particular no row-dependent cutoff remains on the columns.
+
+The vector $V$ adds the column weights $c_{ws_1w_2u}$ times the
+bounded factors at the residue $b$ of each pair $(u,k)$. Write
+$A_2=\sum_{|u|\asymp L}|c_{ws_1w_2u}|^2$. We claim
+\begin{equation}\label{local:collision}
+ \|V\|_2^2\lesssim \mathcal C K A_2,\qquad
+ \|V\|_1^2\ll L K^2 A_2.
+\end{equation}
+Indeed $K\ge N/\Delta\gg1$ and $L\gg1$ on a nonempty block.
+For fixed $u,u'$ a collision prescribes
+$u'k-uk'\equiv(u-u')Bw/f\bmod q$. The terms involving $z$
+cancel in this determinant, so it is $O(LK)$ and has
+$O(1+LK/q)$ possible values, where
+\[
+ \frac{LK}{q}=\frac{YN}{m_0\Delta}\frac{g}{fw_2s_1}.
+\]
+For a fixed value the solutions have step $|u|/(u,u')$ in $k$,
+giving $O(1+K(u,u')/L)$ possibilities. On the support the constant
+term has row sums $\ll N/\Delta\le K$ up to a constant. Also
+$\sum_{|u'|\asymp L}(u,u')\ll\sum_{a\mid |u|}a(L/a)\lesssim L$.
+Thus for $\mathcal U$ the support of $u\mapsto c_{ws_1w_2u}$,
+the row cost is at most a constant times
+\[
+ (1+LK/q)\left(\#\mathcal U+
+        \frac{K}{L}\sum_{|u'|\asymp L}(u,u')\right)
+        \lesssim \mathcal C K .
+\]
+Here only the constant term needs the support restriction.
+The same bounds hold for column sums. Applying
+$2|cc'|\le |c|^2+|c'|^2$ proves the first estimate.
+The second follows from $O(K)$ choices per $u$ and Cauchy over $u$.
+
+Apply \eqref{local:form} and sum the intervals. Their combined area
+is $\ll\Delta^2$ since $J_0 A B_{\rm box}=\Delta^2/(w^2s_1)$.
+For the remaining terms use $J_0\ll J$, $q\le m_0$,
+$A+B_{\rm box}\ll\Delta$ and $LK\le YN/\Delta$. Thus the bound
+before summing the splits is $\lesssim\mathcal C K A_2$ times the
+bracket in \eqref{local:I}. Each nonzero $y$ permits only divisor-many
+choices of $w,f,s_1,w_2$ up to fixed divisor powers, and
+$K\ll NW_1/\Delta$. Multiplying by the initial row count
+$\ll\Delta^2/W_1$ and dividing by $(\Delta N)^2$ proves the lemma.
+\end{proof}
+
+\subsection{Products of four complete matrices}\label{local:products}
+
+A period in the two dual variables allows us to remove a factor
+of the modulus at the cost of squaring. After two such steps we
+need an entry bound in the original residue coordinates, where
+\eqref{local:collision} controls the repetitions. Each matrix
+is nearly a convolution, but its change of coordinates depends on
+the frequency. Distinct centres will ensure cancellation at every
+successive summation.
+
+For a prime $p$ put $D^\circ(H)=p^{-3/2}D_{h,\nu}$, where
+$H=(h,\nu)$, except that we set $D^\circ(0,0)=0$ over the field.
+This convention isolates the frequencies with $(q,h,\nu)=1$.
+We restore the original matrix on common prime factors of
+$q,h,\nu$ at the end of the two-period argument.
+When $\nu\ne0$ call $h/\nu$ the centre. A factor can be either
+$D^\circ(H)$ or its adjoint. The unit $C$ in the definition can
+vary between factors.
+
+\begin{lemma}\label{local:four}
+Let $p$ be odd. Let $W$ be a product of four such factors, all with
+$\nu\ne0$ and with distinct centres. If at least one of $b,b'$
+is outside the set of centres, then
+\[
+                         |W(b,b')|\ll p^{-1/2}.
+\]
+The implied constant is absolute.
+\end{lemma}
+
+\begin{proof}
+We first describe the main operator in one factor. Delete the centre
+and use the coordinate
+\[
+              x=\frac{1}{\nu(h-\nu b)} .
+\]
+This identifies the remaining residues with $\mathbb F_p^\times$.
+In these coordinates take the matrix
+\begin{equation}\label{local:reciprocal}
+  p^{-1/2}K_3\bigl(a/(x-y)\bigr)\,1_{x\ne y},
+                    \qquad a\ne0 ,
+\end{equation}
+with zero diagonal, and extend by zero on the missing row and
+column. By \eqref{local:exact} and the norm calculation following
+it, the difference from the required factor has operator norm
+$O(p^{-1/2})$. Indeed the circulant and diagonal corrections before
+normalization cost $O(p)$, and restoring the off-diagonal entries
+at the centre costs $O(\sqrt p)$. Taking adjoints preserves the
+error estimate and replaces the trace by its conjugate with the
+difference variable negated. Every main factor has bounded norm.
+Expanding the product, any term containing an error therefore
+satisfies the claimed entry bound.
+
+We give the geometric argument for the main factors. Here are the
+facts about sheaves used below, with the normalization specified
+to make the powers of $p$ explicit. Work with $\ell$-adic
+coefficients, $\ell\ne p$, and a fixed realization of the trace
+values in $\mathbb C$. The normalized rank-three Kloosterman
+sheaf on $\mathbb G_m$ is geometrically irreducible and pure
+of weight zero, has tame unipotent inertia with a single Jordan
+block at zero, and has Swan conductor one at infinity
+\cite[4.1.1, 4.1.2(1), 7.4.3]{KatzGKM}. We divide the
+trace by $p$. Thus the sheaf $\mathcal G$ with
+trace $v\mapsto K_3(a/v)$ on $\mathbb G_m$ has nontrivial
+unipotent inertia at infinity. These assertions at infinity
+and geometric irreducibility persist for the dual and under
+negation of $v$.
+
+For the curve formulas of \cite{SGA4,SGA5} we use the versions in
+\cite[2.0.5--6, 2.3.1--3]{KatzGKM}. The curve is geometrically
+connected, smooth and nonproper. Thus $H_c^0=0$ and $H_c^2$
+is the geometric coinvariant space with twist $(-1)$. Over the
+coefficient field its dual before twisting is the invariant
+space of the dual. We take geometric Frobenius in the trace formula.
+For a lisse sheaf $\mathcal H$ on an open subcurve
+$Y$ of the projective line, the Grothendieck--Ogg--Shafarevich
+formula reads, over the algebraic closure,
+\[
+ \chi_c(Y,\mathcal H)
+ =\operatorname{rank}(\mathcal H)(2-\#(\mathbb P^1\setminus Y))
+   -\sum_{z\notin Y}\operatorname{Swan}_z(\mathcal H).
+\]
+We will use the weight bound for compactly supported direct images
+\cite[Th\'eor\`eme~3.3.1]{WeilII}. In degree one it raises an
+upper bound on weights by at most one. Dividing traces by $\sqrt p$
+can be implemented by a constant unramified twist whose Frobenius
+eigenvalue is $p^{-1/2}$.
+
+Start at a point mass at a residue $b_0$ outside all four centres.
+After the first factor multiply the vector by $\sqrt p$ once.
+As a function of the original residue this is the trace of a
+lisse sheaf away from $b_0$ and the first centre, with bounded
+rank and bounded total Swan conductor. Indeed the kernel in
+\eqref{local:reciprocal} is pulled back under a fractional linear
+change of variable followed by a translation. Throughout the
+iteration allow a vector of bounded Euclidean norm as error and
+boundedly many signed trace functions, mixed of weights at most
+zero. Values at the exceptional points can be set to zero. Their
+number will be bounded, and every previously accumulated error
+remains bounded in Euclidean norm by the operator estimate.
+
+Suppose the exceptional finite points are contained in $b_0$ and
+the centres used so far. In the coordinate $y$ of the next factor,
+infinity corresponds to its new centre. The input sheaf extends
+lisse across that point. Delete from the affine $y$-line a set
+$S$ consisting of zero and the images of $b_0$ and all earlier
+centres. Write $Y=\mathbb A^1\setminus S$ and let $\mathcal F$
+be one input sheaf on $Y$. For output $x$, the sum to be evaluated
+before the normalization in \eqref{local:reciprocal} uses
+\[
+ \mathcal H_x(y)=\mathcal F(y)\otimes\mathcal G(x-y)
+                  \quad\text{on }Y\setminus\{x\}.
+\]
+For every geometric $x$, $H_c^2$ of this sheaf vanishes. Indeed
+by duality a nonzero contribution would give a geometric map
+$\mathcal F\to\mathcal G(x-\cdot)^\vee$ on the punctured curve.
+It would be surjective by geometric irreducibility, impossible
+since the source is unramified at infinity and the target has the
+nontrivial unipotent block there. Also $H_c^0=0$ on this connected
+nonproper curve. The rank of $H_c^1$ is bounded uniformly by the
+Euler formula, including for $x\in S$. For the tensor product the
+Swan conductor is bounded by the sum of the two Swan conductors
+each multiplied by the other rank, by the break decomposition.
+The trace formula and the weight bound now give a bounded value
+after division by $\sqrt p$.
+
+To iterate we need lissity and a conductor bound for this new
+trace. Let $\pi$ project the family $(x,y)$ to $x$, with the
+indicated deletions in $y$, and write $\mathcal H$ for the sheaf
+on the family. Over $X=\mathbb A^1\setminus S$ compactify the
+$y$-line to $\mathbb P^1$ and extend by zero. The sections at
+$S$, at infinity and at $y=x$ are disjoint. At a fixed finite
+section the moving factor is lisse. At the moving section use
+$x-y$ as the fibre coordinate. At infinity use $1/(x-y)$,
+which is a local coordinate there, and use the lisse extension
+of $\mathcal F$. In each chart the possible singularity is pulled
+back from a fixed curve in the fibre coordinate, with a lisse
+tensor factor.
+
+Take a finite extension $E/\mathbb Q_\ell$ defining both sheaves,
+with integer ring $\mathcal O$ and uniformizer $\varpi$. Each
+monodromy image is compact, so the sum of all translates of a
+lattice lies inside a bounded dilation and is a stable lattice.
+Use these lattices modulo $\varpi^n$. On $X\times\mathbb P^1$
+the extension by zero has finite free or zero stalks over
+$\Lambda_n=\mathcal O/\varpi^n$, hence is constructible of
+finite Tor dimension. This Noetherian ring is killed by a power
+of $\ell$ invertible on the base.
+
+By \cite[Corollary~2.19]{LuZheng}, the fixed curve factor,
+extended by zero, is dualisable over the ground field. Its base
+changes remain dualisable by Proposition~2.26 there. We use
+Remark~2.17 after Theorem~2.16 in both directions, with
+\emph{universal} local acyclicity. Thus the product with $X$
+is universally locally acyclic over $X$. The finite free lisse
+factor becomes constant \'etale locally. Tensoring then gives
+a finite direct sum. Local acyclicity is tested on strict local
+schemes, so the charts and the lisse interior give universal local
+acyclicity over $X$. All schemes here are separated of finite type
+over a Noetherian base. Remark~2.17 therefore gives dualisability.
+Proper projection to $X$ preserves it by \cite[Proposition~2.23]{LuZheng}.
+By \cite[Proposition~2.11(c)]{LuZheng} the image is locally acyclic
+for the identity of $X$. In this case the geometric fibre of the
+strict localization over a geometric generization is the point
+itself. Thus all specialization maps on the stalk complexes are
+isomorphisms.
+
+Write $f$ for the proper projection, $A_n$ for the extension by
+zero and $K_n=Rf_*A_n$. Use \cite[0.7, 1.1.1--1.1.4]{WeilII}
+over the regular excellent base $\operatorname{Spec}\mathbb F_p$
+of dimension zero. The $A_n$ are the reductions of the extension
+by zero of a torsion-free lattice sheaf. By 1.1.2(b),(c) the $K_n$
+are bounded constructible complexes of finite Tor dimension and
+represent the direct image with proper supports of that lattice.
+In particular their cohomology stalks are finite. They are locally constant by
+the specialization criterion (compare
+\href{https://stacks.math.columbia.edu/tag/0GKC}{Stacks, Tag 0GKC}).
+Indeed at a geometric point lift the finitely many stalk elements
+to sections on a common \'etale neighbourhood, shrinking to impose
+the finitely many module relations. This maps the constant module
+to the cohomology sheaf isomorphically at the point. It does so at
+all geometric generizations by specialization. On an affine
+neighbourhood the kernel and cokernel have constructible supports.
+If either closure contained the point, the corresponding support
+would contain a generization, since a dense constructible subset
+of an irreducible component contains a dense open there. Shrinking
+again gives the asserted local isomorphism.
+
+For clarity, the reduction isomorphism for $m\ge n$ is
+\[
+ K_m\otimes^{\mathbf L}_{\Lambda_m}\Lambda_n
+      \longrightarrow Rf_*(A_m\otimes^{\mathbf L}_{\Lambda_m}\Lambda_n)
+      =K_n .
+\]
+Besides 1.1.2(c), this follows directly from the second part of
+\cite[Proposition~2.11(b)]{LuZheng} over the base $X$. Use the
+dualisable object $A_m$ on the compactification, the proper map
+$f$, the identity for the auxiliary pullback and the constant
+$\Lambda_m$-module $\Lambda_n$ on the base as the other factor.
+The dual of $A_m$ is dualisable and so is its proper direct image
+by Proposition~2.23. Thus the projection map is an isomorphism
+even after forgetting to $\Lambda_m$-modules, which detects
+isomorphisms. Only $A_m$ needs to be flat for the displayed
+equality on the right. No finite projective dimension of
+$\Lambda_n$ over $\Lambda_m$ is assumed.
+
+At a geometric point of $X$,
+proper base change \cite[XII, Theorem~5.1(iii) and
+Corollary~5.2]{SGA4} for the torsion sheaf $A_n$
+(compare \href{https://stacks.math.columbia.edu/tag/095T}{Stacks, Tag 095T})
+identifies the stalks of $K_n$ with the compactly supported
+cohomology complexes of the punctured geometric fibre.
+The identification is natural in $n$ and equivariant for the
+residue field action at closed points. The stalk complexes are
+perfect. Indeed bounded constructible complexes of finite Tor
+dimension on a geometric point have finite cohomology modules
+and bounded finite free models over the local ring $\Lambda_n$.
+Fix one such point on the connected curve $X$.
+Represent them by minimal finite free complexes over $\Lambda_n$
+by cancelling unit entries. Their ranks are fixed by reduction to
+the residue field. A quasi-isomorphism between such complexes is an
+isomorphism by reduction and Nakayama, so bases can be lifted
+successively and their differentials taken to the limit. Denote
+the resulting bounded finite free complex by $C$ and its
+cohomology by $M^i$. The multiplication triangle for $\varpi^n$
+gives
+\[
+ 0\to M^i/\varpi^n M^i\to H^i(C/\varpi^n C)
+ \to M^{i+1}[\varpi^n]\to0 .
+\]
+From level $m$ to $n$ the left transition is reduction and the
+right one is multiplication by $\varpi^{m-n}$, by the map of
+triangles. The torsion in the finite module $M^{i+1}$ is killed
+by a fixed $\varpi^b$. Hence for $m\ge n+b$ the image in the
+middle at level $n$ is exactly the left term, by surjectivity
+on the left. These stable images are intrinsic and invariant
+under the fundamental group. The finite locally constant
+cohomology sheaves are determined by their stalk representations,
+so the same image assertion holds on $X$. The images form the
+reductions of the finite module $M^i$ with continuous action,
+since each finite quotient has continuous action. The system
+discarded in taking images is pro-zero. Only the inverse systems
+of finite \emph{stalk modules} need the Mittag--Leffler condition.
+Thus these images represent the cohomology pro-sheaf of
+\cite[1.1.2(a)]{WeilII}. Quotienting $M^i$ by torsion gives
+a stable free lattice. By 1.1.1(c),(d) and 1.1.3, extension of
+scalars to $E$ gives the lisse $R^i\pi_!\mathcal H$ with stalk
+$H_c^i(Y\setminus\{x\},\mathcal H_x)$ on each geometric fibre,
+with its geometric Frobenius at closed points. The input on the
+family is mixed of weights at most zero. Hence 3.3.1 applies to
+this direct image after scalar extension to
+$\overline{\mathbb Q}_\ell$. Its degree-one weights are at most
+one before normalization. No integral vanishing in degree two
+is used.
+
+Here is a way to bound the total Swan conductor using only trace
+formulas on curves. Write $\mathcal V=R^1\pi_!\mathcal H$ on $X$
+before normalization. For a curve $Z$ and a sheaf $\mathcal A$
+defined over $\mathbb F_p$ let $T_r(Z,\mathcal A)$ be the sum
+of its traces over $\mathbb F_{p^r}$, using geometric Frobenius
+over that field. For every $r\ge1$ we have
+\[
+\begin{split}
+ T_r(Y,\mathcal F)T_r(\mathbb G_m,\mathcal G)
+  &=-T_r(X,\mathcal V)\\
+  &\quad+\sum_{s\in S}T_r(Y\setminus\{s\},\mathcal H_s).
+\end{split}
+\]
+Indeed in the product sum set $x=y+v$, where $v$ is the
+$\mathbb G_m$ variable. For $x\in X$ the fibre trace formula has
+only degree one, giving the minus sign. The remaining $x$ are the
+points of $S$, all rational over $\mathbb F_p$.
+
+By the same curve trace formula every $T_r$ is the alternating
+sum of the $r$-th powers of the geometric Frobenius eigenvalues
+on compactly supported cohomology. The product on the left
+therefore uses pairwise products of eigenvalues with their signs.
+All these numbers are nonzero. After collecting equal bases, a
+relation $\sum_{j=1}^k c_j\lambda_j^r=0$ for $1\le r\le k$
+forces every $c_j=0$ by the Vandermonde determinant. We may
+therefore replace each power by $1$, obtaining
+\[
+ \chi_c(X,\mathcal V)=
+ \sum_{s\in S}\chi_c(Y\setminus\{s\},\mathcal H_s)
+       -\chi_c(Y,\mathcal F)\chi_c(\mathbb G_m,\mathcal G).
+\]
+The right side is bounded by the fibre bounds and the Euler
+formula for the two input curves. Applying that formula on $X$
+bounds the total Swan conductor of $\mathcal V$ uniformly.
+The normalized trace, with the minus sign in
+degree one, therefore has the required form. We may discard its
+bounded values at $S$ at bounded Euclidean cost. Returning to the
+original coordinate sends zero to infinity and introduces only
+the new centre as a possible additional finite singularity.
+
+This proves the induction through four factors. Dividing by the
+initial $\sqrt p$ gives the bound at every output residue, including
+the exceptional ones. Applying the argument to $W^*$ handles an
+output outside the centres with unrestricted input.
+\end{proof}
+
+\subsection{Two periods in the dual plane}\label{local:dualplane}
+
+We state the estimate using only the information about repeated
+column residues that will enter its proof. Let $q$ be squarefree and
+$V$ a vector on $\mathbb Z/q$. Suppose that for every $P\mid q$,
+\begin{equation}\label{local:modcollision}
+   \sum_{\substack{b,b'\bmod q\\ b\equiv b'\bmod P}}|V_b V_{b'}|
+          \lesssim (1+Z/P)\mathcal N,\qquad 0<Z\le q .
+\end{equation}
+In particular $\|V\|_2^2\lesssim\mathcal N$ by taking $P=q$.
+Write $\mathcal D_q(H)=q^{-3/2}D_{h,\nu}$, retaining here the
+original local values at zero. The dual box is
+\[
+ \mathcal R=\{(h,\nu)\in\mathbb Z^2:
+       |h+\sigma\nu|\le T_1,\ |\nu|\le T_2\},\qquad
+ U=\min(T_1,T_2)\ge1 .
+\]
+Fixed enlargements are harmless. We allow any real shear $\sigma$.
+
+\begin{lemma}\label{local:periods}
+Suppose $a_1,a_2$ are coprime positive integers with $P=a_1a_2\mid q$
+and $a_i\le U$. Put $Q=q/P$. For $|\omega_H|\le1$ we have
+\begin{equation}\label{local:gain}
+\begin{split}
+ \frac1{T_1T_2}
+ \left|\sum_{H\in\mathcal R\setminus\{0\}}
+       \omega_H \langle V,\mathcal D_q(H)V\rangle\right|
+ &\lesssim \mathcal N\left[
+ \frac{a_1}{U}+\left(\frac{a_2}{U}\right)^{1/2}\right.\\
+ &\hspace{5mm}\left.+
+ \left(\frac{1+Z/P}{\sqrt Q}+\frac1U\right)^{1/4}\right].
+\end{split}
+\end{equation}
+The bracket may also be replaced by one.
+\end{lemma}
+
+\begin{proof}
+Assume $\mathcal N>0$ and rescale the vector to make it one.
+Write $\mathcal T=T_1T_2$. First restrict to $(q,h,\nu)=1$,
+using the tensor product of the factors $D^\circ$ above. This
+sets a whole factor to zero at a simultaneous local zero. All
+operator norms are now bounded up to subpowers. The Chinese
+remainder scalings are fixed throughout and multiply both
+frequency coordinates by the same local unit.
+
+\smallskip
+\noindent\emph{Two applications of Cauchy's inequality.}
+For column vectors we use $\langle v,w\rangle=v^*w$.
+We detail the translation argument, since both the order of the
+powers and the identity left on the discarded factors matter.
+Extend the scalar weights by zero off their support. At each
+stage write the current product as $A(H)B(H)$ where $A$ acts
+on the tensor factors of the next period $a_i$ and $B$ acts on
+the others. Thus $A(H+a_i l)=A(H)$ for $l\in\mathbb Z^2$.
+This holds also if the factors are already products at translated
+points. Average the sum over translates $H\mapsto H+a_i l$ with
+$l$ in the sheared box of widths $T_1/a_i,T_2/a_i$. There are
+$L_i\asymp\mathcal T/a_i^2$ such $l$, by counting the second
+coordinate and then the first. The union of the translated
+supports has size $O(\mathcal T)$.
+
+For a current weight $\omega$ the resulting expression, divided by
+$\mathcal T$, is
+\[
+ \frac1{\mathcal T}\sum_H
+ \left\langle A(H)^* V,\
+   \frac1{L_i}\sum_l\omega_{H+a_i l}B(H+a_i l)V\right\rangle .
+\]
+Cauchy's inequality over $H$ bounds its squared modulus by a
+subpower times the sum of squared norms of the right vectors
+divided by $\mathcal T$. Equal translates cost $\lesssim 1/L_i$.
+Each nonzero difference of translates occurs at most $L_i$ times.
+After translating the base variable back, the new product is
+$B(H)^*B(H+a_i l)$, with the identity on the discarded factors.
+The new scalar weight, including both cutoffs, has modulus at most
+one. In particular the vector on both sides is still $V$.
+
+Let $\mathbb E_i$ denote the sum over nonzero differences $l_i$
+in the doubled shift box divided by $L_i$. Its total mass is
+$O(1)$. The two applications thus bound the original normalized
+absolute value by
+\begin{equation}\label{local:nested}
+ \lesssim \frac{a_1}{U}+\sqrt{\frac{a_2}{U}}
+       +\left(\mathbb E_1
+            \left(\mathbb E_2\,\mathcal A(l_1,l_2)\right)^{1/2}
+        \right)^{1/2}.
+\end{equation}
+Here $\mathcal A$ is the absolute value of the final weighted
+scalar sum divided by $\mathcal T$. The operator is the identity
+at $P$ and a product of four factors, some adjointed, at each
+prime of $Q$. The four arguments are $H$ translated by
+\[
+                  0,\quad a_1 l_1,\quad a_2 l_2,\quad
+                                a_1 l_1+a_2 l_2 .
+\]
+
+\smallskip
+\noindent\emph{Compression at both ends.}
+Fix $l_1,l_2$. Let $D_s\mid Q$ be the product of primes for which
+two of the four translations agree as vectors modulo the prime.
+There use just the operator norm. For $p\mid Q/D_s$ let $W_p(H)$
+be the local product. If all second coordinates are nonzero and
+the centres are distinct, let $R_p(H)$ be the coordinate projection
+onto the centres. Otherwise set $R_p(H)=I$. Split
+\[
+ W_p=(W_p-R_pW_pR_p)+R_pW_pR_p .
+\]
+By Lemma~\ref{local:four} every entry of the first summand is
+$O(p^{-1/2})$, and both summands have bounded norm. At $p=2$
+the same bounds follow by changing the absolute constants.
+Expand the tensor product, indexing a term by the divisor
+$d\mid Q/D_s$ where the second summand was selected.
+Write $R_d$ for the product of its projections, with identity
+on the other factors.
+
+For each fixed residue $b$ the proportion, relative to $\mathcal T$,
+of $H$ retaining $b$ under $R_d(H)$ is
+\begin{equation}\label{local:lines}
+                       \lesssim 1/d+1/U .
+\end{equation}
+Indeed at $p\mid d$ the conditions are contained in a bounded
+union of affine lines. They express a vanishing second coordinate,
+a centre equal to $b$, or equality of two centres. In the last
+case the determinant of the two translated vectors has nonzero
+linear part because their translations are distinct modulo $p$.
+Choose one line per prime in at most $O(1)^{\omega(d)}$ ways.
+If $d_1$ collects those constraining $\nu$ alone, count $\nu$
+in one class modulo $d_1$, then $h$ in a translated interval
+in one class modulo $d/d_1$. The proportion is bounded by a
+constant times
+\[
+        (1/d_1+1/T_2)(d_1/d+1/T_1)\ll 1/d+1/U .
+\]
+
+For $d\le U$ the entries of this term are
+$\lesssim (dD_s/Q)^{1/2}$, and can be nonzero only for
+$b\equiv b'\bmod P$. Use \eqref{local:lines} on one of the
+two coordinates and then \eqref{local:modcollision}. The cost is
+\[
+   \lesssim (1+Z/P)\sqrt{dD_s/Q}\,(1/d+1/U)
+     \lesssim (1+Z/P)\sqrt{D_s/Q}.
+\]
+For $d>U$ exploit the two projections. The absolute value at $H$
+is $\lesssim\|R_d(H)V\|_2^2$ by the norm bound, so its average is
+$\lesssim 1/U$ by \eqref{local:lines}. This step uses the estimate
+for the reversed adjoint product as well as that for the original
+product. With the trivial norm estimate as an alternative throughout,
+summing over the divisors gives
+\begin{equation}\label{local:terminal}
+ \mathcal A(l_1,l_2)\lesssim
+ \min\{1,(1+Z/P)\sqrt{D_s/Q}\}+1/U .
+\end{equation}
+
+\smallskip
+\noindent\emph{Coincidences among the translations.}
+Assign each prime of $D_s$ to a pair of coincident shifts, and
+then to the last index $i$ occurring in their difference. Let $d_i$
+be the product assigned to $i$, so $d_1d_2=D_s$. The number of
+assignments and choices of $D_s$ is subpower. For given earlier
+shifts, $l_i$ lies in a specified pair of residue classes modulo
+$d_i$, since $a_i$ is a unit there. Its relative count is
+\[
+ \ll (1/d_i+a_i/T_1)(1/d_i+a_i/T_2)
+ \le (1/d_i+a_i/U)^2
+\]
+up to a constant. This also handles a difference which is zero
+over the integers. If $d_i\ge U/a_i$ for some $i$, use the one
+in the minimum in \eqref{local:terminal}. The count enters
+\eqref{local:nested} with exponent $1/2$ for $i=1$ and $1/4$
+for $i=2$, giving a term covered by the corresponding diagonal.
+Otherwise the two counts give a factor $\ll d_1^{-1}d_2^{-1/2}$,
+which absorbs $D_s^{1/8}$ from the other bound in the minimum.
+The term $1/U$ gives $O(U^{-1/4})$. This proves \eqref{local:gain}
+on the coprime part.
+
+\smallskip
+\noindent\emph{Common factors of both frequencies.}
+Now fix $e=(q,h,\nu)$ and write $H=eH'$. On the primes of $e$
+the original normalized operator is fixed, with norm
+$\lesssim\sqrt e$ by \eqref{local:matrix}. On $q/e$ we have the
+coprime case with fixed unit changes and widths $T_i/e$.
+For $e\le U$ move the fixed factor to the left at the first
+application of Cauchy's inequality, paying its norm once.
+Thereafter the right vector is unchanged and the discarded
+modulus, including $e$, is $[e,P]$, the least common multiple.
+The new periods are $a_i/(a_i,e)$ and the remaining modulus is
+$Q/(Q,e)$. The bracket in \eqref{local:gain} increases by at most
+a factor $e$ since the least width becomes $U/e$ and
+$1+Z/[e,P]\le1+Z/P$. If a reduced period exceeds $U/e$, the
+trivial bound costs no more than this allowance. The normalization
+of the box contributes $e^{-2}$, so the cost relative to the
+bracket is $\lesssim e^{-1/2}$.
+
+For $e>U$ use only the norm. The relative count of nonzero
+integer pairs divisible by $e$ is $\ll e^{-2}+1/(eU)$, as in
+the proof of Lemma~\ref{local:box}. After multiplication by
+$\sqrt e$ this is $O(U^{-3/2})$. Summing over $e\mid q$ finishes
+the proof. The same count for all $e$ with the norm alone
+gives the alternative bound with bracket one.
+\end{proof}
+
+\subsection{The refined incidence estimate}
+
+The gain from differencing applies to the $q^{3/2}$ term of
+completion. We keep the dependence on the divisor $g$ arising from
+the columns, so that periods may be chosen separately at each
+remaining modulus.
+
+\begin{corollary}\label{local:refined}
+Under the hypotheses of Lemma~\ref{local:incidence}, for each
+$g\mid m_0$ put
+\[
+       q=m_0/g,\qquad U_*=\frac q\Delta,\qquad
+       Z_*=\frac{YN}{g\Delta}.
+\]
+Always allow $S(q)=1$. If $U_*\ge1$ and $Z_*\le q$, one may take
+the minimum of one and
+\begin{equation}\label{local:factor}
+ \frac{a_1}{U_*}+\sqrt{\frac{a_2}{U_*}}+
+ \left(\frac{1+Z_*/P}{\sqrt{q/P}}+\frac1{U_*}\right)^{1/4}
+\end{equation}
+for any coprime $a_1,a_2\le U_*$ with $P=a_1a_2\mid q$. Then
+\begin{equation}\label{local:refinedI}
+ \frac{|S|^2}{(\Delta N)^2}
+ \lesssim \frac{\mathcal C E_2}{\Delta N}
+ \left[\Delta^2+
+ J\max_{g\mid m_0}\left\{\sqrt q\,\Delta+q^{3/2}S(q)\right\}\right].
+\end{equation}
+Here $S$ without an argument is the sum in Lemma~\ref{local:incidence}.
+One may restrict the maximum to the divisors arising on nonempty
+blocks of its proof.
+\end{corollary}
+
+\begin{proof}
+Keep the notation of that proof. The collision argument gives
+\eqref{local:modcollision} simultaneously for all divisors of $q$
+with
+\[
+          \mathcal N=K A_2,\qquad
+          Z=LK=\frac{YN}{fw_2s_1\Delta}\le Z_* .
+\]
+Indeed for a congruence modulo $P$ count the values of the same
+integer $u'k-uk'$ in its prescribed class modulo $P$. Their number
+is $O(1+LK/P)$, and the bounds for a fixed value and the support
+counts do not change. This argument estimates absolute products
+even when several pairs contribute to one entry of $V$. The
+inequality $Z\le Z_*$ uses $g\mid w_2$.
+
+At one interval of centre $z$ the two dual scales and the shear are
+\[
+     T_1=\frac{qws_1}{\Delta},\qquad
+     T_2=\frac{qwJ_0}{\Delta},\qquad \sigma=zs_1 .
+\]
+Thus $U\ge U_*$. In the range of \eqref{local:factor} keep the
+integer origin separate as before. In the other terms of the
+completion the factor outside the sum with $\mathcal D_q$ is
+\[
+        \frac{A B_{\rm box}}{q^2}q^{3/2}
+                     =\frac{q^{3/2}}{T_1T_2}.
+\]
+Apply Lemma~\ref{local:periods} with the indicated periods.
+For the smooth Fourier weights, group both rescaled frequencies
+in boxes enlarged by factors $2^i,2^j$ with $i,j\ge0$. The
+decay $O(2^{-4i-4j})$ is summable after the area enlargement
+$2^{i+j}$, and the least width can only increase. This gives
+$\lesssim q^{3/2} S(q) K A_2$ for the nonzero lifts. When using
+$S(q)=1$ one may instead use the norm bound in \eqref{local:form},
+retaining also the term $\sqrt q(A+B_{\rm box})$ for thin boxes.
+
+Sum over the $J_0$ intervals and use $J_0\ll J$,
+$A+B_{\rm box}\ll\Delta$ and $J_0 A B_{\rm box}\le\Delta^2$.
+The costs of separating the columns and summing $K A_2$ are
+unchanged from Lemma~\ref{local:incidence}. Taking the maximum
+only now gives \eqref{local:refinedI}.
+\end{proof}

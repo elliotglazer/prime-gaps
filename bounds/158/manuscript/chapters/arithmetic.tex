@@ -1,0 +1,912 @@
+\section{From the two quadratic forms to arithmetic progressions}
+\label{arithmetic:section}
+
+The prime sum in the one-hit criterion involves two different
+arrays. We first give an exact formula for it on deleting the
+detected position. The ranges in \S\ref{spec:rows} will then
+determine which distribution estimate applies to each product
+of two retained arrays. We explain how the common restriction
+supplies the necessary factorizations of the moduli.
+
+An arbitrary logarithmic saving at scale $x$ means a bound
+$O_A(x(\log x)^{-A})$ for every fixed $A$. Constants may depend on
+the finitely many tests in use. We absorb fixed divisor powers
+and logarithms in $x^{o(1)}$ only when there is a power saving
+to spare.
+
+\subsection{The weight and the deletion of one coordinate}
+\label{arithmetic:weight}
+
+Take the $35$ shifts $h_i$ of \S\ref{intro}. Put
+$w=\lfloor\log\log\log x\rfloor$ and $W=\prod_{p\le w}p$.
+By admissibility and the Chinese remainder theorem we can choose
+$b\bmod W$ with $(b+h_i,W)=1$ for every $i$. Take $x$ large
+enough that $W$ contains every prime factor of every nonzero
+difference of shifts. Put
+\[
+ B_0=\frac{\varphi(W)}{W}\log x,\qquad
+ C_0=\frac{x}{W B_0^{35}},\qquad
+ \chi_{p,j}(n)=\frac{1-p\,\mathbf 1_{p\mid n+h_j}}{p-1}
+ \quad(p\nmid W).
+\]
+By the prime number theorem $\log W=O(w)$, so $W$ and $B_0$ are
+bounded by powers of $\log x$. On any specified set of $d$ positions
+put
+\[
+ A_d(g;n)=B_0^{-d}\sum_{\mathbf r}g(\mathbf r)
+       \prod_j\prod_{p\mid r_j}\chi_{p,j}(n).
+\]
+Each $r_j$ is squarefree and coprime to $W$. Its total is
+$|r_j|_x$ and its fragments are the $|p|_x$ for $p\mid r_j$.
+The total of the tuple is the sum of its coordinate totals.
+Fix a nonnegative smooth $\psi$ supported in a compact subinterval
+of $(1,2)$ with integral one. Our measure on integers is
+\begin{equation}\label{arithmetic:actual}
+       w_x(n)=C_0^{-1}\psi(n/x)\mathbf 1_{n\equiv b\bmod W}.
+\end{equation}
+We apply it to the score and cost of \S\ref{intro}. All the
+arrays $F,U,B,C,G,Z,R$ there are bounded and vanish unless
+$\prod_j r_j$ is squarefree and the total is at most $Y$.
+
+When testing position $i$, write $N=n+h_i$ and define
+\[
+ (E_{i,x}J)(\mathbf r_{\ne i})=
+       \frac1{B_0}\sum_{r_i}\frac{J(\mathbf r)}{\varphi(r_i)} .
+\]
+If $N$ is prime on the support of $w_x$, it exceeds all primes
+used in $J$. Consequently $A_{35}(J;n)=A_{34}(E_{i,x}J;n)$
+there. For retained arrays put
+\[
+ M_x(v;g,h)=\sum_n w_x(n)v(N)A_{34}(g;n)\overline{A_{34}(h;n)} .
+\]
+For the direct sum over omitted positions use the sum of these
+forms, each with its own $N$. Write $P$ for the prime indicator
+and $E_x$ for the direct sum of the erasures. With $G(n),Z(n)$
+denoting the corresponding physical amplitudes, the exact identity
+we need is
+\begin{equation}\label{arithmetic:hit}
+\begin{aligned}
+ &\sum_n w_x(n) r(n)\bigl(2G(n)Z(n)-Z(n)^2\bigr)\\
+ &\hspace{12mm}=2M_x(P;E_xG,E_xZ)-M_x(P;E_xZ,E_xZ).
+\end{aligned}
+\end{equation}
+Here $r(n)$ is the number of hits from \S\ref{intro}. The retained
+arrays are fixed before summing over $n$. They may depend on $x$,
+as in the exact erasures. A restriction on these arrays refers to
+the retained divisors. The label $v$ is a single function of $N$
+throughout the expansion of both arrays.
+
+\subsection{Harmonic measure}
+\label{arithmetic:harmonic}
+
+On one coordinate place mass $\mu_x(r)=1/(B_0\varphi(r))$
+at each allowed integer $r$. For intervals in the exponent,
+$\mu_x([0,s])$ denotes the sum of these masses up to $x^s$.
+Use its product on several coordinates
+and write $\langle g,h\rangle_x$ for the resulting inner product,
+linear in the first variable. For the arrays used below its limit
+is denoted by $\langle g,h\rangle$. The direct sum convention applies
+to these inner products too.
+
+\begin{lemma}\label{arithmetic:ordinary}
+For bounded arrays $g,h$ on $d$ coordinates, each supported on
+total at most $.4999$, one has, uniformly for a fixed bound,
+\[
+ \frac{W B_0^d}{x}\sum_{n\equiv b\bmod W}\psi(n/x)
+       A_d(g;n)\overline{A_d(h;n)}
+     =\langle g,h\rangle_x+o(1).
+\]
+In this assertion sharing a prime between different coordinates
+is allowed.
+\end{lemma}
+
+\begin{proof}
+Expand the local factors as constant terms and divisibility
+indicators. The sum of the absolute expansion coefficients on
+each pair of tuples is $x^{o(1)}$. There are at most
+$x^{.9998+o(1)}$ pairs by the divisor bound. Replacing the
+weighted progression count by the length times its density costs
+$O_\psi(1)$ per consistent term, which suffices since $W B_0^d=x^{o(1)}$.
+The resulting expectation is a product of uniform local averages
+of $n\bmod p$ for $p\nmid W$.
+
+At one prime the empty choice contributes one. A single occurrence
+has mean zero and a common occurrence on just one site has mean
+$1/(p-1)$. Every other nonempty choice costs $O_d(p^{-2})$.
+Indeed at most one site can have $p\mid n+h_j$, and all the
+other factors there have size $1/(p-1)$. The local sum of absolute
+means is thus at most $1+d/(p-1)+O_d(p^{-2})$. Its product over
+$w<p\le x$ is $O_d(B_0^d)$ by Mertens' theorem. Contributions with
+any exceptional choice cost, after division by $B_0^d$,
+$O_d(\sum_{p>w}p^{-2})$. The same estimate discards coincidences
+between sites from the harmonic diagonal. This proves the formula.
+\end{proof}
+
+On bounded intervals the pushforward of $\mu_x$ by $r\mapsto |r|_x$
+converges to Lebesgue measure. Indeed its Laplace transform at $u>0$,
+with $\alpha=u/\log x$, is
+\[
+ B_0^{-1}\zeta(1+\alpha)
+ \prod_{p\mid W}(1-p^{-1-\alpha})
+ \prod_{p\nmid W}\bigl(1+O(p^{-2})\bigr)
+ \longrightarrow 1/u,
+\]
+since $\alpha\log W=o(1)$ and $w\to\infty$. For detail, tilt the measure by
+$\exp(-t)$ and push it to $[0,1]$ by $t\mapsto\exp(-t)$.
+Its moment of order $k\ge0$ tends to $1/(k+1)$.
+Polynomial approximation \cite[Lemma~2.1]{CDR}, using the bounded total mass, gives
+weak convergence to the uniform measure. Undoing both changes
+on bounded $t$-intervals gives the assertion. Indeed normalized
+tilted masses converge on intervals by \cite[Theorem~2.1]{Bill},
+since the limiting endpoints have mass zero, and the inverse
+weight is bounded and continuous there. Indeed, for the weighted
+integral approximate the inverse weight uniformly by interval
+step functions. The total tilted masses converge to one, so
+normalizing and multiplying back costs no further limit.
+The convergence of cumulative masses is uniform on compact intervals by monotonicity
+and continuity of the limit.
+
+For any fixed positive lower cutoff on fragments, mark an ordered
+list of distinct prime factors on a site. Its limiting factorial
+measure, with $t'$ the residual total, is
+\begin{equation}\label{arithmetic:marks}
+             dt'\prod_{\nu=1}^j\frac{du_\nu}{u_\nu},
+       \qquad t=t'+\sum_\nu u_\nu .
+\end{equation}
+To see this, remove the marked primes. Each contributes
+$1/(p-1)$, and the remaining coordinate has law $\mu_x$ with
+those primes excluded. The cost of a repeated prime in this
+calculation tends to zero by the reciprocal-square sum.
+Mertens' theorem and the uniform cumulative convergence give
+\eqref{arithmetic:marks}. Since the number of fragments above the
+cutoff on a bounded interval is bounded, finite inclusion-exclusion
+determines all the tests on these fragments and the totals, at
+continuity sets. For example, the density with no fragment above
+$c>0$ is
+\[
+ D_c(t)=\sum_{j\ge0}\frac{(-1)^j}{j!}
+       \int_{\substack{u_\nu\ge c\\\sum u_\nu\le t}}
+                    \prod_\nu \frac{du_\nu}{u_\nu}.
+\]
+Multiplying its derivative by $t=\sum u_\nu$ on the boundary
+cancels one denominator in turn. Thus $tD_c'(t)=-D_c(t-c)$
+for $t>c$, with $D_c=1$ below $c$. This gives the Dickman
+density used in the numerical enclosure.
+
+\smallskip
+\noindent\emph{Sampling the fragments at fixed total.}
+\label{arithmetic:shape}
+We will also need a recursive form of this law. On a single site
+with total $t>0$, choose a prime factor with probability equal to
+its fragment divided by $t$, remove it, and repeat with the remaining
+total. Write $t_0=t$ and $t_i=t_{i-1}-u_i$ after the $i$th draw.
+For the first $k$ draws, first restrict all $u_i$ to be above a
+fixed positive cutoff. Each ordered list in \eqref{arithmetic:marks}
+gets weight $\prod_{i=1}^k u_i/t_{i-1}$. Changing from $t'=t_k$
+to $t$ gives the limiting measure
+\[
+           dt\,\prod_{i=1}^k\frac{du_i}{t_{i-1}},
+         \qquad 0<u_i<t_{i-1}.
+\]
+When the cutoff decreases to zero this has mass $T$ on $0<t<T$,
+the entire limiting mass there. Thus no mass is lost to shorter
+lists or vanishing draws. Given $t$, each successive draw takes
+an independent uniform fraction of the remaining total. Its
+expected remainder after $k$ draws is $t\,2^{-k}$. In particular,
+the probability that a fragment of size at least $v>0$ is still
+unseen is at most $t\,2^{-k}/v$. This identifies every fixed-cut
+law. The decreasing rearrangement of the fragments divided by $t$
+has the Poisson--Dirichlet law of parameter one, independent of $t$.
+In \S\S\ref{slabs} and~\ref{virtual} we impose the cap \emph{after}
+this sampling, without renormalizing.
+
+The same argument evaluates harmonic products of two exact
+erasures by introducing two separate erased coordinates. Any
+unwanted coincidence of primes between independent coordinates,
+including within a root, costs $O(\sum_{p>w}p^{-2})$ on bounded
+totals. The erased arrays stay uniformly bounded by the bounded
+mass of the erased interval. In the limit erasure integrates the
+removed coordinate with all restrictions on its root in force.
+Write $E$ for the resulting limiting erasure on all positions.
+In particular Lemma~\ref{arithmetic:ordinary} gives, for any of
+our real arrays $J,K$ on all $35$ positions,
+\begin{equation}\label{arithmetic:denominator}
+ \sum_n w_x(n) A_{35}(J;n)A_{35}(K;n)
+                 \longrightarrow \langle J,K\rangle
+\end{equation}
+once the continuity of the restrictions below is checked.
+Products involving the additional multiplier $V$ are evaluated
+separately in \S\ref{probes}.
+
+\subsection{What survives a deletion}
+\label{arithmetic:masks}
+
+Let $z$ be the retained total, and $T(v)$ the sum of the retained
+fragments at least $v$, with multiplicities. Use the shell index
+$\min(3477,1+\lfloor z/h\rfloor)$ on $[0,Y]$, so the last shell
+includes $Y$. Its upper label is the index times $h$.
+Put $\delta=.000002$. We specify two sets of retained tuples.
+On both sets every fragment is at most $.148250$. On the inner
+set $I_0$ require upper label at most $X$, and on the exterior
+set $O_0$ at most $Y$. For $\delta\le v<.007$ impose
+\begin{align}
+ I_0:\quad T(v)&\le\max\{A,\min\{\max(z,P_0-Y)-1.5v,
+                 P_0-O-3v,P_0/2-1.5v\}\},\label{arithmetic:inner}\\
+ O_0:\quad T(v)&\le\max\{O,\min\{\max(z,X_0)-1.5v,
+                 P_0-A-3v\}\}.\label{arithmetic:outer}
+\end{align}
+Here $A=.1798$ and $O=.200$. For $v\ge .007$ impose instead
+\begin{equation}\label{arithmetic:large}
+    I_0:\quad T(v)\le d_i(v),\qquad
+    O_0:\quad T(v)\le d_o(v)
+\end{equation}
+with $d_i,d_o$ of \S\ref{intro:mask}. Waive the tail conditions
+on $I_0$ for $z\le .213300$ and on $O_0$ for $z\le .236980$.
+We call the corresponding cases automatic. The individual cap
+always applies. Since $P_0-Y<X_0$, $A<O$ and $d_i\le d_o$,
+we have $I_0\subset O_0$.
+
+We claim that $E_{i,x}G$ is supported on $O_0$ and $E_{i,x}Z$
+on $I_0$. For the second assertion the full total of a contributing
+tuple is at most $.262231135502821<X'=3189h$, so its retained
+label is at most $X'<X$. The small cuts in the common restriction
+use exactly the deleted list in each assertion. For the large cuts
+take $v_j\le v<v_{j+1}$ in \eqref{intro:slab}. The retained tail
+is at most the full tail at $v_j$, hence at most $M_j$. In a
+nonautomatic case the full total exceeds the relevant automatic
+threshold. Thus $M_j$ is bounded by the required threshold at
+$v_{j+1}$ or by the smaller inner one. Monotonicity gives the
+claim on this interval. From $.049$ on, both thresholds have
+reached their floors, so the last test suffices by monotonicity
+of the tails. The restriction is always made on the full tuple
+before the erasure sum is taken.
+
+All these restrictions are continuity sets for the harmonic law.
+There are only finitely many fragments at least $\delta$ on a
+bounded total. On each ordering of them the small cuts reduce to
+the fragment values, endpoints and one-sided limits, including
+the limit from below at $.007$. Test $.007$ itself on the large
+side. All active equalities are proper affine slices in the
+variables of \eqref{arithmetic:marks}. In particular $z-T(v)$
+contains the residual totals, and equality to a positive floor
+requires a nonempty tail. The rounding boundaries for nonempty
+site tails in \eqref{intro:slab} are positive multiples of $.0005$.
+An empty site tail is stable off the fragment boundaries.
+The same argument covers the individual cap, shells and profile
+knots, and products with independent erased coordinates.
+To make the small-cut reduction explicit, on a fixed tail all
+branches of the right hand side are nonincreasing in $v$. Take
+the right endpoint, or its left limit if excluded. A change of
+active branch creates no jump in a maximum or minimum. If the
+endpoint is itself a fragment, its coefficient in the tail
+inequality increases by the positive slope magnitude on a sloping
+branch. On a constant branch a positive floor still requires a
+fragment. After fixing the rounded values the large-cut tests
+compare constants on each total range, so even exact equality
+there adds no boundary within that range.
+
+A rectangle in the prime comparison has one argument in $I_0$
+and the other in $O_0$. Split at the automatic thresholds. If
+either is automatic, the sum of actual totals is at most
+\[
+ \max\{.213300+Y,.236980+X\}=.499900<.499950 .
+\]
+Even the sum of upper labels is at most $.499900+2h<P_0$.
+Otherwise let $T\ge P_0$ bound the sum of the upper labels,
+and denote the two tails by $T_i,T_o$. For every $v\ge\delta$,
+\begin{equation}\label{arithmetic:joint}
+ T_i(v)>A\ \text{or}\ T_o(v)>O
+       \quad\Longrightarrow\quad T_i(v)+T_o(v)\le T-3v .
+\end{equation}
+Indeed if both exceed their floors, add the bounds of slope
+$-1.5$. For small cuts use
+$\max(z_i,P_0-Y)+\max(z_o,X_0)\le T$, which follows by considering
+the two maxima and using $z_i\le X$, $z_o\le Y$ and $X+X_0=P_0$.
+For large cuts use $(X-.010)+(X_0+.010)=P_0$. If just one
+exceeds its floor, use its bound of slope $-3$ and add the other
+floor. At $v=.100$ each list has tail at most $.200$, so each
+has at most one fragment strictly above $.100$. Their combined
+mass strictly above $.100$ is at most $2(.148250)=.296500$.
+These upper bounds are inherited by sublists, assigning any
+prime common to both selected products to just one of its parents.
+
+The separate ordinary estimate $\mathrm O$ uses two exterior
+arguments of actual totals above $.236980$. Each satisfies
+\begin{equation}\label{arithmetic:ordinarytail}
+            T(v)\le\max\{.200,Y-1.5v\}\quad(v\ge\delta)
+\end{equation}
+by \eqref{arithmetic:outer} and $X_0+.010\le Y$. The paid
+exterior shells start at $3191$, and $3190h>.236980$.
+An inner shell reaching a sum of upper labels beyond $.541220$
+also qualifies, since $.541220-Y-h>.236980$. This explains why
+the automatic waivers do not affect the ordinary estimate.
+
+\subsection{Progressions, class choices and extension of moduli}
+\label{arithmetic:progressions}
+
+For a sequence $U(N)$ supported on $N\asymp x$ and a unit class
+$c\bmod q$, put
+\[
+ \Delta_q(U;c)=\sum_{N\equiv c\bmod q}U(N)
+             -\frac1{\varphi(q)}\sum_{(N,q)=1}U(N).
+\]
+Classes are called coherent if each prime has a prescribed unit
+class shared by every squarefree modulus containing it.
+Expanding the $34$ retained coordinates in $M_x$ produces
+$q=W$ times the least common multiple of the two products of
+selected primes. The class of $N$ is $b+h_i$ on $W$ and
+$h_i-h_j$ at a selected prime belonging to site $j$. These
+are units. Two different owners at the same selected prime
+are inconsistent and contribute nothing.
+
+For a fixed assignment of selected primes of product $D$ on
+one side, the absolute coefficient is bounded by
+\[
+ \ll B_0^{-34}\frac D{\varphi(D)}
+       \prod_{w<p\le x}\left(1+\frac1{p-1}\right)^{34}
+ \ll \tau(D).
+\]
+This follows by summing the unselected occurrences absolutely,
+even allowing repetitions on different sites. Given the owner,
+a selected prime in the least common multiple occurs on the first
+side, the second, or both. To sum over owners, independently
+assign a uniform one of the $34$ sites to each prime outside $W$.
+Each prescribed assignment is realized in the resulting expectation
+with compensating factor $34^{\omega(q/W)}$, where $\omega$ counts
+distinct prime divisors. Thus estimates for the sum of absolute
+discrepancies in coherent classes with fixed divisor powers suffice.
+For $\mathrm O$ the same device permits separated subpower
+coefficients when the estimate has a fixed power saving.
+
+We record a crude bound. If $|U(N)|\le\tau(N)^J\log^J x$
+and $q\le x^{.6}$, both terms of $\Delta_q(|U|;c)$ are
+$O_J((x/q)\log^{O_J(1)}x)$. Group the prime factors of $N$
+with multiplicity into individual primes above $x^{.2}$ and
+products at most $x^{.2}$, merging the latter while possible.
+At most one remaining product has size at most $x^{.1}$,
+so the number of groups is bounded. Submultiplicativity gives
+\[
+ \tau(N)^J\ll_J\sum_{\substack{d\mid N\\d\le x^{.2}}}\tau(d)^{K_J}
+\]
+by choosing the largest divisor count among the small groups,
+with $d=1$ also available. Count in progressions modulo $qd$
+when $(q,d)=1$, and use the harmonic divisor moment bound.
+For the mean use $q/\varphi(q)\ll\log^{O(1)}x$.
+Cauchy's inequality with this bound and the harmonic divisor
+moments permits insertion of any fixed $\tau(q)^J$ into an
+arbitrary-log estimate for the absolute discrepancies.
+
+\begin{lemma}\label{arithmetic:padding}
+Let $T$ be a level in the row table. It suffices to prove the
+required estimates for squarefree moduli in the band
+$[T,T+.000002]$ in base-$x$ exponents, obtained by adjoining
+primes of exponent below $.000002$ to the original moduli of
+exponent at most $T+o(1)$. For $\mathrm O$ the corresponding
+initial upper bound is $.573200+o(1)$ and the terminal band is
+$[.573204,.573210]$.
+\end{lemma}
+
+\begin{proof}
+Take $K=400000$. For each $q$ adjoin a product $e$ of $K$
+distinct primes outside $q$ with exponents in
+\[
+ \left[\frac{T+.0000005-|q|_x}{K},
+       \frac{T+.0000015-|q|_x}{K}\right].
+\]
+For $\mathrm O$ replace the two endpoints in the numerators
+before subtracting $|q|_x$ by $.573204,.573210$.
+The prime exponents lie between $\kappa=.0000001/K$
+and $.000002$ for large $x$. Mertens' theorem gives
+$\sum_e 1/\varphi(e)\gg1$ uniformly, since the ratio of
+the exponent endpoints is bounded away from one. Excluding
+the $O_\kappa(1)$ old primes in this range and repetitions
+costs $o(1)$. For fixed $N\asymp x$,
+$\sum_{e:(e,N)>1}1/\varphi(e)\ll x^{-\kappa+o(1)}$
+by first summing over prime divisors of $N$.
+
+Averaging $\Delta_{qe}$ over all unit classes at $e$ gives
+$\Delta_q(U\mathbf 1_{(\cdot,e)=1};c)/\varphi(e)$.
+Thus after summing in $e$ the cost of restoring $U$ is at most
+$x^{-\kappa+o(1)}(1+x/q+x/\varphi(q))$ per $q$ for subpower
+pointwise bounds. Use independent fair red and blue colours on
+primes, requiring all primes of $q$ red and those of $e$ blue,
+with compensating factor $2^{\omega(qe)}=\tau(qe)$.
+At each blue prime choose an independent uniform unit, fixed
+for every modulus using it. On red primes use the original
+coherent class. This realizes the required average while
+preserving coherence. Each terminal modulus has at most
+divisor-many decompositions. Summing the preceding error and
+applying the assumed estimates proves the assertion, also
+with subpower weights and a fixed power saving in $\mathrm O$.
+No roughness of $U$ was used.
+\end{proof}
+
+\subsection{A reserve of large primes and a dense remainder}
+\label{arithmetic:packing}
+
+Consider a nonautomatic rectangle at nominal level $T$.
+After Lemma~\ref{arithmetic:padding} write $t$ for the exponent
+of the modulus $q$, so $T\le t\le T+\delta$. Put $S(v)$ equal
+to the sum of exponents at least $v$ in $q$. For $v\ge\delta$
+these primes all come from the two selected lists. Assign common
+primes to either parent, once each. We want the primes left after
+setting aside a reserve to have enough smaller factors to make
+two independent choices of divisors.
+
+If no prime exponent $v\ge\delta$ satisfies
+\begin{equation}\label{arithmetic:exception}
+                S(v)>.347500,\qquad S(v)>t-3v ,
+\end{equation}
+take the longest initial segment in decreasing order of size with
+sum at most $.347500$. Call it the ordinary reserve. Otherwise,
+choose the \emph{smallest} prime exponent satisfying
+\eqref{arithmetic:exception} and take every prime of exponent
+at least this $v$ as the exceptional reserve. By
+\eqref{arithmetic:joint} both parent tails at the chosen cut must
+be at most their floors. The pieces of the reserve from the two
+parents therefore have masses at most $A=.179800$ and $O=.200000$.
+Writing $b_*$ for the total exponent of the reserve, we have in
+this case
+\[
+ .347500<b_*\le S_*=A+O=.379800,\qquad
+ v>(t-b_*)/3\ge V_*=(P_0-S_*)/3=.048686 .
+\]
+
+In both cases call the remaining product the core. It has exponent
+at least $P_0-S_*=.146058$. For each of its prime exponents
+$v\ge\delta$, the tail in the full modulus through this prime
+exceeds $.347500$. In the ordinary case this follows from the
+first unused prime, and in the exceptional case already from the
+reserve. By the choice of the cut, $S(v)\le t-3v$. Thus the
+sum of the strictly smaller exponents is at least $3v$, and all
+of those smaller primes are in the core.
+
+Call a product \emph{dense to width $\delta$} if each prime
+exponent is at most $\delta$ plus the sum of the smaller
+exponents in the product. Here prime exponents mean the logarithmic
+sizes $|p|_x$, and the product is squarefree. In a dense product
+one can find a divisor with exponent in $[Z-\delta,Z]$ for every
+target $Z$ between zero and the full exponent plus $\delta$.
+Indeed add primes in increasing order. The intervals of targets
+covered by the old divisors and by their translates by the next
+prime exponent overlap. Coprime products of dense parts stay dense.
+
+\begin{lemma}\label{arithmetic:split}
+With $\delta=.000002$, for any such target $Z$ in the core
+one may split the core into two parts, both dense to width
+$\delta$, the first of exponent in $[Z-\delta,Z]$.
+\end{lemma}
+\begin{proof}
+Let $v$ be the largest remaining exponent and $S$ the sum
+of the others. If $v\ge\delta$ then $S\ge3v$. For $Z\ge2v$
+put $v$ in the first part and recurse at $Z-v\in[0,S+\delta]$.
+This supplies smaller mass at least $v-\delta$ on its side.
+For $Z<2v$ put $v$ in the second part and recurse at $Z$.
+The smaller mass on this side is at least $S-Z>v$.
+Once all sizes are below $\delta$, fill the first part until
+the next item would exceed the target or all are used. The
+shortfall is at most $\delta$ and both parts are dense.
+\end{proof}
+
+In particular the whole core is dense to width $\delta$.
+A divisor can be taken from above to the same accuracy by choosing
+its complement from below. These statements concern the prime
+comparison. Estimate $\mathrm O$ instead uses the two parent
+lists in \eqref{arithmetic:ordinarytail}.
+
+\subsection{Divisors for the two bilinear dispersions}
+\label{arithmetic:factors}
+
+In the first square of the bilinear estimate two moduli share a
+factor $r$ and have respective remaining factors $j_1,j_2$.
+The second square needs a divisor of $j_1j_2$ in a short range.
+We arrange that at most one prime in each $j_i$ need be set aside
+when making this last choice. Its size will also matter when
+choosing the two periods in \S\ref{bilinear}.
+
+\begin{lemma}\label{arithmetic:allocation}
+Take any row of \S\ref{spec:rows} with nominal level $T$, in
+ordinary exponent units, and put $N=x^\gamma$, $MN\asymp x$,
+$a\le\gamma\le 1/2$. Let $\varepsilon>0$ be sufficiently small.
+Up to a family negligible with arbitrary logarithmic saving in the
+bilinear discrepancy, the terminal moduli just described admit
+the following choices on dyadic scales, with $t$ now the exponent
+of the modulus scale.
+\begin{equation}\label{bilinear:split}
+\begin{gathered}
+ q=rj,\quad r\asymp R=x^{\gamma-\sigma},\quad j\asymp J,\quad
+ RJ\asymp x^t,\quad 10\varepsilon\le\sigma\le\delta+O(\varepsilon),\\
+ H=x^\varepsilon RJ^2/M,\qquad \Delta_0=x^{-20\varepsilon}N/H^2,\\
+ d\mid r,\qquad d\asymp\Delta,\qquad
+ x^{-\delta-o(1)}\Delta_0\le\Delta\ll\Delta_0 .
+\end{gathered}
+\end{equation}
+Choose $r$ once per modulus and, given $R,J$, choose $d$ once
+per $r$. All primes of $j$ exceed $Z_0=\exp((\log x)^{1/3})$.
+The factor $j$ is dense to width $\delta+o(1)$ after setting
+aside at most one prime $u$, whose exponent is at most
+\begin{equation}\label{arithmetic:extra}
+ \min\{.083299,\max(A/3,A-(4T-2-.000001))\}.
+\end{equation}
+There is no such prime on the $\mathrm C$ rows.
+For any two coprime $j_1,j_2$ from this choice at the same scales,
+one can take $j_1j_2=sv$ with $v$ drawn from their two dense
+remainders and
+\[
+             Hx^{5\varepsilon}\ll v
+                    \ll Hx^{\delta+5\varepsilon+o(1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+For the allocation take $t=|q|_x$ before passing to dyadic
+scales. We first allocate the reserve, using capacities for $d$
+and $r/d$ respectively of
+\[
+       D=\gamma+2-4t-.000017,\qquad E_r=4t-2-.000001 .
+\]
+We use $D\ge D_0=.296501$ and $E_r\ge .103431$.
+These bounds follow by putting $\gamma=a$,
+$t=T+.000002$ for the first and $t=T$ for the second. In
+millionths the first test is $a+2000000-4T-25\ge296501$,
+using \S\ref{spec:rows}. Indeed, with the integer $A=4T-1700000-a_0$
+of the bilinear calculation below, this lower endpoint is $299975-A$
+on $\mathrm P$ and $\mathrm S$. On $\mathrm P$ we have $A=3433$.
+On $\mathrm S$ the maximum $3474$ holds precisely on rows $1$--$17$:
+the floor of $(8599275-16T)/47$ decreases weakly, is at least
+$3474$ on row $17$ and is $3461$ on row $18$. For the first three
+$\mathrm C$ rows use $299977-A$, since $a=a_0+2$. The last two
+give $300095$ directly. The least $E_r$ occurs on $\mathrm P$.
+In particular $E_r>.100$ and $E_r>2(.347500-D)$.
+
+For an ordinary reserve of mass $b_*\le D$ put it all in $d$.
+If $b_*>D$, the members of exponent at most $.100$ have mass
+at least $b_*-D$ by the bound $.296500$ above $.100$. Choose a
+single such member reaching $b_*-D$ if possible. Otherwise take
+these members up to the first crossing of $b_*-D$. The selected
+mass is then below $2(b_*-D)$. In either case put the selection
+in $r/d$ and the rest in $d$.
+
+For an exceptional reserve the inner list contains one to three
+members since $4V_*>A$. The exterior list contains at least two,
+since $A+.148250<.347500$. First try to assign the entire
+reserve to $r$ as follows, placing every member not selected for
+$r/d$ in $d$.
+\begin{itemize}
+\item With one inner member put the smallest exterior member
+in $r/d$. It is at most $.100$ and exceeds
+$(P_0-.148250-O)/3>.148250+O-D_0$.
+\item With two inner members put the larger in $r/d$ if it
+fits $E_r$. This leaves at most $A/2+O<D_0$.
+\item With three inner members put the two smallest in $r/d$
+if together they fit $E_r$. This leaves less than $S_*-2V_*<D_0$.
+\end{itemize}
+The first attempts always succeed on the $\mathrm C$ rows since
+$E_r\ge .131551>\max(A-V_*,2A/3)$.
+
+In the remaining cases write $u,w'$ for the two minima, one
+from each parent, ordered by increasing size. Write $u_0,w_0$
+for their exponents. Both are at most $.100$. Put $w'$ in $r/d$.
+If the remainder fits $D$ put it all in $d$. Otherwise place
+$u$ also in $r/d$ if $u_0+w_0\le E_r$, and in $j$ if this
+fails. The rest fits $d$ since $S_*-2V_*<D_0$. Only in the
+last alternative is an extra prime put in $j$.
+
+In this alternative $w_0<b_*-D$, so $u_0<S_*-D_0=.083299$.
+The first failed attempt also gives $u_0\le A/3$ with three
+inner members and $u_0<A-E_r$ with two. This proves
+\eqref{arithmetic:extra}. We claim in addition
+\begin{equation}\label{arithmetic:room}
+             t-\gamma\ge u_0+(2t-1)/2+.000040 .
+\end{equation}
+Failure would give $D>.500000-E_r-u_0-.000060$. If
+$E_r\le2A/3$, then $E_r+u_0-w_0\le2A/3$. If $E_r>2A/3$,
+the three-member case would already have succeeded. Thus in
+this range there are two inner members, and $w_0>E_r-u_0$
+and $u_0<A-E_r$, giving
+$E_r+u_0-w_0<2A-2E_r<2A/3$. In both cases we obtain
+$D+w_0>S_*$ since $S_*+2A/3+.000060<.500000$. This contradicts
+the need to move the second minimum.
+
+Take $u_0=0$ if no extra prime was placed in $j$. Split the core
+by Lemma~\ref{arithmetic:split} at target
+$\gamma-12\varepsilon-(b_*-u_0)$. This is positive since
+$\gamma\ge .399999>S_*$. It fits in the core by
+\eqref{arithmetic:room} if there is an extra prime, and by
+$t>\gamma$ otherwise. The first part completes $r$ and the
+second goes to $j$. Move all primes at most $Z_0$ from $j$ to
+$r$. To control the move, let $u(q)$ be the product of primes
+at most $Z_0$ in $q$. Discard $u(q)>\exp((\log x)^{2/3})$.
+For $\theta=1/\log Z_0$,
+\[
+ \sum_{\substack{q\le x\\q\ {\rm squarefree}}}
+       \frac{\tau(q)^K}{q}u(q)^\theta
+ \le\prod_{p\le x}(1+2^K\exp(1)/p)\ll(\log x)^{O_K(1)} .
+\]
+The crude progression bound of \S\ref{arithmetic:progressions}
+and Rankin's inequality give arbitrary logarithmic saving.
+Indeed on the discarded set, inserting $u(q)^\theta$ costs the
+factor $\exp(-(\log x)^{1/3})$ in the upper bound. This dominates
+the fixed powers of $\log x$ in both estimates.
+Thus the moved product has exponent $o(1)$, and the asserted
+range of $\sigma$ follows. Removing this mass enlarges the width
+of the dense remainder by at most $o(1)$. On the $r$ side the
+added small primes preserve density.
+
+We can now use the dyadic scale exponent $t$, differing from
+$|q|_x$ by $O(1/\log x)$. The target exponent for $d$ is
+$\gamma+2-4t-2\sigma-22\varepsilon+o(1)$, leaving
+$4t-2+\sigma+22\varepsilon+o(1)$ for $r/d$. These exceed the
+respective capacities, with room for the width loss on $d$.
+Subtract the mass assigned to $d$ from its target and fill from
+below using the dense part of $r$. This proves
+\eqref{bilinear:split}. Once $r$ is fixed at given scales, the
+size condition on $d$ is independent of $j$. One such $d$ works
+for every admissible $j$ paired with $r$.
+
+Finally $H$ has exponent $2t-1+\sigma+\varepsilon+o(1)$.
+If either $j_i$ has an extra prime, each dense remainder has
+exponent at least $(2t-1)/2+.000040+o(1)$ by
+\eqref{arithmetic:room}, using $t-\gamma$ for a partner without
+such a prime. Their combined mass exceeds the exponent of
+$Hx^{5\varepsilon}$. If neither has one, use
+$J^2/(Hx^{5\varepsilon})=M/(Rx^{6\varepsilon})\gg x^{4\varepsilon}$
+directly. Take $v$ from above to width $\delta+o(1)$ using
+the combined dense product. This fixes $s,v$ before the second
+square. No bound on an individual prime of $r/d$ is required.
+\end{proof}
+
+\subsection{Distribution estimates used in the transfer}
+\label{arithmetic:inputs}
+
+The inputs are Propositions~\ref{bilinear:below} and
+\ref{bilinear:terminal} for B, Proposition~\ref{smooth:terminal}
+for L and O, and Proposition~\ref{ternary:prop} with the row
+choices in \S\ref{ternary:rows} for T. Each terminal estimate
+gives arbitrary logarithmic saving
+after summing the absolute discrepancies over the indicated
+terminal moduli, with fixed powers of $\tau(q)$ and arbitrary
+coherent unit classes. The sequences are on fixed-factor
+intervals of product size $\asymp x$, bounded by fixed powers
+of the divisor function and $\log x$. Smooth variables have
+logarithmic-power bounds for every fixed rescaled derivative.
+Parameters refer to the row table, converted from millionths.
+\begin{description}
+\item[$\mathrm B$.] For a convolution of two sequences the shorter
+exponent lies in $[a,1/2]$ and the shorter sequence has the
+small-character property \eqref{bilinear:sw}. On automatic
+rectangles use only its below-half version at $q\le x^{.499950}$,
+requiring both exponents bounded away from zero.
+\item[$\mathrm L$.] On the $\mathrm S$ and $\mathrm C$ rows one
+smooth variable of exponent at least $I$ is paired with an
+arbitrary separate coefficient.
+\item[$\mathrm T$.] On $\mathrm P$, all $\mathrm S$ rows and
+$\mathrm C_1$--$\mathrm C_3$, three smooth variables have product
+$\asymp x/M$ and the remaining arbitrary coefficient has scale
+$M$ with $|M|_x\le\mu$. Use the direct test \eqref{ternary:conditions}
+on $\mathrm P$, $\mathrm S_1$ through $\mathrm S_{73}$ and
+$\mathrm C_1$ through $\mathrm C_3$, and the alternative
+\eqref{ternary:alternative} on $\mathrm S_{74}$ through $\mathrm S_{81}$.
+\item[$\mathrm O$.] For the two lists satisfying
+\eqref{arithmetic:ordinarytail}, a smooth variable of exponent
+at least $.448$ is paired with an arbitrary separate coefficient
+on the ordinary terminal band of Lemma~\ref{arithmetic:padding}.
+Here the individual cap may be relaxed to $.149$. Both L and O
+give power saving even with separate coefficients of size
+$x^{o(1)}$ on the modulus and on the nonsmooth variable.
+\end{description}
+The inequalities in the proofs have fixed slack, allowing
+sufficiently small fixed retreats. In particular changes of scale
+by bounded factors give $o(1)$ in the exponents. These are estimates
+on the original coherent classes, before the positive comparisons
+used later.
+
+\subsection{The law for labelled factorizations}
+\label{arithmetic:labels}
+
+A rough label counts ordered factorizations of $N$ into primes
+of exponents $u_i\ge\eta$ for a fixed $\eta>0$, with a bounded
+piecewise constant weight $v(\mathbf u)$ specified by finitely
+many affine cuts. We use the same letter for the resulting
+function of $N$. Require active boundaries to have measure zero
+on the simplex $\sum u_i=1$, with continuity in the ambient
+variables elsewhere. On the prime component take the value at
+$1$ throughout a neighbourhood of $1$. Define, for $j$ slots,
+\begin{equation}\label{arithmetic:mass}
+ \Lambda(v)=
+  \int_{\substack{u_i\ge\eta\ (1\le i\le j)\\u_j=1-\sum_{i<j}u_i}}
+      v(\mathbf u)\frac{du_1\cdots du_{j-1}}{u_1\cdots u_j}.
+\end{equation}
+For one slot this is the value at $1$. For symmetric weights
+on unordered factorizations divide the ordered integral by $j!$.
+Use linearity for several numbers of slots. Products of labels
+are resolved on the common list of distinct prime factors, with
+the prescribed permutations or partitions. Repetitions will
+have negligible cost. In particular the prime has mass one.
+The order, bin and proper-subset cuts used below have null
+boundaries on the positive-dimensional simplices. A full or
+empty subset compared to $a$ or $1-a$ has a locally constant
+flag there.
+
+\begin{proposition}\label{arithmetic:law}
+Consider a rectangle in $I_0\times O_0$ on which the two upper
+labels sum to at most $P_0$. For bounded tests $g,h$ on this
+rectangle with convergent harmonic products one has
+\begin{equation}\label{arithmetic:exact}
+ M_x(v;g,h)=\Lambda(v)\langle g,h\rangle_x+o(1).
+\end{equation}
+This includes the full inner square since $2X=.525840<P_0$,
+the exact erasures restricted to these sets, and the finite
+refinements used below.
+\end{proposition}
+
+\begin{proof}
+We first justify smoothing and record a device for expanding
+the prime slots. These steps will also be used on the other
+rectangles.
+
+\smallskip
+\noindent\emph{Thin strips.}
+Write $\mathcal L=\log x$ and, locally, $\delta=\mathcal L^{-b'}$
+with $b'$ a sufficiently large fixed constant. A strip of
+width $\delta$ about a nonconstant affine boundary on $j$
+prime exponents at least $\eta/2$ occurs on at most
+\begin{equation}\label{arithmetic:strip}
+          O_{j,\eta}\bigl(x(\delta\mathcal L+x^{-\eta/2})\bigr)
+\end{equation}
+integers up to $3x$, for distinct primes and a normalization
+in which the largest absolute coefficient is one. Fix all but a
+variable with coefficient of modulus one. Its reciprocal sum
+is at most $2\delta\mathcal L+O(x^{-\eta/2})$ by counting all
+integers in its interval. The other reciprocal sums are bounded
+by Mertens' theorem. Count multiples of the product.
+This estimate does not divide by the volume of a bin or require
+a transverse intersection with the product simplex. For the
+rough lists below, $15(.0699)>1$ bounds the number of slots by
+$14$ for large $x$. Take the maximum of the finitely many strip
+constants and sum over all bin walls and orderings. If a closed
+bin meets the simplex only along a proper face, the same strips
+cover its contribution there. An identically fixed flag on the
+simplex is evaluated directly.
+
+Expanding the local factors bounds $|A_{34}(g;n)|$ by a
+logarithmic power times a fixed divisor power of
+$\prod_{j\ne i}(n+h_j)$. Indeed all selected primes divide
+this product, and the sum over unselected occurrences was
+bounded in \S\ref{arithmetic:progressions}. Its fourth moment
+is $O(x\mathcal L^{O(1)})$ by H\"older and the ordinary divisor
+moments. Cauchy's inequality and \eqref{arithmetic:strip} make
+the smoothing error as small a negative logarithmic power as
+required, even after normalization by $C_0$. For recombined
+coprime means the same follows by
+$\sum_{q\le x^{.6}}\tau(q)^J/\varphi(q)\ll\mathcal L^{O_J(1)}$.
+Choose $b'$ before the Fourier and distribution accuracies.
+Smooth only in the original permitted arguments of a test,
+using a single factorization for a product of tests. Fixed-order
+derivatives on rescaled boxes cost fixed logarithmic powers.
+
+\smallskip
+\noindent\emph{A finite convolution identity.}
+Work in the Dirichlet convolution algebra truncated at $3x$.
+Write $e$ for its identity, $\mathbf 1$ for the constant
+function and $\partial A(n)=A(n)\log n$ for its derivation.
+The ideal of functions vanishing at $1$ is nilpotent, so
+$\exp_*$ and $\log_*$ have finite series on their respective
+domains. Let $\mu_{\rm Mob}$ be the M\"obius function. For $A$
+agreeing with $\mathbf 1$ on $n<x^{.070}$ set
+\begin{align}
+ V(n)&=\mu_{\rm Mob}(n)\mathbf 1_{n<x^{.070}},&
+ G_A&=V*\sum_{k=0}^{15}(e-A*V)^{*k},\label{arithmetic:inverse}\\
+ L_A(n)&=\frac{(G_A*\partial A)(n)}{\log n}\quad(n>1),&
+ L_A(1)&=0 .\label{arithmetic:log}
+\end{align}
+The error $e-A*V$ starts at $x^{.070}$, so its sixteenth
+convolution power vanishes. Hence $G_A=A^{*-1}$, and
+differentiating $\log_* A$ shows $L_A=\log_* A$.
+In particular $L_{\mathbf 1}(n)=\Lambda_{\rm vM}(n)/\log n$
+for $n>1$ by the Euler product, with $\Lambda_{\rm vM}$ the
+von Mangoldt function.
+
+Use $L_{\mathbf 1}$ on each prime slot of the smoothed
+factorization. The denominator in \eqref{arithmetic:log} acts on
+a whole slot of polynomial size. On smooth dyadic partitions
+each term has boundedly many factors, or atoms, and there are
+$\mathcal L^{O(1)}$ terms. The nonsmooth M\"obius atoms have
+exponent at most $.070$. Separate smooth joint weights, including
+$\psi((N-h_i)/x)$, by Fourier expansion in the logarithms of
+the rescaled variables. Integration by parts permits truncation
+at logarithmic-power frequencies with any prescribed logarithmic
+saving by the crude progression bound. The separated coefficients
+have fixed divisor and logarithmic bounds.
+For a convolution of at most $J$ atoms on a scale at least $x^c$
+with $c>0$ fixed, some dyadic scale is at least $x^{c/(2J)}$
+for large $x$. The corresponding smooth or truncated M\"obius
+factor supplies the small-character condition of the bilinear
+estimate. In \eqref{bilinear:sw} the character conductor $d$
+is at most a fixed power of $\log x$. The integer $v$ in the
+coprimality condition may be as large as a fixed power of $x$,
+with the indicated divisor loss.
+
+\smallskip
+\noindent\emph{Choice of estimate.}
+At a point of each nonempty box normalize the atom exponents
+to sum to one. This changes them by $O(1/\mathcal L)$, harmless
+by the fixed slack. The point fixes a single grouping for the
+entire box before separation. No subset condition is imposed
+on the individual tuples afterwards. Take the $\mathrm P$ row,
+$a=.399999$.
+A subset in $[a,1-a]$ gives $\mathrm B$. An atom above $1-a$
+is smooth. Counting its progression directly, with the other
+variables fixed, gives total error $x^{a+t+o(1)}$ for
+$t\le .525860$. Indeed on units the discrepancy of the smooth
+sum against its coprime mean is bounded by subpowers by partial
+summation and inclusion-exclusion, and nonunits contribute zero.
+
+In the remaining case all atoms are below $a$. Without a
+subset in the indicated interval, adding any atom of size
+at most $1-2a$ to a sum below $a$ keeps it below $a$.
+Consequently at least three atoms exceed $1-2a$. Otherwise
+all small ones together with one large atom would have sum
+below $a$, leaving a single atom above $1-a$, or the full
+sum would be below $a$. Any two of the large atoms sum to
+more than $a$ and thus to more than $1-a$. Four are impossible
+by two disjoint pairs. These three atoms are smooth, and
+adding their pair bounds leaves remainder at most
+$(3a-1)/2=.0999985$. This is $\mathrm T$.
+On automatic rectangles $|q|_x\le .499900+o(1)$ and we
+instead use the below-half bilinear estimate on a
+polynomial-sized group and complement, or the long atom
+estimate just given. For instance, unless the largest atom
+exceeds $1-a$, that atom and its complement have exponents
+bounded below since the number of atoms is bounded.
+
+\smallskip
+\noindent\emph{Restoring the coprime means.}
+Recombine the expansions before dropping any unit condition.
+The extra prime powers and repeated factors are negligible.
+Indeed the integers up to $3x$ divisible by a power $p^k$
+with $k\ge2$ and $p^k\ge x^{\eta/2}$ number
+$O(x^{1-\eta/4})$. For $p<x^{\eta/4}$ sum the geometric
+tail from the first allowed power, and for larger primes
+sum reciprocal squares. Fixed divisor powers cost $x^{o(1)}$,
+both in the original sum and after the reciprocal $\varphi$
+sum in the means. Restore the sharp labels by the strip bound.
+For an actual rough label, the integers with $(N,q)>1$
+now cost $O(x^{1-\eta+o(1)})$ per modulus before division
+by $\varphi(q)$, since any common prime is at least $x^\eta$.
+
+The full weighted mass of the label is
+$(\Lambda(v)+o(1))x/\log x$. This follows by the prime
+number theorem on the last slot and Mertens' theorem on
+the others. With their product fixed at $m$ the last prime
+has scale $x/m$ and logarithm $u_j\log x+O(1)$, and the
+integral of $\psi$ is one. First use fixed continuous upper
+and lower approximations to the label and then let their
+integrals approach \eqref{arithmetic:mass}. This step requires
+no prime number theorem in the thin strips.
+
+Use this mass only after assembling the coefficient of the
+common main term. Outside $W$ it is given by independent
+uniform \emph{units} for $N$ at each prime. A single occurrence
+of $\chi_{p,j}$ has mean $-1/(p-1)^2$, a common occurrence
+at one site gives $1/(p-1)+O(p^{-2})$, and all other
+nonempty choices cost $O(p^{-2})$. These follow by averaging
+over $p-1$ units with one distinct allowed residue per retained
+site. As in Lemma~\ref{arithmetic:ordinary}, summing the local
+errors absolutely costs $o(1)$ in normalized units. Thus the
+coefficient after the wheel is $B_0^{-34}(\langle g,h\rangle_x+o(1))$,
+and
+\[
+                 \frac{x}{\varphi(W)\log x}\, B_0^{-34}=C_0 .
+\]
+This proves \eqref{arithmetic:exact}.
+\end{proof}
+
+The last step has a useful consequence beyond the $\mathrm P$
+row. If one proves the requisite distribution estimates for a
+recombined rough label on a rectangle with disjoint retained
+supports, its mixed form is $o(1)$. In using this observation
+the unit conditions must be removed on the actual rough label
+after recombination. An unrestricted individual term of its
+convolution expansion need not be rough.
+

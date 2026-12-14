@@ -1,0 +1,508 @@
+\section{The local kernels and their pairing with the profiles}\label{kernel}
+
+A mark can separate the two root labels at a site.  We first find
+the measure of this displacement, keeping the two labels \(x,y\)
+until we have applied their shape factors.  There is a useful
+distinction between two kinds of lines in this measure.  A line of
+fixed \(x+y\) contributes to a density in \(x-y\), whereas a line
+of fixed \(x-y\) gives an atom.  In particular two equal probes
+can give mass on the diagonal even after removal of all the
+identity slots in the multiplier.
+
+\subsection{Cumulative probes before the cap}
+Write \(\mathcal K_a\) and \(\mathcal K_{a,b}\) for the local measures on the two
+nonnegative root labels, with one and two probes respectively.
+Here the probe functions are \(\mathbf 1_{[0,a]}\) and
+\(\mathbf 1_{[0,b]}\), without division by the interval lengths.
+We include the ordinary diagonal background, provisionally with
+no cap, and omit the two shape and angular factors.  Set
+\[
+ p=x+y,\qquad q=|x-y|,\qquad
+ s=a+b,\qquad d=|a-b|,\qquad m=\min(a,b).
+\]
+The unmarked background is \(dt\) on \((t,t)\).  For one probe,
+\begin{equation}\label{kernel:one}
+ d\mathcal K_a=\tfrac12\big(\mathbf 1_{q<a}+\mathbf 1_{p<a}\big)\,dx\,dy .
+\end{equation}
+Indeed the two positive axis segments of length \(a\) in the
+one-probe response of Section~\ref{probes}, convolved with the
+diagonal, give the strip \(q<a\).  The negative segment
+\((u,a-u)\), \(0<u<a\), with measure \(-du\), subtracts half
+the density for \(q<a<p\), by the Jacobian of
+\((u,t)\mapsto(u+t,a-u+t)\).
+
+For two probes the density of the area part of \(\mathcal K_{a,b}\) is
+\begin{equation}\label{kernel:area}
+\begin{array}{c|c@{\qquad}c|c}
+ \text{region}&\text{density}&\text{region}&\text{density}\\ \hline
+ q<p<d<s&m&d<q<p<s&(2s-p-q)/4\\
+ q<d<p<s&m-3(p-d)/16&d<q<s<p&3(s-q)/16\\
+ q<d<s<p&m/2&d<s<q<p&0 .
+\end{array}
+\end{equation}
+In addition, writing \(m_*=\min(x,y,a,b)\), include the measures
+\begin{equation}\label{kernel:lines}
+ \begin{array}{c|c}
+ y=s-x&-m_*^2\,dx/8\\
+ y=x+d,\quad y=x-d &+m_*^2\,dx/8\quad\text{on each line}.
+ \end{array}
+\end{equation}
+Restrict each line to the quadrant.  When \(a=b\), the last
+two contributions \emph{both} occur on \(y=x\).
+For instance, on \(x>a=b\) the diagonal mass per unit \(dx\)
+is \(a^2/4\) before the cap.  Values assigned to the area
+density on region boundaries cannot supply this mass.
+
+\begin{proof}[Verification of \eqref{kernel:area} and \eqref{kernel:lines}]
+We use the symmetry between the four labels in the exponential
+response.  Let \(\xi,\eta,\mu,\nu>0\) be Laplace variables for
+\(x,y,a,b\), put \(\lambda=(\xi,\eta,\mu,\nu)\) and
+\(W=\sum_i\lambda_i\).  The transform we must obtain is
+\begin{equation}\label{kernel:laplace}
+ \frac{\prod_i(W-\lambda_i)}
+ {\mu\nu\,W\prod_{i<j}(\lambda_i+\lambda_j)} .
+\end{equation}
+Indeed the background contributes \(1/(\xi+\eta)\).
+In the two-probe response of \eqref{probes:uncapped} use
+\[
+ 1+\frac{\xi\eta}{w(w+\xi+\eta)}
+ =\frac{(w+\xi)(w+\eta)}{w(w+\xi+\eta)},\qquad w=\mu+\nu .
+\]
+Integration of \(\mathbf 1_{u\le a}\) against \(e^{-\mu a}\,da\)
+contributes \(e^{-\mu u}/\mu\), and similarly for \(b\).
+This explains both extra divisors in \eqref{kernel:laplace}.
+One can do this calculation with the uncapped background on the
+whole quadrant.  On each compact box \eqref{probes:bv} applies
+with diagonal density one and hence with derivative the unit mass
+at the origin.  Its axis and segment measures for steps have mass
+bounded polynomially in the box size and the probe tops, as do the
+translation integrals over the two tops.  Thus exponential damping
+allows the integrations on the full quadrant.
+
+To check the inverse, write
+\[
+ A=(\xi+\eta)/2,\qquad B=(\mu+\nu)/2,\qquad M=A+B .
+\]
+Fix which of \(x,y\) is larger and which of \(a,b\) is larger,
+and let \(i\in\{\xi,\eta\}\), \(j\in\{\mu,\nu\}\) be the rates
+on the larger labels.  Set
+\(l=A+j,\ r=B+i,\ z=i+j\).
+The exponential has argument
+\(-Ap-(i-A)q-Bs-(j-B)d\), and the Jacobian from
+\(p,q,s,d\) to the original labels has absolute value \(1/4\).
+In each ordering use the successive differences of the four
+ordered variables starting from zero.  The first difference
+always has rate \(z\).  The remaining rates, in the order of the
+left column of~\eqref{kernel:area} followed by the right, are
+\[
+ (l,j,B),\quad (l,M,B),\quad (l,M,A),\quad
+ (r,M,B),\quad (r,M,A),\quad (r,i,A).
+\]
+For example, the second density is
+\(5(p-d)/16+(s-p)/2\).
+Integrating the gaps by
+\(\int_0^\infty u^n e^{-cu}\,du=n!/c^{n+1}\), the contribution
+of this choice of \(i,j\), with the factor \(1/(4z)\) removed, is
+\begin{equation}\label{kernel:check}
+\begin{aligned}
+ &\frac{1}{2ljB^2}
+ +\frac{5/(16M)+1/(2B)}{lMB}
+ +\frac{1}{4lM^2 A}
+ +\frac{1/(4M)+1/(2B)}{rMB}
+ +\frac{3}{16rM^2 A}\\
+ &\hspace{24mm}+\frac{1/A+1/B-1/l-1/r}{16M^3}.
+\end{aligned}
+\end{equation}
+The last fraction accounts for all lines.  In each fixed sector
+their Dirac constraints are \(\delta(q-d)\) and \(\delta(p-s)\),
+since the derivative in \(y\) has modulus one.  For \(q=d\)
+the next gap \(\min(p,s)-q\) is \(2m_*\) and has rate \(M\).
+The final rate is \(A\) or \(B\).  For \(p=s\) the last gap
+\(p-\max(q,d)\) is \(2m_*\) and has rate \(M\), and the preceding
+rate is \(l\) or \(r\).  Thus the squared gap gives \(2/M^3\)
+with coefficient \(1/32\) or \(-1/32\).
+
+Summing \eqref{kernel:check} divided by \(4z\) over the four
+choices gives \eqref{kernel:laplace}.  Here are short exact
+instructions to check the algebra.  The common denominator
+\[
+ \mu\nu A B^2 M^3
+ \prod_j(A+j)\prod_i(B+i)\prod_{i,j}(i+j)
+\]
+clears both sides and leaves homogeneous polynomials of degree
+\(11\).  For each positive integer quadruple of sum \(15\),
+start at zero, add \eqref{kernel:check} divided by \(4z\) for
+each of the four \emph{indexed} choices, then subtract
+\eqref{kernel:laplace}.  In rational arithmetic the counts of
+zero and nonzero results are \(364,0\).  These checks suffice.
+On the hyperplane \(W=15\) subtract one from each of the first
+three coordinates.  The resulting nonnegative integer triples of
+sum at most \(11\) determine every polynomial of degree at most
+\(11\), by triangular evaluation in products of binomial
+polynomials in order of increasing total degree.  Now use
+homogeneity.
+
+To see uniqueness here, multiply the difference of the two
+measures by \(e^{-x-y-a-b}\). Polynomial growth gives a finite
+signed measure. Push it to \([0,1]^4\) by exponentiating the
+negative of each coordinate. All monomial integrals vanish by
+the transform identity at positive integer arguments. Polynomial
+density on the cube \cite[Lemma~2.1]{CDR} applies since the
+coordinate polynomials separate points and constants are included.
+This gives zero against every continuous function. For a closed
+set $E$ use $\max(0,1-n\,\mathrm{dist}(x,E))$ and pass to the
+limit by domination with respect to total variation. Thus the
+measure is zero on closed sets, hence on Borel sets by the
+monotone class theorem. The map is injective with continuous
+inverse on its image and the tilt is positive. This proves the
+formulas almost everywhere in the tops. Both sides paired with a continuous
+compactly supported root test are continuous for positive tops.
+For the response this follows by \eqref{probes:bv}, translating
+the point masses inside the continuous test and using dominated
+convergence in the translation integrals.  For the explicit formulas it
+follows directly by parametrizing each line by \(x\).  This also
+proves the stated multiplicity at \(d=0\).
+\end{proof}
+
+\subsection{The cap and the signed coefficients}
+Put \(\rho = .14825\).  For root labels at most \(Y<2\rho\),
+replace any of these uncapped measures \(K\) by
+\begin{equation}\label{kernel:cap}
+ K-\int_{\rho}^{\infty} (\tau_v K)\,\frac{dv}{v},
+ \qquad \tau_v(x,y)=(x+v,y+v),
+\end{equation}
+where \(\tau_v K\) denotes pushforward.  Indeed by
+\eqref{probes:diagonal} this replacement on the background
+diagonal gives the density \(1-\log\max(1,t/\rho)\).
+All probe tops are below \(\rho\), so only the background needs
+this correction.  This proves \eqref{kernel:cap} by convolution.
+
+For precision we give the full recipe in the coordinates used for
+integration.  In the half-plane \(x\ge y\) set \(x=t+q,\ y=t\).
+Extend the recipe to \(0\le t\le T=.29325\) without a cut on
+\(t+q\).  It suffices that the extension agree on the required
+box, since a root total above \(Y\) has zero profile.  In a
+density in \(dq\), use a row \((u,\alpha,\beta,\gamma,c)\)
+to denote the following signed measure in \(t\), where \(w=t-u\):
+\begin{equation}\label{kernel:jumps}
+ \mathbf 1_{w>0}(\alpha+\beta w+\gamma w^2)\,dt-c\,\delta_u .
+\end{equation}
+For one probe, if \(q<a\) use the two rows
+\[
+ (0,1,0,0,0),\qquad ((a-q)/2,-1/2,0,0,0).
+\]
+For two probes, with \(u_s=(s-q)/2,\ u_d=(d-q)/2\), use
+\[
+\begin{array}{c|rrrrr}
+ &u&\alpha&\beta&\gamma&c\\ \hline
+ q<d &0&m&0&0&0\\
+     &u_d&0&-3/8&0&0\\
+     &u_s&-m/8&3/8&0&m^2/16\\ \hline
+ d<q<s&0&u_s&-1/2&0&0\\
+     &u_s&-u_s/8&1/2&0&u_s^2/16
+\end{array}
+\]
+and zero density outside the listed ranges.  In addition, at
+the \emph{atom} \(q=d\) use
+\[
+ (0,0,0,1/8,0),\qquad (m,0,-m/4,-1/8,0).
+\]
+Reflect by interchanging \(x,y\), including the reflected atom at
+zero.  These rows are the changes in value and slope in
+\eqref{kernel:one} and \eqref{kernel:area}, with two further
+rules from \eqref{kernel:lines}.  On \(p=s\), \(dx=dq/2\)
+in absolute value, so \(c=\min(u_s,m)^2/16\).  On a parallel
+line \(dx=dt\) and the coefficient is \(\min(t,m)^2/8\).
+
+For \eqref{kernel:cap}, leave the point mass \(-c\delta_u\)
+in place.  When \(w>\rho\), write \(L=1-\log(w/\rho)\) and replace
+\(1,w,w^2\) in the density respectively by
+\[
+ L,\qquad wL+w-\rho,\qquad
+ w^2L+2w(w-\rho)-(w^2-\rho^2)/2 .
+\]
+Also add \(c/w\) to this density there.  The replacements follow
+by subtracting the integrals of \(1,w-v,(w-v)^2\) over
+\(\rho<v<w\) with measure \(dv/v\).  Translation of the negative
+point mass explains the positive sign of the last correction.
+For \(w\le \rho\) use the original row.
+
+With \(a_j,l_j,h_j^*\) as in Section~\ref{probes}, the band
+heights in \eqref{probes:adjust} and their cumulative
+coefficients are
+\[
+ \lambda_j=\frac{l_j+34h_0^*h_j^*}{a_j-a_{j-1}},\qquad
+ \eta_j=\frac{h_j^*}{a_j-a_{j-1}},\qquad
+ f_j=\lambda_j-\lambda_{j+1},\quad v_j=\eta_j-\eta_{j+1},
+\]
+for \(1\le j\le9\), taking \(\lambda_{10}=\eta_{10}=0\).
+Indeed the cumulative steps telescope to the required band
+heights.  Denote the five marked measures, in order of insertions
+\(L,H,H^2,L^2,LH\) after this rewrite, by \(B,C_1,D,E,J\).
+Their kernels before multiplying by the shapes are
+\[
+ \sum_j f_j \mathcal K_{a_j},\quad
+ \sum_j v_j \mathcal K_{a_j},\quad
+ \sum_{i,j} v_i v_j \mathcal K_{a_i,a_j},\quad
+ \sum_{i,j} f_i f_j \mathcal K_{a_i,a_j},\quad
+ \sum_{i,j} f_i v_j \mathcal K_{a_i,a_j},
+\]
+respectively, with \eqref{kernel:cap} applied throughout.  Both
+indices in a double sum run independently from \(1\) to \(9\).
+In particular the two insertions at a single site are applied
+before any convolution over distinct sites.
+
+\subsection{Marginals and absolute mass}
+Before the cap, either marginal of the variation in
+\eqref{kernel:one} has density \(a\).  For example, the length
+of the section \(|x-y|<a\) at \(x<a\) is \(a+x\), supplemented
+by \(a-x\) from the triangle.  For two probes suppose \(a\ge b\).
+The area density is between zero and \(b\), and a section has
+length at most \(2(a+b)\le4a\).  Each line adds at most
+\(b^2/8\) to a marginal density in variation.  Thus the bound
+is \(35ab/8\).  Each common translation preserves these bounds,
+and on the extension \(t\le T\) the correction increases them by
+at most a factor \(1+\log(T/\rho)<1.7\), including the original.
+In particular the sharp kernels pair boundedly with two
+\(L^2\) functions on bounded intervals, by Cauchy--Schwarz with
+the variation measure.
+
+All extended labels lie in \([0,.59]\), since \(T+2a_9<.59\).
+For \(g\) in Section~\ref{intro:trial} use its prefactor \(<24\),
+its squared exponential decay rate \(>12\), and \(a_*=Y/164\).
+Expanding the square, dropping decay except in the square of
+the smaller term and using \(\log(1+.59/a_*)<6\), gives
+\[
+ \int_0^{.59} g(x)^2\,dx
+ \le 24^2\big(a_*+2\cdot .018\cdot6a_*+.018^2/12\big)<1.25 .
+\]
+For each of \(f,v\) the sum of absolute coefficients is \(<3.23\)
+and direct substitution gives
+\(\sum a_j|f_j|<.136,\ \sum a_j|v_j|<.115\).
+Multiply the measures by \(g(x)g(y)\phi_i(x)\phi_j(y)\)
+for any two angular indices and optionally by a factor of
+modulus at most one.  By \(2g(x)g(y)\le g(x)^2+g(y)^2\) and
+\(|\phi_i|\le1\), the resulting total variations satisfy
+\begin{equation}\label{kernel:mass}
+ (\|B\|,\|C_1\|,\|D\|,\|E\|,\|J\|)
+ \ \le\ (.30,.25,.125,.175,.15)
+ \quad\text{entrywise}.
+\end{equation}
+Indeed use \(1.7\cdot1.25\) times the respective weighted sums
+for the first two bounds and the same factor times \(35/8\)
+times the corresponding products of weighted sums for the other
+three.  No cancellation among the lines is needed.
+
+\subsection{Reduction to one displacement}
+We now use a \emph{signed} displacement \(q=x-y\).
+For a fixed nonnegative integer frequency \(n\) put
+\(z=34+2\pi\mathrm i n\).
+At a marked site weight each kernel by
+\[
+ g(x)g(y)\phi_i(x)\phi_j(y)e^{-z(x+y)/2}
+\]
+and push forward to \(q\).  Reflection in \(q\) transposes the
+angular indices.  In a product over sites the displacements add.
+The cap correction preserves every displacement.  The respective
+ranges for \(L,H\) have \(|q|\le .148,.093\), by the last nonzero
+band in each.  Thus every term of \eqref{probes:orbits} has
+\(|q|\le 4\cdot .093=.372\), even on the extended domain.
+The two angular sums can be formed during convolution.  For
+example, if two groups have arrays \(S,T'\) recording sums of
+the angular functions for positive indices and the constant
+one at index zero, the joint entry for \(i,j>0\) is
+\[
+ S_{ij}T'_{00}+S_{00}T'_{ij}+S_{i0}T'_{0j}+S_{0j}T'_{i0} .
+\]
+Here multiplication means convolution.  With just one positive
+index distribute that index in the two possible ways, and for
+two zeros take the single product.  Divide by \(35\) for each
+positive index at the end.  In terms of group means the four
+weights for groups of sizes \(k,l\) are
+\(k^2,l^2,kl,kl\) divided by \((k+l)^2\).
+Thus bounds on individual entries of mean arrays combine by
+convex averaging.
+
+The unmarked sites have common total, say \(s'\), on the two
+sides.  Their density and inversion are given in
+Section~\ref{unmarked}.  For one exponential \(e^{zs'}\)
+in that inversion let \(r\) be the mean of the two final totals,
+so \(s'=r-\sum_{\text{marked}}(x+y)/2\).  This accounts for the
+damping already included at each marked site.  There remains
+the test
+\begin{equation}\label{kernel:test}
+ H^{A,B}_{ij}(q;z)=
+ \int_{\mathbb R} e^{zr} A_i(r+q/2)\, B_j(r-q/2)\,dr ,
+\end{equation}
+where \(A_i,B_j\) are the total profiles of the two roots,
+extended by zero.  The substitution has unit Jacobian.
+Fubini applies by \eqref{kernel:mass} and the compact profile
+supports, also for terms with negative \(s'\) in the finite
+inversion.  The inversion error is to be bounded on all
+\(s'\le Y\).  This pairing is bilinear, with no complex
+conjugation.  The negative frequencies contribute by complex
+conjugation of the \emph{whole} term.  Thus the positive frequencies
+occur twice on taking the real part, and zero occurs once.
+
+Suppressing the indices and \(z\), the tests needed, in order,
+are
+\[
+ H^{F,F},\qquad H^{F,F}-\tfrac12(H^{F,U}+H^{U,F}),\qquad
+ H^{F,F}-H^{F,U}-H^{U,F}+H^{U,U}.
+\]
+The middle expression is the symmetrized test for \(F,R\) with
+\(R=F-U\), allowed by symmetry of each full pairing.  Use the
+same ordered indices \(i,j\) throughout at positive \(q\).
+Each of the three tests at negative \(q\) is the transpose of
+the corresponding test at \(-q\).  The support satisfies
+\(|q|\le Y-.065064868207467<.222\).
+
+One useful error bound is independent of the number of cells.
+Periodize \eqref{kernel:test} with period \(P=1.024\), and write
+\(\widehat H(k)\) for the Fourier coefficients normalized by
+\(1/P\).  This period separates the support of the test from
+all nonzero translates of the exact displacement range, since
+\(.222+.372<P\).  Then
+\begin{equation}\label{kernel:wiener}
+ \sum_{k\in\mathbb Z}|\widehat H^{A,B}_{ij}(k)|
+ \le \|e^{17s}A_i(s)\|_2\,\|e^{17s}B_j(s)\|_2 .
+\end{equation}
+Indeed put \(a(s)=e^{zs/2}A_i(s)\), \(b(s)=e^{zs/2}B_j(s)\)
+and periodize them too.  Correlation on the circle gives
+\(\widehat H(k)=P\widehat a(k)\widehat b(-k)\) by the change of
+variables to the two profile arguments.  Cauchy--Schwarz and
+Parseval give the bound, since the translates of each profile
+have disjoint supports.  The correlation is continuous by
+continuity of translation in \(L^2\), so the absolutely convergent
+series represents the test even at the atoms.  In particular an
+error bounded by \(e\) in every Fourier integral of a measure
+costs at most \(e\) times the right hand side in this pairing.
+
+Here and in the later alias sums one can justify the circle
+identities as follows. The kernels
+\(N^{-1}|\sum_{j=0}^{N-1}e(jt/P)|^2\) have integral one for
+\(dt/P\), are nonnegative and are \(O(1/N)\) off any fixed
+neighbourhood of zero by the geometric sum. Convolving with them
+therefore approximates continuous periodic functions uniformly by
+trigonometric polynomials. It also gives uniqueness, since every
+such convolution of a function with zero coefficients is zero.
+This identifies any absolutely convergent series with the
+continuous function having its coefficients. The bounded profiles
+with finitely many jumps are approximated in \(L^2\) by continuous
+functions by interpolating on arbitrarily short intervals.
+Orthogonal projection onto the modes \(|k|\le n\) thus converges
+in \(L^2\), giving Parseval with the indicated normalization and
+also continuity of translation.
+
+\subsection{Computing the dual tests}\label{kernel:dual}
+For \(0\le n\le191\), \(0\le c\le221\) we need one value and
+twelve integrals of each test entry,
+\begin{equation}\label{kernel:moments}
+ H(c/1000),\qquad
+ \int_0^1 \mathsf{P}_j(2u-1)\,H((c+u)/1000)\,du,\qquad 0\le j\le11 ,
+\end{equation}
+where \(\mathsf{P}_j\) is the Legendre polynomial with \(\mathsf{P}_j(1)=1\).
+There is no further cell width or factor \(2j+1\) in these
+integrals.  We give an evaluation with error below \(10^{-7}\)
+per complex entry, measured by the sum of the absolute real
+and imaginary errors.  All the operations can use rational
+intervals.
+
+Put \(s_0=.065064868207467\), \(\Delta=(Y-s_0)/400\).  For a
+profile with \(N\) intervals move its successive knots, retaining
+their values, to \(s_0+j\Delta\) with
+\[
+ j=0,1,3,5,\ldots,2N-3,2N-2,\qquad
+ N=201\ \text{for }F,\quad N=179\ \text{for }U.
+\]
+From the table in Appendix~\ref{data:hats}, the largest absolute
+coordinate movement is \(5.225\cdot10^{-16}\).  Each component
+has supremum \(<12\) and variation \(<28\), checked by summing
+absolute successive changes including the two jumps to zero.
+For \(F,U\) the respective maxima of these sums are below
+\(27.047,27.565\).
+The \(L^1\) error of a moved component is at most the variation
+times the largest movement.  Indeed a linear increment is an
+average of steps at the corresponding fractions of its interval,
+and each step moves by at most this distance.  Apply the estimate
+also to the initial and final jumps.  Since \(e^{34Y}<18000\),
+the resulting error in any raw \(F,U\) entry, including its
+moments, is at most
+\[
+ 2\cdot12\cdot28\cdot5.3\cdot10^{-16}\cdot18000
+ <6.42\cdot10^{-9}.
+\]
+
+Collect all eight moved components in a column.  Write \(V_{i,u}\)
+for this column at endpoint \(u=0,1\) of cell \(i\) of the
+\(400\)-cell mesh.  Interpolate any missing interior nodes.
+On a cell outside a component's support give it value zero at
+\emph{both} endpoints, even if the adjacent cell ends at a
+nonzero value.  Put \(L_0(t)=1-t,\ L_1(t)=t,\ \lambda=z\Delta\),
+and for \(0\le k<400\) form
+\begin{align*}
+ D_{k,uv}&=\Delta\sum_{i=0}^{399-k}
+ e^{z(s_0+(i+(k+1)/2)\Delta)}V_{i+k,u} V_{i,v}^{\,t},
+ &D_{400,uv}&=0,\\
+ J_{uv}(l)&=l\int_0^1 e^{\lambda l(w-1/2)}
+       L_u(1-l+lw)L_v(lw)\,dw .
+\end{align*}
+The superscript \(t\) denotes transpose.  The matrix of raw
+tests at \(q=(k+\sigma)\Delta,\ 0\le\sigma\le1\), is
+\begin{equation}\label{kernel:correlate}
+ H(q)=\sum_{u,v=0}^1
+ \big[D_{k,uv}J_{uv}(1-\sigma)+D_{k+1,uv}J_{vu}(\sigma)\big] .
+\end{equation}
+To see this put the lower argument at \(s_0+(i+t)\Delta\).
+For \(0\le t\le1-\sigma\) set \(t=(1-\sigma)w\).
+For \(1-\sigma\le t\le1\) set \(t=1-\sigma+\sigma w\).
+The upper argument then advances one extra cell and the
+two shape functions exchange roles, while the order of the
+profile indices stays fixed.  The means of the two arguments
+give exactly the two center exponentials.  Beyond \(400\Delta\)
+the matrix is zero.
+
+Finally \(|\lambda|<.69\).  In \(J_{uv}\) truncate the exponential
+after degree \(18\), with remainder bounded by
+\(e^{.345}(.345)^{19}/19!<3\cdot10^{-26}\).
+The error per raw entry is at most this times
+\(12^2\cdot18000\cdot .222\), by the nonnegative linear shapes
+summing to one on each cell.  The resulting integrand has degree
+at most \(20\) in \(w\), and \(J_{uv}\) has degree at most \(21\)
+in \(l\).  Split each interval of \eqref{kernel:moments} at every
+multiple of \(\Delta\) in its interior, using the exact common
+denominator \(400\cdot10^{15}\) in the \(q\) variable.
+Use \eqref{kernel:correlate} at the left endpoint for the atom
+and integrate the resulting polynomials in \(u\) on the pieces,
+of degree at most \(21+11\).  Monomial integration suffices, or
+one can use Gauss--Legendre rules of orders \(16,20\) in \(w,u\)
+respectively.
+
+One sufficient procedure is to enclose the center exponentials by
+Taylor series,
+reducing the imaginary argument modulo \(2\pi\) first.  In
+rational arithmetic one may use
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\) with the alternating
+series error and the exponential error
+\(e^{|z'|}|z'|^{m+1}/(m+1)!\) at argument \(z'\).
+Increase precision until each raw real and imaginary component
+has arithmetic error below \(10^{-9}\), including any rounding
+of the returned raw value.  The finite polynomial calculations
+permit arbitrarily small widths.  Allow \(7\cdot10^{-9}\) per
+component separately for knot movement and truncation.  The
+largest absolute coefficient sum in the three final combinations
+is four.  Thus even allowing \(10^{-8}\) further absolute error
+per real and imaginary component in their formation, the total
+is at most \(2(4\cdot8\cdot10^{-9}+10^{-8})<10^{-7}\).
+
+The numerical check used here tests the final entries directly.
+The raw arithmetic enclosures from the correlation calculation
+are enlarged by \(7\cdot10^{-9}\) in each coordinate for movement
+and truncation. Form the three combinations above in interval
+arithmetic. For each of the \(192\cdot222\cdot13\cdot16\cdot3\)
+complex outputs, subtract the actual stored binary64 coordinates
+from the corresponding enclosures and require the sum of the
+two upper bounds on absolute deviations to be below \(10^{-7}\).
+Also require the enclosed magnitude to be below \(10^6\).
+This test includes conversion of the centers and does not use a
+separate \(10^{-9}\) tolerance on raw arithmetic errors.

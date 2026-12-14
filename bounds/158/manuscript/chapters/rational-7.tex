@@ -1,0 +1,138 @@
+\subsection{Switching the divisor and matching the two residues}
+\label{rat:r7}
+
+\paragraph{The complete sum.}
+For $S$, orthogonality modulo $qk$ gives
+\begin{equation}\label{rat:allq}
+             Qk\sum_{\substack{(q,g)=1\\qk\mid m}}w_1(q/Q),
+       \qquad w_j(y)=y^j w(y).
+\end{equation}
+Indeed $(X,Z)=1$, so the congruence already forces $X,Z$ to
+be units. If $m=0$, the reduced original pairs coincide, and
+the total diagonal of \eqref{rat:allq} with the suppressed
+factors restored is $\ll F\|\alpha\|^2$. Keep it separately.
+
+For $m>0$ change variables to $l=m/(kq)$. Inserting
+$\sum_{d\mid(q,g)}\mu(d)$ gives
+\[
+ Qk\sum_{d\mid g}\mu(d)\sum_{l\ge1}
+            \mathbf1_{dkl\mid m}\,w_1\!\left(\frac m{Qkl}\right).
+\]
+There is exactly one positive complementary divisor for each
+$q$, whichever sign $X-Z$ has. The divisor $d$ enters the
+congruence but does not enter $w_1$. Use character orthogonality
+modulo $dkl$, valid again since $(X,Z)=1$. Write
+\[
+ l=r a s n,\quad r\mid k^\infty,\quad a\mid g^\infty,\quad
+ (sn,kg)=1,\quad D=d a,\quad K=krD .
+\]
+Here $a$ denotes the part of $l$ supported on primes dividing
+$g$. The factorization into $r,a,sn$ is unique since $(k,g)=1$.
+The character modulo $sn$ has conductor $s$. Thus $s$ is
+specified by that character, with no condition $(n,s)=1$.
+Since $K$ is coprime to $sn$, we get
+\begin{equation}\label{rat:switch}
+ Qk\sum_{d\mid g}\mu(d)
+ \sum_{\substack{r\mid k^\infty,\ a\mid g^\infty\\ (s,kg)=1}}
+ \frac{1}{\varphi(K)\varphi(s)}
+ \sum_{\theta\bmod K}\ \sum_{\chi\bmod s}^{*}
+     (\chi\theta)[X,Z]\,B\!\left(\frac{m}{Qkras}\right),
+\end{equation}
+where for $u>0$
+\begin{equation}\label{rat:B}
+ B(u)=\sum_{(n,L_0)=1}\frac{b_s(n)}{n}\,w_1(u/n)
+     =\int_{(2)}\widehat w(2-v)\mathcal Z_s(v)u^{v-1}.
+\end{equation}
+We suppress the dependence of $B$ on $s,L_0$. The nonunit mask
+from the lift to $sn$ is the same as in \eqref{rat:low}.
+The factor $b_s(n)/n$ is $\varphi(s)/\varphi(sn)$.
+For the Mellin equality use $w_1(u/n)/n=w_2(u/n)/u$ and
+substitute $v=2-z'$ for the variable $z'$ of Mellin inversion
+of $w_2$. Put $B(0)=0$, consistent with vanishing for
+$0<u\le1/4$. This extends \eqref{rat:switch} to $m=0$ without
+changing the separately counted diagonal.
+
+\paragraph{A common cutoff.}
+In each summand of \eqref{rat:switch} split
+\begin{equation}\label{rat:cut}
+ B(u)=C_s\mathbf1_{rsD\le J}
+             +\big(B(u)-C_s\mathbf1_{rsD\le J}\big).
+\end{equation}
+The first term has finite support. Group it by $D$. For fixed
+$r,s,D$ everything except $\mu(d)$ is independent of the choice
+of $d\mid(D,g)$, since $a=D/d$ is then supported on the primes
+of $g$. In particular $K$, the unit restrictions and the
+cutoff stay fixed. Thus its sum over $d$ has the factor
+\[
+              \sum_{d\mid(D,g)}\mu(d)=\mathbf1_{D=1}
+              \qquad(D\mid g^\infty).
+\]
+What remains for $rs\le J$ is $Qk C_s/(\varphi(kr)\varphi(s))$
+times the character sum in \eqref{rat:low}. This is exactly
+the residue there, also when $rs=J$. It cancels in $S-S_0$,
+pair by pair. For $m=0$ the negative constant in the second
+term of \eqref{rat:cut} still has to be estimated.
+
+\paragraph{Separating common factors.}
+We describe the arithmetic separation for both remainders.
+Fix $g_1,g_2$ with $(g_1,g_2)=1$ and $(g,k)=1$, retaining on
+each side the original coefficients $\alpha_{g_1u_i,g_2v_i}$
+and their support conditions. Impose $(u_1,u_2)=(v_1,v_2)=1$
+by two ordinary M\"obius divisor sums. The individual pairs
+are reduced. The character factor has separated as
+\[
+       (\chi\theta)[X,Z]
+         =[u_1,v_1]_{\chi\theta,0}
+             \overline{[u_2,v_2]_{\chi\theta,0}}.
+\]
+In \eqref{rat:euler} the only Euler adjustment depending on
+both pairs is $\delta_{kg n_1 n_2}(v)$, since $XZ=n_1 n_2$.
+Factor off $\delta_{kg}(v)$ and put
+$\Delta(n)=\prod_{p\mid n,\ p\nmid kg}\delta_p(v)$. Then
+\begin{equation}\label{rat:overlap}
+ \Delta(n_1 n_2)=\Delta(n_1)\Delta(n_2)
+     \sum_{\substack{e\mid(n_1,n_2),\ (e,kg)=1\\e\ \mathrm{squarefree}}}
+           \prod_{p\mid e}(\delta_p(v)^{-1}-1).
+\end{equation}
+At a shared prime the correction divides out one of the two
+copies. This accounts also for primes shared across opposite
+coordinates. The same identity works at $v=1$ for $C_s$.
+On each fixed line used here all these factors outside the
+universal zeta and Mellin factors cost at most a subpower of $W$,
+by \eqref{rat:supported} and the bounds after \eqref{rat:euler}.
+Values at $(s,XZ)>1$ may be assigned by the separated expression
+since the character already vanishes there. In applying the
+M\"obius sums extend the expression off their coprime locus
+by the same formula independent of the detecting divisors.
+
+For each fixed set of common divisors the side norm is a sum
+of $|\alpha_{g_1u,g_2v}|^2$ over the surviving indices, up to
+the subpower weights. A given original index belongs to at most
+$\tau(a_i)\tau(b_i)$ choices of $g_1,g_2$ and, for each, at most
+$\tau(u_i)\tau(v_i)\tau(n_i)$ choices of the two detecting divisors
+and $e$. The choices of $d\mid g$ and of $r,a$ of polynomial
+size in $W$ cost another subpower by \eqref{rat:supported}.
+Thus summing products of side norms by Cauchy costs
+$\preccurlyeq\|\alpha\|^2$. This count does not sum over $s$,
+which stays inside the large sieve.
+
+\paragraph{The shifted integral in \eqref{rat:low}.}
+Restore $T G(Tz)$ by its original time integral with weight
+$w_0(t/T)$. Both ratios now carry the same real frequency,
+with opposite signs. The arithmetic weight $kr s/(\varphi(kr)\varphi(s))$ costs a
+subpower. At $\Re v=\delta$ we have $|(Q/(rs))^v|\le Q^\delta$,
+and the remaining scalar bound is integrable in $\Im v$ by
+Mellin decay. For each $r$ divide $s\le J/r$ dyadically.
+Take absolute scalar bounds after forming the two character
+sums, and apply Cauchy in the character and time variables.
+The family has fixed modulus $kr$, primitive modulus at most
+$J/r$ coprime to $kr$, time bounded by a fixed multiple of
+$T$, and height at most $M$. The premise $\mathcal B(\nu)$
+therefore bounds the integrated product, apart from the side
+norms and subpowers, by a constant times
+\[
+                ((J/r)^2krT)^\nu+M\le P^\nu+N .
+\]
+Since $F\ge4N$, the resulting bound
+$\preccurlyeq Q^\delta(P^\nu+N)\|\alpha\|^2$ is admissible
+in the target following \eqref{rat:J}, taking $\delta$ small.

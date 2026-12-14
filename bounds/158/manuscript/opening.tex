@@ -1,0 +1,233 @@
+\section{The cost of a single prime hit}\label{intro}
+Let $p_m$ denote the $m$th prime and put
+$H_1=\liminf_{m\to\infty}(p_{m+1}-p_m)$.
+\begin{theorem}[Proposed bound]\label{intro:theorem}
+Infinitely many consecutive prime gaps are at most $158$,
+i.e.\ $H_1\le158$.
+\end{theorem}
+We prove the hybrid sieve estimate \eqref{hybrid:young} in
+Appendix~\ref{rat:appendix}. We follow the method of Young
+\cite[Theorem~1.1]{Young} and give our own derivation of the
+estimate, including the matching of the residues in both
+recursions. The proof below uses this derivation.
+
+Consider the following $35$ positions, in increasing order.
+\[
+\begin{aligned}
+\mathcal H=\{&0,2,6,8,12,18,20,26,30,32,36,42,48,50,56,62,68,72,78,\\
+             &86,90,96,98,102,110,116,120,128,132,138,140,146,152,156,158\}.
+\end{aligned}
+\]
+For the primes $2,3,5,7,11,13,17,19,23,29,31$, respectively, the
+positions miss the following residues.
+\[1,1,4,3,5,1,7,9,11,5,7.\]
+Larger primes have more classes than positions. Thus the tuple is admissible.
+Write $h_i$ for position $i$ and $r(n)=\sum_i\mathbf1_{n+h_i\ {\rm prime}}$.
+We seek arbitrarily large $n$ with $r(n)\ge2$.
+
+\subsection{Why separate the two sides?}\label{intro:rectangle}
+In a weighted count one usually compares $r(n)w(n)$ with $w(n)$
+for $w\ge0$. The same weight then does two jobs. It must be sensitive
+to primality and its mean on prime translates must be accessible.
+For example, squaring a divisor sum of length $x^{.2866}$ can put
+the primes in progressions of modulus as large as $x^{.5732}$.
+Shortening the sum makes these progressions easier but can remove
+the advantage of the weight. We instead ask what can be deduced
+from $r(n)\le1$ when we are free to use different expressions on
+the two sides.
+
+\begin{proposition}[One-hit criterion]\label{intro:criterion}
+Let $H,D$ be real functions with $D\ge0$ and $D-H\ge0$ pointwise.
+They may depend on $x$. If, for arbitrarily large $x$, a nonnegative
+weight $\omega_x$ supported in $(x,2x)$ satisfies
+\begin{equation}\label{intro:excess}
+ \sum_n \omega_x(n)\bigl(r(n)H(n)-D(n)\bigr)>0,
+\end{equation}
+then $H_1\le158$.
+\end{proposition}
+\begin{proof}
+At zero hits the summand is nonpositive by the first inequality.
+At one hit it is nonpositive by the second. A positive summand
+therefore gives at least two primes in $[n,n+158]$. Some consecutive
+pair in that interval has gap at most $158$, with lower member
+greater than $x$.
+\end{proof}
+
+Here is the algebra that makes this freedom useful. For the moment
+$F,U,B,C,V$ are five real numbers at one integer $n$. Put
+\[
+ R=F-U,\quad G=F-B,\quad Z=U-C,\qquad H=2GZ-Z^2.
+\]
+The score $H=G^2-(G-Z)^2$ need not be positive. The elementary
+bound $H\le G^2$ suggests taking $D=G^2$. We can do better
+\emph{on average}. Put
+\begin{equation}\label{intro:onecost}
+ D=(G-VR)^2+(VF-(C-B))^2+B^2 .
+\end{equation}
+Then $D\ge0$, and expansion gives
+\begin{equation}\label{intro:square}
+ D-H=\bigl(VF-(G-Z)\bigr)^2+(VR+B)^2+(C-B)^2 .
+\end{equation}
+The cross terms agree because $GR+F(C-B)=F(G-Z)-BR$.
+This is an identity before any averaging. In particular a single
+choice of $V$ works for every possible location of the prime.
+
+To see how to choose $V$, first take $B=C=0$. Then
+\[
+ D=F^2-2FVR+V^2(F^2+R^2).
+\]
+The pointwise minimizer would be $FR/(F^2+R^2)$ wherever the
+denominator is positive. We need no estimate for that quotient.
+We seek a tractable statistic correlated with $FR$ whose quadratic
+cost is small. Our $V$ combines a constant, divisor sums on single
+positions and products on pairs of distinct positions
+(\S\ref{probes}). The largest additional exponent in one such
+product is $.186$. Thus
+\[
+                 2(.2866+.186)=.9452<1.
+\]
+This inequality permits an ordinary residue calculation for the
+two squares containing $V$. The saving comes entirely on the side
+summed over integers. The prime side never sees $V$.
+
+\subsection{What is summed over primes?}\label{intro:prices}
+A real array on tuples of squarefree divisors gives a real number
+at $n$ by a linear map $A_{35}(\,\cdot\,;n)$ defined in
+\S\ref{arithmetic:weight}. We use the same letters for arrays and
+their values under this map, writing out the map whenever the
+distinction matters. A prime $p$ in the $i$th divisor contributes
+the factor
+\[
+              \frac{1-p\mathbf1_{p\mid n+h_i}}{p-1}.
+\]
+When $n+h_i$ is prime and larger than the divisors, this is exactly
+$1/(p-1)$. Hence at a hit we can sum out the $i$th divisor. Call
+this operation \emph{erasure}, and write $E$ for the direct sum
+of the $35$ limiting erasures. The limiting scalar product of
+arrays is the one given by ordinary averaging in
+\S\ref{arithmetic:harmonic}. We distinguish ordinary averages
+of products involving $V$ by the subscript $\mathrm{ord}$.
+
+The total divisor exponent of a tuple $\mathbf r$ is
+$\log(\prod_i r_i)/\log x$. The array $F$ extends up to total
+divisor exponent $Y=.2866$.
+The last knot of $U$ is at $.262231135502821$, below the inner
+shell endpoint $X'$ and the comparison bound $X=.262920$.
+Some factorizations
+in either array fail the conditions needed to split the moduli.
+We remove them with a single set $\mathcal B$ on \emph{full} tuples,
+putting
+\[
+ B=F\mathbf1_{\mathcal B},\qquad C=U\mathbf1_{\mathcal B}.
+\]
+These products are taken before applying $A_{35}$. In contrast,
+$VF$ in \eqref{intro:onecost} means $V(n)A_{35}(F;n)$, with the
+full uncut $F$. This order of operations will matter in the
+calculation of both squares.
+
+At a hit at site $i$, the two amplitudes are obtained from the
+finite erasures $E_{i,x}G$ and $E_{i,x}Z$. The square of the shorter
+amplitude is within the prime estimate. The mixed product is the difficulty.
+Divide both retained totals into the same intervals, called shells.
+When their upper endpoints add to at most $.525858$, the normalized
+prime pairing equals the harmonic inner product up to $o(1)$.
+Otherwise the exterior endpoint exceeds $.525858-.262920=.262938$,
+above every inner endpoint. Distinct shells have zero harmonic
+inner product. This is useful even when we cannot estimate the
+prime pairing itself. It suffices to have a distribution estimate
+for the \emph{difference} between the prime indicator and a simpler
+weight. Its main term then vanishes. For instance, in the first
+additional range we can replace the prime indicator in the mixed
+sum, up to $o(1)$ after normalization, by $24$ times the indicator
+of certain products of five primes. The two weights even have
+disjoint supports.
+
+We bound the remaining product by completing a square. Paying
+separately for every pair of shells would count the same exterior
+mass many times. Instead we estimate successively longer initial
+segments of the exterior range. A positive linear combination of
+these estimates restores every mixed term with coefficient one.
+For the progression weight $\omega_x$ and scale $C_0$ specified
+below, \S\S\ref{comparison:main}--\ref{prices} give
+\begin{equation}\label{intro:trade}
+\begin{aligned}
+ \liminf_{x\to\infty}C_0^{-1}\sum_n\omega_x(n)r(n)H(n)
+   &\ge \mathcal P(G,Z),\\
+ \mathcal P(G,Z)&=
+ 2\langle EG,EZ\rangle-\|\sqrt q\,EG\|^2-\|EZ/\sqrt p\|^2 .
+\end{aligned}
+\end{equation}
+Here $p,q$ are explicit shell functions. The last cost includes
+the original negative prime square $-Z^2$. A zero numerator over a
+zero denominator contributes zero. We keep the same $Z$ on every
+hit throughout the argument.
+
+\subsection{The decisive inequality}\label{intro:bridge}
+The normalization on both sides is $C_0=x/(W B_0^{35})$, where
+$W$ is the product of the small primes used to select the progression
+and $B_0=\varphi(W)\log x/W$. Put
+\[
+ Q=2\langle F,VR\rangle_{\rm ord}
+       -\tfrac{14}{13}\|VR\|_{\rm ord}^2
+       -\tfrac{26}{25}\|VF\|_{\rm ord}^2.
+\]
+The extra fractions $1/13$ and $1/25$ pay for the interactions with
+the removed pieces. In \S\ref{end} we bound the normalized mean of
+$rH-D$ from below by adding the following three contributions,
+up to arbitrarily small errors. Entries are in millionths.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Contribution & Lower bound\\
+\midrule
+Prime comparison before deletion, less ordinary mass
+$\mathcal P(F,U)-\|F\|^2$ & $-8867$\\
+Improvement $Q$ from the ordinary multiplier & $9600$\\
+Remaining effect of the common deletion & $-487.386$\\
+\midrule
+Excess before limiting errors & $245.614$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first line is a calculation on the unrestricted profiles,
+not a prime estimate on unsupported moduli. Only the restricted
+arrays enter the prime inequality. The last line is strictly
+positive. This is the reason for using a second statistic on
+ordinary integers.
+
+For a first reading, the next section gives the trial and the
+arithmetic estimates it requires. The reader can then follow
+the comparison from \S\ref{signed:section} through \S\ref{prices}
+and the proof in \S\ref{end}. The intervening calculations have two
+distinct tasks. Sections~\ref{arithmetic:section}--\ref{ternary:sec}
+justify the distribution estimates. Sections~\ref{probes}--\ref{marked}
+evaluate the trial and bound the cost of the restriction.
+\subsection{Relation to earlier work}
+The use of a weighted excess goes back to Goldston, Pintz and
+Y{\i}ld{\i}r{\i}m \cite{GPY}. Zhang \cite{Zhang} proved bounded
+gaps by going beyond the square-root range for restricted moduli.
+The multidimensional sieve of Maynard and Tao
+\cite[after Theorem~1.1]{Maynard}, \cite[\S1]{PolyB} supplies
+the framework for our comparison. The splitting of moduli below
+is related to dense divisibility in \cite{PolyA}. Polymath
+obtained $246$ \cite[Theorem~4(i), p.~3]{PolyB}. Stadlmann
+\cite[\S1.1]{Stadlmann} combines two ranges and reports $240$.
+
+Several further ingredients have direct precedents. For exact
+erasure and a comparison using signed minorants see
+\cite[Lemma~3.3 and Theorem~4.5]{Short}. For the cost of restricting
+support see \cite[\S1.5 and Corollary~2.6]{ShortNum}. The five-prime
+correction with coefficient $24$ occurs in \cite[\S4, (4.1)]{Sharp}.
+For related families of minorants see \cite[\S5.1]{AY} and
+\cite[\S3.3]{SY}. Song and Yue \cite[Theorem~4.1 and \S\S5--6]{SY}
+report a bound of $176$ with $38$ shifts, using signed pairings
+and support restoration. The incidence argument of
+\cite[\S\S3--4]{Incidence} relates a complete Gram matrix to
+rank-four Kloosterman sums.
+
+The distinction relevant here is between the test at a prime
+and the cost of a single hit on ordinary integers. The mixed
+prime estimate allows a short second array. The two squares involving $V$ in
+\eqref{intro:onecost} then allow an additional multiplier on
+ordinary integers, even when it would be too long to include
+in that prime estimate.

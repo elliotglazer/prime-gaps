@@ -1,0 +1,638 @@
+\section{The gain from the ordinary multiplier}\label{marked}
+
+\begin{proposition}\label{marked:bound}
+For the profiles of \S\ref{intro:trial}, before removal of the
+common exceptional set, the multiplier \eqref{probes:V} gives
+\[
+ Q=2\langle F,VR\rangle_{\rm ord}
+       -\tfrac{14}{13}\|VR\|_{\rm ord}^2
+       -\tfrac{26}{25}\|VF\|_{\rm ord}^2>.009600 .
+\]
+\end{proposition}
+
+The main saving in this calculation comes from retaining the
+signs within each of the five local measures. We need their
+convolutions against a fairly smooth test. The error of an
+approximation to each convolution can be bounded in Fourier
+coefficients, using \eqref{kernel:wiener} to pay for it just
+once across the whole displacement range.
+
+\subsection{The two frequencies and the test}
+Use $B,C_1,D,E,J$ as in \S\ref{kernel}, where $E$ here represents
+the insertion of $L^2$ at a site. Write $q$ for the signed
+displacement, independently of the shell prices. In a term
+of \eqref{probes:orbits} with $m$ marked sites there remain
+$K=35-m$ ordinary sites, $31\le K\le35$. Use
+\eqref{unmarked:inverse} for their common density. For each
+$\nu=0,\ldots,191$ set $z=z_\nu=34+2\pi i\nu$ and use the
+background matrix
+\begin{equation}\label{marked:bg}
+      G_{m,\nu}=(2-\mathbf1_{\nu=0})\widehat\rho_{35-m}(z).
+\end{equation}
+At a marked site form the $4$ by $4$ array of measures on $q=x-y$
+by multiplying the local kernel by
+\[
+        g(x)g(y)\phi_i(x)\phi_j(y)e^{-z(x+y)/2}
+\]
+before projection. Use $0\le\min(x,y)\le T=.29325$ as in
+\S\ref{kernel}. Extending the kernel this far is harmless before
+the density replacement since a total greater than $Y$ has zero
+profile. After the replacement, \eqref{unmarked:inverse} still
+applies for every argument of the density, including negative
+ones.
+
+Convolve the marked measures at fixed $\nu$ and combine with
+$G_{m,\nu}$ at displacement zero. Use the multiplication rule
+of \S\ref{kernel} for the two sums of angular functions. Thus
+one may multiply each background entry by $K$ for each nonzero
+index, use sums at all stages, and divide the final entry by
+$35$ for each nonzero index. All bounds below are expressed in
+terms of \emph{means}. The convex weights given in \S\ref{kernel}
+then allow bounds for a single entry to be used for a product
+without a factor for the number of choices of angular sites.
+The identity for an empty product has only its $00$ entry.
+
+For this fixed $\nu$ use a second Fourier transform in the integer
+cell index of the displacement, as described below. On returning
+to displacement space pair $\mathcal M$ with the symmetric $F,R$
+test and $\mathcal N$ with the $F,F$ and $R,R$ tests in
+\eqref{kernel:test}. Sum over the angular indices and $\nu$ and
+take the real part, with no conjugation in the product. We give
+separate bounds for $\nu=192,\ldots,800$ and for the error in
+\eqref{unmarked:inverse}.
+
+\subsection{Constructing the single-site arrays}\label{marked:local}
+Put $\Delta_q=.001$ and $p_l(u)=\mathsf{P}_l(2u-1)$. In cell $c$ write
+$q=(c+u)\Delta_q$, $0\le u<1$. Keep an atom at $u=0$ separately
+from the density in $du$. For $0\le c<296$ do the following for
+each of the five kernels.
+\begin{enumerate}[label=\arabic*.]
+\item For the area part, including the line with fixed $x+y$,
+use the $20$ Gauss nodes in $u$. At each node put $(x,y)=(t+q,t)$.
+Use the rows \eqref{kernel:jumps} and their cap corrections, with
+the signed sums over cumulative probes specified there. Combine
+rows with the same starting point. In a double sum it is enough
+to run through $1\le j\le i\le9$ and, for $j<i$, add the
+coefficient with $i,j$ interchanged to that for $i,j$.
+Integrate in $t$ from $0$ to
+$T$, splitting at each start, each start plus $\rho=.14825$
+inside the range, and at $.002,.005,.011$. Divide every resulting
+piece of length $l$ into $\lceil l/.005\rceil$ equal parts and
+apply Gauss order $20$ on each. An extra division at a tie is
+permissible. Include the value at each negative point mass in
+$t$ with weight $-c'$ for a row whose last coefficient is $c'$.
+Write $Z(u)$ for this matrix of integrals at the node.
+\item With $u_r,\omega_r$ the nodes and weights on $[0,1]$, set
+\begin{equation}\label{marked:projection}
+ a_l(c)=\Delta_q(2l+1)\sum_{r=1}^{20}
+                    \omega_r p_l(u_r)Z(u_r),\qquad 0\le l\le19 .
+\end{equation}
+The resulting polynomial is the interpolant of $\Delta_q Z$
+at the nodes. Indeed its coefficients agree with those of the
+degree at most $19$ interpolant by Gauss exactness.
+Keep $l=0,\ldots,11$ and account for the other eight coefficients
+in the error.
+\item At $q=c\Delta_q$ use just the rows for the atom at
+$q=|a-b|$ from two cumulative tops $a,b$, with the same
+$t$ integration. This gives the atom coefficient directly.
+There is no $\Delta_q$ factor in this step.
+\item Reflect the atom to $-c$ and the density coefficient of
+order $l$ to $-c-1$ with factor $(-1)^l$, transposing the two
+indices in each case. Add the reflected atom also when $c=0$.
+\end{enumerate}
+The cell width has thus entered the density exactly once.
+
+\subsection{Analytic error of the local rule}\label{marked:ellipse}
+We give a uniform bound of $2\cdot10^{-13}$ in variation per
+entry, including both signs, before discarding orders or rounding.
+For an interval of length $l$ the Bernstein ellipse of parameter
+$S$ extends past its endpoints by $l(S+S^{-1}-2)/4$ and has
+imaginary semiaxis $l(S-S^{-1})/4$. For a function holomorphic
+there and bounded by $M$ there is a polynomial of degree below
+$n$ with uniform error at most
+\[
+                      2M S^{-n}/(1-S^{-1}).
+\]
+Indeed on scaling to $[-1,1]$ substitute $(w+w^{-1})/2$ and
+truncate the Laurent series on $|w|=1$, bounding each pair of
+coefficients by Cauchy's inequality on the two boundary circles.
+For Gauss integration use twice this bound with $n=40$, times
+the length. For interpolation use twice the bound with $n=20$
+in $L^1[0,1]$. To see the latter, the polynomial interpolating
+nodal errors of modulus at most $\epsilon$ has $L^2$ norm at
+most $\epsilon$, since the squared modulus integrates exactly
+by the Gauss rule. This also bounds its $L^1$ norm.
+
+Here are bounds for the analytic continuations of the rows.
+Each of $\sum|f_j|,\sum|v_j|$ in \S\ref{kernel} is below $3.23$
+by addition, so the sum of absolute pair weights is below
+$10.44$. In the two-probe density rows
+$|\alpha|\le.149,\ |\beta|\le.5,\ |c'|\le.0015$ before weighting,
+even on the displacement ellipses below, since the active
+$u_s$ has modulus below $.149$. For atoms there are two rows
+with $|\beta|\le.037$, $|\gamma|\le.125$ and $\alpha=c'=0$.
+On the logarithm branch, with $w=t-u_0$ for a row starting
+at $u_0$, we have
+$\Re w>.144$, $|w|<.301$, $|\Im w|<.006$ and
+$|\log(w/\rho)|<.8$. The three replacements for $1,w,w^2$
+in \S\ref{kernel} are bounded respectively by $1.8,.71,.33$,
+and $|1/w|<7$. Indeed $|w-\rho|<.153$ and the logarithm has
+real and imaginary parts bounded by $.75$ and $.006/.144$ in
+modulus. The same three replacement bounds apply on the first
+branch to $1,w,w^2$ themselves, with no $c'/w$ term. Thus $24$
+bounds the sum of absolute density contributions, weights included:
+for a single probe, a pair and the rows at an atom, respectively,
+upper bounds are
+\[
+\begin{gathered}
+ 3.23\cdot1.5\cdot1.8,\qquad
+ 10.44\bigl(.149(1+1/8)1.8+.71+.0015\cdot7\bigr),\\
+ 10.44\bigl(.037\cdot.71+.33/4\bigr).
+\end{gathered}
+\]
+Here the absolute linear coefficients in a density pair sum to
+at most one. For the first segments in the \emph{displacement}
+continuation below, $|w|\le.15$ and a bound of $5$ suffices.
+Indeed for a pair the two cases cost at most
+\[
+ .148+2(.375)(.15)+.148/8,\qquad
+ .149+2(.5)(.15)+.149/8
+\]
+before weighting. For a single probe use $1.5\cdot3.23$.
+The sum of absolute weights of the negative lines is below $.016$.
+
+At real $q$ take $S=4.8$ for each actual $t$ quadrature piece.
+Their widths are below $.00501$, at most $.002$ at the start
+and at most $.003$ between $.002$ and $.005$. Consequently
+$\Re t\ge-.001505$ and $|\Im t|<.00576$. These inequalities
+and the branch cuts give the indicated bounds on $w$ when
+the logarithm is used. At either label $|g|<190$, $|\phi_i|<9$
+by the formula in \S\ref{intro:trial}, using
+$.011505/.008495$ for the modulus of the Legendre argument.
+The exponential has modulus at most
+$\exp(34\cdot.001505+2\pi\cdot191\cdot.00576)<1100$.
+Hence $24\cdot190^2\cdot9^2\cdot1100<10^{11}$ gives the required
+$M$, without another factor for the pair weights. The total $t$ integration error for a fixed displacement,
+including the same calculation at an atom, is bounded by
+\[
+          .294\cdot4\cdot10^{11}\,4.8^{-40}/(1-1/4.8)<10^{-16}.
+\]
+The negative line itself is a point evaluation.
+
+For the exact $t$ integrals take $S=8$ on each displacement cell.
+The real extension is below $.001532$ and $|\Im q|\le.001969$.
+Continue each row integral separately from its start $u_0$ to
+$T$, splitting at $u_0+\rho$ if required. The choices are fixed
+on the open cell, since the tops are multiples of $.001$ and
+$2(T-\rho)=.290$. No artificial subdivision in $t$ is needed in
+this continuation. Write the first segment as $t=u_0+l v$,
+$0\le v\le1$, where $l=\rho$ or $T-u_0$. The endpoints give
+\[
+ |l|\le.15,\qquad \Re t\ge\rho v-.000766,\qquad
+                  \Re(t+q)\ge\rho v-.001532.
+\]
+Indeed each start is zero or $(r-q)/2$ with $r=a,d,s$.
+The tests $q<r$ and $q>r-.290$ cannot change inside an open
+cell. Continue the chosen formulas up to and beyond its ends.
+For $l=\rho$ the start has real part at least $-.000766$, and
+the start plus $q$ at least $-.001532$. The shorter real segment
+occurs only for $u_0>.145$, hence $a=b=.148$ and $q<.006$.
+Then $\Re u_0>.144$ on the ellipse and $|T-u_0|<.15$;
+interpolate between the two endpoints to obtain the same bounds.
+The slope of $t+q/2$ in $q$ is $0$ or $1/2$ for $l=\rho$ and
+$v/2$ for $l=T-u_0$. On a second segment use the same affine
+interpolation from $u_0+\rho$ to $T$. The slope is again between
+$0$ and $1/2$. Thus the modulus of the exponential is at most
+$\exp(34\cdot.000766+\pi\cdot191\cdot.001969)<3.5$. With
+$W(s)=24(.982/(1+164s/Y)+.018)$, direct denominator comparison
+gives
+\[
+ |g(t)|\le1.85W(\rho v),\qquad |g(t+q)|\le8.5W(\rho v).
+\]
+For clarity, if $\Re z'\ge s'-\delta$ with $s'\ge0$ and
+$\delta=.000766$ or $.001532$, then
+\[
+ |g(z')|/W(s')\le \frac{\exp(6.5\delta)}{1-164\delta/Y},
+ \qquad
+ \left|\frac{z'-.01}{z'+.01}\right|
+       \le\frac{.01+\delta}{.01-\delta}.
+\]
+The first estimate bounds each rational summand separately.
+For the second, a nonnegative real part gives at most one,
+and otherwise the maximum at fixed real part occurs on the real
+axis. The two angular factors are thus bounded by $6,9$ respectively
+using $(5r^3+3r)/2$ at the indicated ratios $r$.
+Since $\int_0^\rho W(s)^2ds<2.2$ by squaring the two summands
+separately and doubling, their combined shape and exponential
+integral is below
+$(.15/\rho)\cdot1.85\cdot8.5\cdot6\cdot9\cdot3.5\cdot2.2<6800$.
+This uniform majorant in $v$ is multiplied by at most $5$ for
+the row coefficients. On a second segment both real parts exceed
+$.146$, so $|g|<1$, $|\phi_i|\le4$, the length is below $.15$
+and the bound including the coefficients is $210$. At a negative
+line both real parts are at least $-.000766$ and the mean is
+real. Use $|g|<45$, $|\phi_i|\le6$ and total line weight below
+$.016$, for a cost below $1200$. Throughout, the poles at
+$-Y/164,-10Y,-.01$ lie strictly to the left of both arguments.
+On a second segment $w$ interpolates between $\rho$ and $T-u_0$,
+so the same right half-plane logarithm and bounds apply.
+The integrands are holomorphic on a neighbourhood of the closed
+ellipse with the bounds uniform on fixed parameter intervals.
+Integration therefore preserves holomorphy. We may take
+$M=50000$, since $5\cdot6800+210+1200<50000$.
+
+The resulting integrated error for both signs is at most
+\[
+ .592\left(\frac{4\cdot50000\cdot8^{-20}}{1-1/8}+10^{-16}\right)
+       +2\cdot45\cdot10^{-16}<2\cdot10^{-13}.
+\]
+Here there are at most $45$ unordered pairs of probe tops.
+The $10^{-16}$ nodal errors again use the interpolation norm
+bound, and the last summand covers the atoms.
+
+\subsection{Convolution within a cell}\label{marked:fold}
+Use $N=1024$ cells modulo $N$. This is the period $1.024$ of
+\eqref{kernel:wiener} and introduces no overlap on the test
+support. For each $j=0,\ldots,N-1$ put $w=e^{-2\pi i j/N}$
+and transform the cells by summing each coefficient times $w^c$.
+The inverse uses $w^{-c}/N$. In the transformed product the sum
+of the fractional parts is reduced modulo one with multiplier
+$w$ if it crosses one. Give a cell measure the norm
+\[
+                |\text{atom}|+\int_0^1|\text{density}(u)|\,du .
+\]
+The product has norm at most the product of the two norms, by
+the triangle inequality and $|w|=1$.
+
+For density orders $r,s$ define the rational numbers
+\begin{equation}\label{marked:triangle}
+ T_{lrs}=(2l+1)\int_{\substack{x,y\ge0\\x+y\le1}}
+                      p_l(x+y)p_r(x)p_s(y)\,dx\,dy .
+\end{equation}
+Expand $p_r(x)=\sum_i(-1)^{r-i}\binom ri\binom{r+i}i x^i$
+and use $\int x^i y^j\,dx\,dy=i!j!/(i+j+2)!$ on the triangle.
+Reflection of the other triangle gives the density contribution
+\[
+ \sum_{r,s} T_{lrs}\big(1+(-1)^{l+r+s} w\big)a_r b_s .
+\]
+Here and below products of entries include the angular rule.
+This formula is exact through all orders $l\le r+s+1$, with
+higher coefficients zero, by integration of the polynomial
+along a line of fixed sum. For the two inputs of degree $11$
+compute $0\le l\le23$ for error estimation. In the numerical
+product retain only $r+s\le14$ and $l\le11$. Add the two
+atom times density contributions without the $r+s$ cut, and put
+the product of the atoms in the atom slot.
+
+A uniform error $e$ in the cell norm at \emph{each} transform
+frequency bounds every Fourier integral of the error measure on
+the circle by $e$. Indeed for Fourier index $n$ use $j=n\bmod N$
+and integrate the corresponding transformed measure against
+$e^{-2\pi i n u/N}$. This argument works for arbitrary errors
+in the transformed measures, which always have an exact inverse
+on the finite group. Thus \eqref{kernel:wiener} can be applied
+before rounding the inverse transform.
+
+\subsection{Numerical enclosures at one site}\label{marked:round}
+We specify the arithmetic in some detail since the final
+contraction involves cancellation. The bounds can be checked by
+increasing precision. The following procedure uses the intervals
+of \S\ref{unmarked:balls} for the samples, then binary arithmetic
+with $53$ significant bits for the long sums and convolutions.
+Use separate operations rounded to nearest, with unit roundoff
+$\epsilon=2^{-53}$. All nonnegative error sums below may be
+formed with rational upper bounds or rounded upwards at $44$
+significant decimal digits. Use $|\Re z|+|\Im z|$ as a convenient
+upper bound on a computed modulus.
+
+For the cap logarithm one may tabulate the Taylor expansion of
+$\log(w/\rho)$ about $\rho+(j+1/2)/400$ for $0\le j<59$ through
+degree $10$, using the containing interval of width $1/400$.
+For distance at most $.00126$ the remainder is bounded by
+$(.00126/\rho)^{11}/(11(1-.00126/\rho))<10^{-23}$.
+For \eqref{marked:projection} evaluate $\mathsf{P}_l$ at the rational
+centre of the Gauss node on $[-1,1]$ and round to a multiple of
+$10^{-18}$. Include $(1+l^2)10^{-18}$ for rounding and node
+error by Markov's inequality. Compute the base rotation by
+squaring $\exp(-\pi i(t+q/2))$. The recurrence of
+\S\ref{unmarked:balls} through $\nu=191$ gives error below
+$10^{-12}$, checked by accumulating the stated increments.
+
+The following instructions give the local error sums and the
+coefficient table below.
+\begin{enumerate}[label=\arabic*.]
+\item At a fixed node or atom form $A$ by summing the absolute
+upper bounds of all $t$ contributions including the quadrature
+or point weight, the two shapes and $e^{-34(t+q/2)}$, before
+angular factors or rotation. Let $D'$ be the sum over those
+contributions of the largest interval radius over all $16$
+angular amplitudes after inserting the angular factors and
+before rotation. Use the centres converted to $53$ bits in
+the dot products against the phases. Charge
+\[
+              E'=5\cdot10^{-12} A+2D'+10^{-180}.
+\]
+The $45$ pairs give at most $90$ nonzero starts, $91$ shifted
+starts and three extra cuts. The resulting at most $185$ pieces
+give at most $185+\lfloor T/.005\rfloor=243$ subintervals with
+the specified ceiling rule. Thus there are at most
+$20\cdot243+45=4905$ terms per node including the lines.
+A product and the subsequent additions
+cost at most $5001\epsilon/(1-5001\epsilon)<6\cdot10^{-13}$
+per component against the absolute sum. Together with the two
+conversions, the phase error and $|\phi_i|\le1$ this gives the
+displayed allowance. The tiny absolute term covers underflow.
+\item Sum $E'+2\cdot10^{-11}A$ with factors $\Delta_q\omega_r$
+for density nodes and factor one for atoms, obtaining separate
+sums $e_d,e_a$. Sum $A$ over the atoms to obtain $A_a$. In
+these and the following local sums double the nonnegative-side
+bounds for reflection. The additional charge covers projection.
+In fact the absolute error of a projection weight divided by
+$\Delta_q\omega_r(2l+1)$ is below $10^{-11}$ by the rational
+node and weight bounds, and the remaining conversions and
+$20$ additions fit within the other $10^{-11}$. An error
+$(2l+1)e_d$ in each coefficient through $19$ costs at most
+$20e_d$ in the cell norm by orthogonality, since
+$\sum_{l=0}^{19}(2l+1)=400$.
+\item For each order put
+\[
+ b_l=2\sum_{c=0}^{295}\max_{i,j,\nu}
+      \big(|\Re a_l(c)_{ij}|+|\Im a_l(c)_{ij}|\big)
+\]
+using the actual rounded coefficients of \eqref{marked:projection}
+for this kernel. Form $a=(A_a+e_a,b_0,\ldots,b_{11})$ and
+write $S(a)$ for its component sum. The initial error is
+\begin{equation}\label{marked:init}
+ e=20e_d+e_a+\sum_{l=12}^{19}b_l+
+                   5\cdot10^{-14}S(a)+2\cdot10^{-13}.
+\end{equation}
+Increase $a$ by the factor $1+10^{-12}$ for the forward transform.
+The two one-probe atom entries are identically zero.
+\end{enumerate}
+
+For checks on the local sums, the bounds below include both
+signs of the displacement. The entries in the first three rows
+are in units of $10^{-12}$.
+\[
+\begin{array}{c|rrrrr}
+ &B&C_1&D&E&J\\
+ \midrule
+ e_d&.42448&.50353&.03698&.02234&.02709\\
+ e_a&0&0&.000801&.000789&.000785\\
+ \sum_{l=12}^{19}b_l&.03721&.04010&.003931&.002701&.003094\\
+ S(a)&.02399&.02837&.002088&.001279&.001539
+\end{array}
+\]
+
+For the transform allowance in \eqref{marked:init}, use the
+ten stages of the radix two transform. Form the roots of unity
+from the exponential series by reducing to a half angle of
+modulus at most $\pi/2$ and squaring, with conjugation for
+the other half circle. The intervals give complex errors below
+$2\cdot10^{-15}$ including conversion. Each operation
+$(a,b)\mapsto(a+wb,a-wb)$ therefore costs at most $4\cdot10^{-15}$
+times $|a|+|b|$ in each result, by the two real products and
+two sums for each component involving $wb$. Induction over
+stages gives the factor $5\cdot10^{-14}$ on the sum of input
+moduli, including the initial reflection addition. For the
+inverse, division by $1024$ is exact in the normal range and
+the same factor applies to the maximum modulus across frequencies.
+All later absolute roundoff allowances may be increased by
+$10^{-100}$ to cover subnormal effects.
+
+\begin{samepage}
+Here are upper bounds for the inflated vector and its error.
+In density row $l$ multiply the first two entries by $10^{-l-2}$
+and the last three by $10^{-l-3}$. The atom and error rows have
+the explicit common scale shown on the left.
+\begin{equation}\label{marked:localtable}
+\begin{array}{c|rrrrr}
+\toprule
+ &B&C_1&D&E&J\\
+\midrule
+ \text{atom }(10^{-5})&0&0&3.204&3.159&3.142\\
+ 0&2.170&2.579&1.849&1.114&1.351\\
+ 1&2.031&2.301&1.837&1.176&1.389\\
+ 2&2.448&2.744&2.292&1.493&1.749\\
+ 3&2.627&2.891&2.595&1.734&2.009\\
+ 4&2.644&2.872&2.723&1.853&2.130\\
+ 5&2.454&2.649&2.584&1.775&2.032\\
+ 6&2.324&2.502&2.466&1.698&1.942\\
+ 7&2.340&2.517&2.487&1.714&1.960\\
+ 8&2.441&2.625&2.595&1.788&2.045\\
+ 9&2.587&2.782&2.751&1.896&2.168\\
+10&2.768&2.976&2.943&2.028&2.319\\
+11&2.981&3.206&3.170&2.185&2.498\\
+ e\ (10^{-12})&8.737&10.330&.9453&.6509&.7464\\
+\bottomrule
+\end{array}
+\end{equation}
+\end{samepage}
+The absolute quadrature sums used for rounding here make no
+assertion about the total variation of the exact kernels.
+For the latter we use \eqref{kernel:mass}.
+
+\subsection{Propagation through products}\label{marked:products}
+The following nonnegative recurrence allows the rest of the
+error check to be made from \eqref{marked:localtable}. An input
+$(a,e)$ bounds the computed coefficients in modulus by $a$ and
+the difference from the exact transformed measure in cell norm
+by $e$, uniformly over the two frequencies and the angular indices.
+Use the subscript $\circ$ for the atom. For two inputs $(a,e)$,
+$(b,f)$ start with
+\[
+ u_\circ=a_\circ b_\circ,\qquad
+             u_l=a_\circ b_l+a_l b_\circ,\quad 0\le l\le11,
+             \qquad L=0 .
+\]
+For $0\le r,s\le11$, $0\le l\le23$, round $10^{18}T_{lrs}$
+to the nearest integer $t_{lrs}$. Use
+$\tau_{lrs}=(|t_{lrs}|+1)10^{-18}$ for nonzero $T_{lrs}$
+and zero for exact zeros. The rational formula
+\eqref{marked:triangle} gives $|T_{lrs}|\le1$ and no nonzero
+entry rounds to zero. Add
+$2\tau_{lrs}a_r b_s$ to $u_l$ if $r+s\le14,\ l\le11$, and to
+$L$ otherwise. The product has bounds
+\begin{equation}\label{marked:prod}
+ \left((1+10^{-12})u,\quad
+ e(S(b)+f)+fS(a)+L+10^{-13}S(u)+10^{-16}S(a)S(b)\right).
+\end{equation}
+The first two error terms use the product norm before clipping.
+The discarded terms cost $L$ since $|p_l|\le1$. For addition use
+$u=a+b$, the same inflation, and error
+$e+f+10^{-15}S(u)$.
+
+For the arithmetic in \eqref{marked:prod} group the retained
+terms by parity of $l+r+s$ and multiply these sums by $1+w$
+and $1-w$ at the end. Use $10^{-18}t_{lrs}$ converted to
+$53$ bits. Each angular product contains at most four complex
+products and three additions, followed by the real scaling,
+at most $144$ accumulations per parity and the two final
+multiplications and additions. For a component, $200$ roundings
+cost less than $3\cdot10^{-14}$ against absolute contributions,
+by $200\epsilon/(1-200\epsilon)$. The allowance $10^{-13}$
+includes the complex components and the error of $w$, using
+the majorant $2$ for either parity factor even when it vanishes.
+The perturbation from rational rounding of the triangle weights
+costs at most $2\cdot24\cdot10^{-18}$ per input pair before
+summing their majorants, covered by the last term. The larger
+inflation of the retained vector covers rounding of its
+coefficients.
+
+For the background use \eqref{marked:bg} with the interval
+calculation of \S\ref{unmarked}. Let $W_m$ be an upper bound on
+the sum over $0\le\nu<192$ of the largest entry modulus, and
+$U_m'$ the same sum for the errors. For the latter use the sum
+of coordinate radii plus $10^{-15}$ times the entry bound for
+conversion, taking the maximum after this addition. Use $T_m'$
+for the sum of the largest entry bounds over $192\le\nu\le800$,
+with the same multiplicities. Direct summation gives
+\begin{equation}\label{marked:freq}
+\begin{array}{c|rrr}
+ m&W_m&10^{13}U_m'&10^{15}T_m'\\
+ \midrule
+ 0&.06856&1.258&.4290\\
+ 1&.08197&1.354&1.216\\
+ 2&.09834&1.564&4.197\\
+ 3&.1173 &1.812&12.26\\
+ 4&.1391 &2.100&37.82
+\end{array}
+\end{equation}
+
+To specify both the multiplication order and the final absolute
+sums, first compute $C_1^2$. The product pairs in order are
+\[
+ (C_1,C_1),\ (B,B),\ (J,C_1),\ (D,D),\
+ (B+D,C_1^2),\ (C_1^2,C_1^2).
+\]
+For each term of either polynomial in \eqref{probes:orbits}
+let $v$ be the absolute scalar coefficient, $m$ its marked site
+count, and $(a,e)$ the bounds on the marked part. For the empty
+product use atom one and zero error. Keep $2c_*\mathcal M$ and
+$-c_*^2 A_0^{35}$ separate in the error sums. Thus after the
+constant, the two coefficients in $\mathcal M$ are $35,595$.
+After the first two terms in $\mathcal N$ use $35$ for $E$
+and $1190,2380,595,39270,314160$ for the last five products
+above, in that order. Form
+\[
+ S=\sum v S(a)(W_m+U_m'),\qquad
+ X_1=\sum v e W_m,\qquad X_2=\sum v S(a)U_m'.
+\]
+To bound the pairing error for each polynomial, multiply the
+right hand side of \eqref{kernel:wiener} by
+\begin{equation}\label{marked:total}
+ X_1+X_2+
+ \big(10^{-13}+445\cdot5\cdot10^{-14}+2\cdot10^{-12}\big)S .
+\end{equation}
+Indeed $X_1$ uses the true background and $X_2$ the computed
+marked coefficients. The final angular combinations, scalings
+and additions have fewer than $200$ roundings per contribution
+and use the same $10^{-13}$ bound as for the retained products.
+Thus $X_1+X_2+10^{-13}S$ bounds the error in each Fourier
+integral before rounding the inverse. For the inverse transform
+pay its error directly on all test
+cells. There are $222$ cells on each side and at most one extra
+boundary atom. The sum of the coefficient bounds controls their
+integrated absolute values. Reflection, normalization by $35$
+for each positive index and conversion are covered by the last
+$2\cdot10^{-12}S$. These errors use the supremum of each test,
+also bounded by \eqref{kernel:wiener}. Substitution of the two
+tables into the recurrence gives the following upper bounds.
+\[
+\begin{array}{c|rrrr}
+  &S&X_1&X_2&\text{bound in \eqref{marked:total}}\\
+ \midrule
+ \mathcal M &.170&5.95\cdot10^{-11}&2.79\cdot10^{-13}&6.40\cdot10^{-11}\\
+ \mathcal N &.538&2.99\cdot10^{-10}&8.44\cdot10^{-13}&3.13\cdot10^{-10}
+\end{array}
+\]
+
+\subsection{Frequency tails and the final contraction}
+For a column of profiles $A$ put $J_\sigma(A)=\sum_i
+\|e^{\sigma s}A_i(s)\|_2$. The knot data give
+\[
+ J_{17}(F)<390,\quad J_{17}(R)<320,\qquad
+ J_0(F)<10,\quad J_0(R)<5 .
+\]
+For reproduction split at the union of the two sets of knots.
+For each component on $[a,b]$ add
+$(b-a)e^{2\sigma b}$ times the larger squared endpoint modulus,
+using limits from inside that interval. For $R$ take the
+difference before taking absolute values. Take square roots
+after summation for each component, then add. Upper bounds in
+the displayed order are $384.94,305.65,8.55,3.52$.
+One can use $\sum_{j=0}^{59}x^j/j!+2x^{60}/60!$ for $e^x$
+here and round square roots upwards to multiples of $10^{-12}$.
+
+Consequently the two factors for the errors of $\mathcal M$ and
+$\mathcal N$ in \eqref{kernel:wiener} are bounded respectively by
+\[
+             A=2\cdot390\cdot320,\qquad
+             B'=\tfrac{14}{13}320^2+\tfrac{26}{25}390^2 .
+\]
+The cost from \eqref{marked:total} is below $.000101$.
+For the remaining frequencies use the undamped bounds of
+\eqref{kernel:mass}, which still apply after damping. More
+explicitly put $(b,c,d,e,j)=(.30,.25,.125,.175,.15)$ and form
+the vectors indexed by the number of marked sites, starting
+with $m_0,n_0$ at index zero,
+\[
+\begin{aligned}
+ m&=(c_*,35b,595c^2,0,0),\\
+ n&=\big(c_*^2,2c_*m_1+35e,\,
+       2c_*m_2+1190(b^2+2jc+d^2/2),\\
+   &\hspace{38mm}39270(b+d)c^2,314160c^4\big).
+\end{aligned}
+\]
+Here the constant in $\mathcal N$ can be combined exactly.
+The cost from the last column of \eqref{marked:freq} is
+$\sum_{i=0}^4(Am_i+B'n_i)T_i'<.0000163$.
+For the error of \eqref{unmarked:inverse} the shift is already
+in real variables. Cauchy--Schwarz on the two translated profiles
+uses $J_0$ in place of $J_{17}$, giving at most
+\[
+ 3\cdot10^{-12}
+ \sum_{i=0}^4\left[2\cdot10\cdot5\,m_i+
+       \left(\tfrac{14}{13}5^2+\tfrac{26}{25}10^2\right)n_i\right]
+ <.0000011 .
+\]
+Thus all these errors together cost less than $.000130$.
+
+It remains to give the values of the finite contractions.
+At each $\nu$ apply the inverse cell transform to both polynomials
+after inserting their backgrounds. For $0\le c<222$ add the
+transposed density at $-c-1$ with factor $(-1)^l$ for order $l$
+and add the transposed atom at $-c$ only for $c>0$. This time
+the zero atom already contains both contributions. Multiply
+each resulting entry by the corresponding moment in
+\eqref{kernel:moments}, or by the value there for the atom.
+Take real parts by $x u-y v$ for factors $x+iy,u+iv$, and sum
+over cells, orders including the atom, both angular indices and
+$\nu$. The multiplicities in \eqref{marked:bg} have already
+counted the negative frequencies.
+
+For the following enclosures use \S\ref{kernel:dual} for the
+test entries and the arithmetic of \S\ref{unmarked:balls} for
+the contraction, with radius $1.001\cdot10^{-7}$ on each real
+and imaginary test coordinate. A check obtained by summing
+$|\Re z|+|\Im z|$ over the reflected, normalized coefficients
+before multiplication by the test is a total below $.23229$
+for $\mathcal M$ and $.04965$ for $\mathcal N$. Thus the dual
+uncertainty costs less than $2.33\cdot10^{-8}$ and
+$4.98\cdot10^{-9}$ respectively. The table gives outward slack
+for recentering the dual intervals.
+\[
+\begin{array}{lrr}
+ \toprule
+ \text{Finite contraction}&\text{Centre}&\text{Absolute radius}\\
+ \midrule
+ \mathcal M(F,R)&.00995429787405&5.0\cdot10^{-8}\\
+ \mathcal N(F,F)&.00732249973749&1.1\cdot10^{-8}\\
+ \mathcal N(R,R)&.00237086570029&1.1\cdot10^{-8}\\
+ \bottomrule
+\end{array}
+\]
+Twice the first centre less $26/25$ times the second and $14/13$
+times the third gives $.009739956036$ within $10^{-12}$.
+After the three radii the finite contribution exceeds $.0097397$.
+Subtracting $.000130$ proves Proposition~\ref{marked:bound}.

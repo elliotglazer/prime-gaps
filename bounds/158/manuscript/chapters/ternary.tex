@@ -1,0 +1,1498 @@
+\section{Three smooth variables and the determinant switch}
+\label{ternary:sec}
+
+Estimate T treats the products left when no grouping of the
+factors gives the two lengths required by B.  The three long
+smooth variables can then be used twice.  Poisson summation
+first turns the progression into a character sum over fractions
+with a Kloosterman weight.  After changing the modulus, a second
+Poisson summation turns a quotient into a product on which the
+ordinary large sieve acts.  We will need a separate cancellation
+for the terms where this second transformation has a zero mode.
+On eight rows a direct large sieve estimate after the switch is
+too expensive. We then use Proposition~\ref{hybrid:fourth} on
+the two short variables together. Their quotient carries a
+character and a real frequency that also occur in the smooth
+sums. We average over both with the same measure in every factor
+of H\"older's inequality.
+
+All notation in this section is local.  Write $a\asymp A$ for
+restriction to a fixed positive dyadic range, allowing fixed
+changes of its endpoints.  All scales and moduli are bounded by
+fixed powers of $x$.  The symbol $\lesssim$ allows a factor
+$C_\varepsilon x^\varepsilon$ for every fixed $\varepsilon>0$.
+Smooth functions on a scale $N$ are written as $W(n/N)$ with
+support in a fixed compact subinterval of $(0,\infty)$ in the
+rescaled variable.  We use $e(t)=\exp(2\pi i t)$ and
+$e_q(t)=e(t/q)$.  Characters are zero off the units, including
+principal characters, and a star on a character sum selects the
+primitive ones.  The character modulo one is primitive.  A quotient
+inside a character denotes multiplication by the inverse, with
+value zero if either coordinate is a nonunit.
+
+\begin{proposition}[Estimate T]\label{ternary:prop}
+Let $Q=x^t$, $M=x^\mu\ge1$, $N_1N_2N_3 M\asymp x$, and put
+\[
+ a(n)=\sum_{m n_1n_2n_3=n}\alpha(m)\prod_{i=1}^3 W_i(n_i/N_i).
+\]
+Here $\alpha$ is supported on $m\asymp M$ and bounded by a fixed
+power of the divisor function times a fixed power of $\log x$.
+The derivatives of each fixed order of the $W_i$ are bounded by
+fixed powers of $\log x$.  For the squarefree moduli $q\asymp Q$
+under consideration let $a_q$ be coherent unit classes, meaning
+that $a_q\bmod p$ is fixed for each $p\mid q$ independently of
+the other factors of $q$.  Suppose each $q$ has a selected divisor
+$d_*\asymp D=x^\delta$. Assume either the direct conditions
+\begin{equation}\label{ternary:conditions}
+ 2t-1<\delta,\qquad
+ \delta+\tfrac32t+\mu<1,\qquad 3\delta+t+2\mu<1
+\end{equation}
+or, writing $s=\max(0,\min(\delta,(2\mu-\delta)/3))$, the conditions
+\begin{equation}\label{ternary:alternative}
+ \begin{gathered}
+ t>\tfrac12,\qquad 2t-1<\delta,\\
+ \delta+\tfrac32t+\mu-s/8<1,\qquad
+ \tfrac34\delta+\tfrac12(t+\mu-1)<0 .
+ \end{gathered}
+\end{equation}
+All the strict inequalities in the chosen test must have fixed
+positive margins. Then for every fixed $C\ge0$ and
+some $\eta>0$,
+\[
+ \sum_q \tau(q)^C
+ \left|\sum_{n\equiv a_q\pmod q}a(n)
+ -\frac1{\varphi(q)}\sum_{(n,q)=1}a(n)\right|
+ \ll x^{1-\eta}.
+\]
+The sum may be over any subfamily with these properties.
+\end{proposition}
+
+We check which test applies on each row at the end of the
+section. For squarefree $d$ define, on units,
+\[
+ K_p(z)=\frac1p\sum_{\substack{a,b,c\bmod p\\abc=z}} e_p(a+b+c)
+ \quad(p\ \mathrm{prime}),\qquad
+ K_d(z)=\prod_{p\mid d} K_p\bigl(z/(d/p)^3\bigr).
+\]
+Centre the latter on the entire group of units by putting
+\[
+ K_d^\circ(z)=K_d(z)-\mathbb E_{w\bmod d}^{*}K_d(w).
+\]
+Here and below $\mathbb E^*$ is uniform averaging over units.
+In particular $K_1=1$ and $K_1^\circ=0$.  We use the pointwise
+rank-three bound $|K_p(z)|\le3$ of \eqref{local:kloosterman}.
+Products of fixed constants over the primes of any modulus in
+our ranges cost $x^{o(1)}$ by the divisor bound.
+
+\begin{lemma}[The transformed sum]\label{ternary:sieve}
+Let $d$ be squarefree, $U\ge1$, and $\lambda$ a unit modulo $d$
+independent of $u$.  With fresh scales $H_i$, set
+$H=H_1H_2H_3$, $N=HM$.  Let $\beta(\ell)$ be the convolution
+on $\ell=h_1h_2h_3$ of three smooth weights on the scales $H_i$,
+allowing each $h_i$ to be restricted to units modulo a fixed polynomially bounded integer independent of $u$.  The rescaled
+derivatives of every fixed order may be $x^{o(1)}$.  Let
+$\alpha(m)$ be arbitrary of size $x^{o(1)}$ on $m\asymp M$.
+Then
+\begin{align}
+ &\sum_{\substack{u\asymp U,\ u>1\\(u,d)=1}}
+ \ \sum_{\chi\bmod u}^{*}
+ \left|\sum_{(m\ell,d)=1}
+ \alpha(m)\beta(\ell)\chi(\ell)\overline{\chi(m)}
+ K_d^\circ\left(\frac{\lambda\ell}{mu^3}\right)\right|^2
+ \notag\\[-2pt]
+ &\hspace{40mm}\lesssim N\left(U^2+dN+\frac{d^4M^2N}{U}\right).
+ \label{ternary:bound}
+\end{align}
+Write $\mathcal A_d$ for the left side. For a second estimate put
+\[
+ \mathcal S(D,M)=\max\{1,\min(D,(M^2/D)^{1/3})\}.
+\]
+Let $d$ vary over squarefree integers of size $D$, with the same
+scales, smooth weights and fixed masks for all $d$. The unit
+$\lambda$ and the coefficients $\alpha$ may depend on $d$. Then
+\begin{equation}\label{ternary:averaged}
+ \frac1D\sum_d\mathcal A_d
+ \lesssim N\left[U^2+U D^{3/2}M+
+ \frac{D N}{\mathcal S(D,M)^{1/4}}
+       \left(1+\sqrt{\frac{UM}{H}}\right)\right].
+\end{equation}
+Both estimates hold also with $K_d$ in place of $K_d^\circ$.
+\end{lemma}
+
+\subsection{Why keep a divisor of the modulus?}
+\label{ternary:why}
+
+We explain the scale of Lemma~\ref{ternary:sieve} before proving it.
+Take the case $q=du$, $d=d_*\asymp D$, $u\asymp U=Q/D$, with $u>1$ and all
+three nonzero Poisson frequencies prime to $q$.  For the moment
+take their natural lengths $H_i=Q/N_i$.  Thus
+\[
+ H\asymp Q^3M/x,\qquad N\asymp Q^3M^2/x .
+\]
+The progression constraint fixes the product of three residues.
+Rescaling each residue by its frequency gives the Kloosterman
+sum.  At $d$ each of the three additive characters acquires the
+inverse of $u$ by the Chinese remainder theorem.  This explains
+the cube in $K_d(\lambda\ell/(mu^3))$.
+
+Expand the factors at $u$ in multiplicative characters and consider
+the terms nontrivial at every prime of $u$.  The coefficient of
+each character has modulus $\sqrt u/\varphi(u)$, so the sum of
+their squared moduli over the block is $\lesssim U$.  The outside
+Poisson factor is of order $x/(M Q^2)$.  Consequently, if the
+right side of the squared estimate is $N\mathcal B$, Cauchy's
+inequality at each $d$ bounds the discrepancy divided by $x$ by
+\[
+ \lesssim \frac{D\sqrt{U N\mathcal B}}{M Q^2}
+ \asymp \sqrt{\frac{D\mathcal B}{x}} .
+\]
+Thus we seek $\mathcal B$ smaller by a power than $x/D$.
+Comparing $U^2$ with this threshold requires $D>Q^2/x$ with
+power slack.  The terms $dN$ and $d^4M^2N/U$ increase with $D$
+and impose the two upper bounds in \eqref{ternary:conditions}.
+In \S\ref{ternary:return} we justify the reduction with all
+characters, shorter frequencies and nonunits included.
+
+What happens if we expand the factor at $d$ too?  Each fixed
+character there can be absorbed into the coefficients, apart
+from a phase depending on $u$.  Inside an absolute value we can
+then conjugate the separate $m$ sum so that the character modulo
+$u$ acts on $\ell m$.  The ordinary large sieve gives $U^2+N$
+in the bracket for each fixed character.  But Parseval gives
+only a bounded squared coefficient sum up to subpowers, so Cauchy's
+inequality over the $d$-characters gives the bracket
+$d(U^2+N)$.  Its first term alone costs $Q/\sqrt x$ in the
+relative bound above, just as if we had taken $d=1$ from the start.
+
+The switch keeps the first term at $U^2$. To see both its value
+and its limitation, take $\mathrm S_{81}$ at the top of its band
+and the upper end of the divisor interval used below. In millionths
+the exponents of $(Q,M,D)$ are $(532483,142346.5,64972)$.
+The exponent of $x/D$ is $935028$. The cost $dU^2$ has exponent
+$999994$, whereas $U^2$ alone has exponent $935022$. But the
+other two terms $dN,d^4M^2N/U$ in the direct estimate have
+exponents $947114,959212$, both too large. In the averaged
+estimate we can take $\mathcal S(D,M)=D$, and $UM/H$ is small.
+The main replacement $DN/\mathcal S(D,M)^{1/4}$ has exponent
+$930871$. This saving will come from a fourth moment over the
+characters that the direct argument estimates one at a time.
+
+Opening the square creates a second difficulty.  The congruence of
+two fractions modulo $u$ will be enlarged to a full determinant
+condition.  With absolute values throughout, a nonzero determinant
+can have a divisor in the $u$ range and each such occurrence costs
+order $U$.  Divisor counting on the $O(N^2)$ pairs would therefore
+give a term $UN$ in the bracket, of exponent $1349653$ in the example.
+We instead determine $u$ from its complementary divisor.  This
+lets us average the changing Kloosterman arguments on fixed residue
+groups.  After centring, their constant mode cancels when we add the
+positive valuations of the determinant to valuation zero.  For the other modes the shorter
+complementary modulus makes a second Poisson summation useful.
+
+\subsection{A positive enlargement and the switch}
+\label{ternary:switch}
+We begin both estimates with the centred function.
+Its scalar complement separates and will be handled by the
+ordinary large sieve.  We want to switch a divisibility condition
+without carrying along a coprimality condition depending on $u$.
+For this we use positivity twice, first to include imprimitive
+characters and then to include fractions with nonunit coordinates.
+Split at $g=(\ell,m)$, writing $\ell=ga$, $m=gb$.  Cauchy's
+inequality with weights $1/g$ costs a logarithm and a factor $g$
+on each squared block.  In that block $(g,d)=1$ and we may drop
+$(g,u)=1$ by enlarging the sum of nonnegative squares after
+cancelling $g$.  We keep $(a,b)=1$.  The coefficient on $(a,b)$
+is $\beta(ga)\alpha(gb)$, bounded by $x^{o(1)}$ by divisor counting.
+
+For any modulus $v$ consider the matrix on primitive pairs with
+entry $\mathbf1_{v\mid ae-cb}$ at $(a,b),(c,e)$.  At each prime
+power dividing $v$, a coordinate of the first pair is a unit.
+The vanishing determinant writes the second pair as a scalar
+multiple of the first, and primitivity of the second makes this
+scalar a unit.  Thus the pairs must agree in their two gcds
+$j=(a,v)$ and $k=(b,v)$.  Put
+\[
+ v=jkn,\qquad a=jA,\quad b=kB,\quad c=jC,\quad e=kE.
+\]
+Here $(j,k)=1$, and the exact remaining conditions are
+\begin{equation}\label{ternary:strata}
+ \begin{gathered}
+ (A,B)=(A,kn)=(B,jn)=1,\qquad
+ (C,E)=(C,kn)=(E,jn)=1,\\
+ A/B=C/E\pmod n .
+ \end{gathered}
+\end{equation}
+Indeed the first two groups of conditions recover the primitive
+pairs and the specified gcds, and $ae-cb=jk(AE-CB)$.  In
+particular neither $(j,n)=1$ nor $(k,n)=1$ is required.
+
+Within each stratum the matrix consists of blocks of ones on
+the equivalence classes in \eqref{ternary:strata}, hence is
+positive semidefinite.  At $v=u$ its unit stratum $j=k=1$ is
+the sum over \emph{all} characters modulo $u$ of their outer
+products on $a/b$, divided by $\varphi(u)$.  These characters
+vanish outside the unit stratum.  Consequently we can replace
+the primitive character matrix by
+\[
+ U w(u/U)\,\mathbf1_{u\mid ae-cb},
+\]
+where $w$ is nonnegative, smooth, compactly supported in
+$(0,\infty)$ and $Uw(u/U)\ge\varphi(u)$ on the original range.
+The inequality of quadratic forms survives multiplication on
+the two sides by the diagonal weights
+$K_d^\circ(\lambda a/(bu^3))$ and their conjugates.  We may now
+sum over all positive $u$ prime to $d$, including $1$.
+
+The part $ae=cb$ costs $\lesssim U^2N/g^2$, since reduced
+positive fractions have unique representatives.  On the rest
+write
+\[
+ \frac{|ae-cb|}{u}=Gv,\qquad (v,d)=1,\qquad p\mid G\ \Longrightarrow\ p\mid d.
+\]
+Here $G$ contains the full powers of the primes of $d$ in the
+determinant, since $(u,d)=1$.  Apply \eqref{ternary:strata} now
+to this \emph{complementary} modulus $v$.  With
+$\Delta=AE-CB\ne0$ the new relations are
+\begin{equation}\label{ternary:changed}
+ u=\frac{|\Delta|}{Gn},\qquad
+ v_p(\Delta)=v_p(G)\quad(p\mid d),\qquad (jkn,d)=1.
+\end{equation}
+Conversely \eqref{ternary:strata} and \eqref{ternary:changed}
+recover an admissible $u$ and the original determinant condition.
+The last congruence in \eqref{ternary:strata} is expanded as
+$\varphi(n)^{-1}\sum_{\chi\bmod n}\chi(A/B)\overline{\chi(C/E)}$.
+The characters enforce the $n$-unit conditions.  We retain all
+$d$-unit conditions and the other masks in \eqref{ternary:strata}.
+
+Fix $j,k$ and set
+\[
+ L=\frac{H}{gj},\quad B_0=\frac{M}{gk},\quad P=L B_0,\quad R=P/U.
+\]
+Then $A,C\asymp L$, $B,E\asymp B_0$.  For the direct estimate our target
+for this stratum, including the outer factor $U$, is
+\begin{equation}\label{ternary:target}
+ \lesssim P\left(U^2+dP+d^4 B_0^2 P/U\right).
+\end{equation}
+Since $P=N/(g^2jk)$ and $B_0\le M$, this sums to
+\eqref{ternary:bound} with the factor $g$ from Cauchy's inequality.
+For any $\sigma>0$,
+$\sum_{G:\,p\mid G\Rightarrow p\mid d}G^{-\sigma}
+=\prod_{p\mid d}(1-p^{-\sigma})^{-1}=x^{o(1)}$.
+Taking $\sigma$ arbitrarily small shows that there are subpower
+many $G$ in any polynomial range. For the averaged estimate
+we will sum over $d$ before bounding the terms with at least
+one nonprincipal ratio character. The diagonal and the part
+with two principal ratios will be bounded separately at each $d$.
+
+\subsection{The finite character expansion}
+\label{ternary:angular}
+The Kloosterman arguments originally involve only the two ratios
+and $u$.  Now we also need the two denominators, because $u$ is
+proportional to the absolute determinant.  We must keep track
+of both kinds of residue.  Separate the signs of $\Delta$ and use
+$r=A/B,\ s=C/E$ on the units modulo $Gd$, and denominator
+coordinates $B,E$ on the units modulo $d$.  Consider the kernel
+\[
+ \mathbf1_{\{v_p(\Delta)=v_p(G)\ (p\mid d)\}}\,
+ K_d^\circ\left(\frac{\lambda j r}{k u^3}\right)
+ \overline{K_d^\circ\left(\frac{\lambda j s}{k u^3}\right)}
+\]
+with $u$ given by \eqref{ternary:changed}.  To define it on
+these finite groups, for each $p\mid d$ put $i=v_p(G)$ and
+require $r-s$ to be divisible by $p^i$ but not $p^{i+1}$.
+The two local arguments are then
+\begin{equation}\label{ternary:args}
+ \frac{\lambda_p n^3 r}{(BE((r-s)/p^i))^3},
+ \qquad
+ \frac{\lambda_p n^3 s}{(BE((r-s)/p^i))^3}
+ \pmod p ,
+\end{equation}
+where $\lambda_p=\lambda(j/k)(\operatorname{sgn}(\Delta)
+(G/p^i)/(d/p))^3\bmod p$.  These formulas follow from
+$\Delta=BE(r-s)$ and depend only on the indicated residues.
+Off the valuation set the kernel is zero.  Its character
+expansion therefore includes the valuation tests.
+
+Use probability measure on each unit group, so its characters
+are orthonormal.  Expand the centred product into four signed
+terms, each a product of local kernels in which each function
+is $K_p$ or its scalar mean.  This uses the factorization of
+the global mean by the Chinese remainder theorem.  Write
+$d_1=\operatorname{rad}(G)$, $d_0=d/d_1$.
+We compute the coefficients as maps from the $(s,E)$ variables
+to the $(r,B)$ variables.  The possible transitions have the form
+\begin{equation}\label{ternary:transition}
+ \kappa(s)\rho(E)\longmapsto
+ (\kappa\omega^{-2})(r)\overline{\rho(B)},\qquad
+ \rho=\omega^3,
+\end{equation}
+where $\kappa$ is modulo $Gd$ and $\omega$ modulo $d$.
+The coefficient has scalar dependence $\rho(n)$ on $n$.
+
+First let $p\mid d_0$.  Write $t_0=s/r$, $b_0=BE$.  Here
+$t_0\ne1$, and the arguments are $z,t_0z$ with
+$z=\lambda_p n^3/(b_0^3r^2(1-t_0)^3)$.  The change from $E$
+to $b_0$ gives $\overline{\rho(B)}$.  Testing the output against
+a ratio character $\eta$, we average
+$(\kappa/\eta)(r)\rho(b_0)$ on each fibre of
+$(r,b_0)\mapsto r^2b_0^3$.  The map is onto, since
+$(w^{-1})^2w^3=w$, and a character has zero average on a fibre
+unless it factors through the map.  Thus
+$\kappa/\eta=\omega^2$, $\rho=\omega^3$ with unique
+$\omega=\rho\eta/\kappa$.  Substitution of $z$ gives
+\eqref{ternary:transition}.  The squared Hilbert--Schmidt norm
+is the average squared kernel, $O(1)$ by the rank-three bound.
+Hence the sum of the squared coefficient moduli over
+$\kappa,\omega$ is $O(1)$.  Their absolute sum is $O(p)$ by
+Cauchy's inequality, or $O(\sqrt p)$ if one of the two ratio
+characters must be trivial, since then $\omega$ determines
+$\kappa$.
+
+Next let $p^i\Vert G$ with $i\ge1$.  The arguments now coincide
+modulo $p$.  Expand the product at their common value in characters
+$\omega$ modulo $p$ with coefficients $a_\omega$, so that
+$\sum_\omega |a_\omega|^2=O(1)$.  Put
+$s=r(1-p^i z)\bmod p^{i+1}$ with $z$ a unit modulo $p$.
+The measure in $s$ contributes $p^{-i}$ times the unit average
+in $z$.  The common argument is $\lambda_p n^3/(r^2(BE z)^3)$.
+This gives the same transition with coefficient, up to a fixed
+unit phase and $\rho(n)$,
+\[
+ a_\omega p^{-i}\mathbb E_{z\bmod p}^{*}
+       \kappa(1-p^i z)\omega^{-3}(z).
+\]
+The first character in the average is additive in $z$, since
+$2i\ge i+1$.  For $\omega^3\ne1$ the average is $O(p^{-1/2})$
+by the Gauss sum, including the case of a trivial additive
+character when it vanishes.  There are at most three $\omega$
+with $\omega^3=1$.  Cauchy's inequality therefore bounds the
+sum over $\omega$ of the maximum coefficient modulus over
+$\kappa$ by $O(p^{-i})$.
+
+In particular, write $\kappa=\kappa_0\kappa_1$ on $d_0,Gd_1$
+respectively.  If $a(\kappa,\omega)$ denotes the scalar coefficient
+with $\rho(n)$ omitted, multiplication of the local estimates gives
+\begin{equation}\label{ternary:mass}
+ \sum_{\kappa_0,\omega}\max_{\kappa_1}|a(\kappa,\omega)|
+ \lesssim d_0/G.
+\end{equation}
+With either ratio character required to be trivial the bound is
+$\lesssim\sqrt{d_0}/G$, taking the maximum only over permitted
+indices.  For fixed $\omega$ the change of ratio character is a
+permutation.  In particular the maximum in \eqref{ternary:mass}
+will be used with a mean square over $\kappa_1$, with no further
+factor for its number of values.
+
+\subsection{The two character sums of squares}
+\label{ternary:marginal}
+For the averaged estimate, split also $\omega=\omega_0\omega_1$
+on $d_0,d_1$. For one of the four signed terms, write the
+coefficient with $\rho(n)$ removed as
+\[
+ c(\kappa_0,\omega_0)\,a_1(\kappa_1,\omega_1).
+\]
+The calculation at $p\mid G$ gives a nonnegative envelope
+\begin{equation}\label{ternary:envelope}
+ |a_1(\kappa_1,\omega_1)|\le b(\omega_1)/G,\qquad
+ \sum_{\omega_1}b(\omega_1)\lesssim 1.
+\end{equation}
+This estimate is uniform in the entire character modulo $Gd_1$.
+On the squarefree part $d_0$ we need more than the total squared
+mass. We claim
+\begin{equation}\label{ternary:both}
+ \max_{\kappa_0}\sum_{\omega_0}|c(\kappa_0,\omega_0)|^2
+ +\max_{\nu_0}\sum_{\omega_0}|c(\nu_0\omega_0^2,\omega_0)|^2
+ \lesssim d_0^{-1}.
+\end{equation}
+These are precisely \eqref{hybrid:marginals} in multiplicative
+notation. In particular the estimate in \eqref{ternary:mass}
+with one prescribed principal ratio improves to $\lesssim1/G$
+by Cauchy's inequality in $\omega_0$.
+
+It suffices to prove both bounds with $O(1/p)$ at $p\mid d_0$,
+and we may assume $p>3$ by changing the absolute constant.
+Write $\kappa,\omega$ for the local characters. The fibre
+calculation for \eqref{ternary:transition} gives the coefficient,
+up to a unit phase depending on $\omega$, as
+\[
+ \frac{1}{(p-1)^2}
+ \sum_{\substack{t,z\in\mathbb F_p^\times\\ t\ne1}}
+ \kappa(t)\overline{\omega\bigl(z(1-t)^3\bigr)}
+ J_p(z)\overline{L_p(tz)},
+\]
+where $J_p,L_p$ are each $K_p$ or its mean. The mean equals
+$-1/(p(p-1))$ by summing the three additive characters separately.
+If it occurs in either position the assertion follows at once.
+For two copies of $K_p$, hold $\kappa$ fixed and use Parseval in
+$a=z(1-t)^3$. It suffices that, for every $a\ne0$,
+\begin{equation}\label{ternary:curve}
+ \left|\sum_{t\ne0,1}\kappa(t)
+ K_p\left(\frac{a}{(1-t)^3}\right)
+ \overline{K_p\left(\frac{at}{(1-t)^3}\right)}\right|
+ \ll \sqrt p .
+\end{equation}
+Indeed the squared sum of coefficients is the average over
+$a$ of the squared inner sum divided by $(p-1)^2$. For fixed
+output write $\kappa=\nu\omega^2$ and change $(t,z)$ to
+$(1/t,tz)$. The new argument of $\omega$ is, up to sign,
+$z(1-t)^3/t^2$ in the old coordinates. Interchanging the two
+Kloosterman factors and conjugating gives the same test.
+
+For completeness, on the projective line minus $0,1,\infty$
+take the two pullbacks of the normalized rank-three Kloosterman
+sheaf by the rational functions in \eqref{ternary:curve}.
+We use the geometric facts recalled in \S\ref{local}
+and \cite[4.1.1, 4.1.2(1), 7.4.3]{KatzGKM}. The first pullback
+has at infinity the cube of a single unipotent Jordan block,
+since its argument has a zero of order three there. This is
+still a single block in characteristic-zero coefficients.
+The pullback is pure and hence geometrically semisimple
+\cite[Th\'eor\`eme~3.4.1]{WeilII}. A nontrivial decomposition
+would split this block, so it is geometrically irreducible.
+At $0$ it is lisse, whereas the second pullback has a nontrivial
+unipotent block there, from a simple zero. For the Kummer sheaf
+use the cover $u^{p-1}=t$. Its group is $\mathbb F_p^\times$,
+acting by multiplication on $u$. Above a rational point $t$,
+arithmetic Frobenius sends $u$ to $tu$. Compose the action of
+the arithmetic fundamental group on this torsor with the character
+$\kappa^{-1}$ of the deck group. The geometric Frobenius trace
+is then $\kappa(t)$. This rank-one factor has finite
+image and is tame at both ends since $p\nmid p-1$. A twist by
+$\kappa(t)$ acts by scalars on inertia and cannot identify the
+two sheaves. A nonzero geometric map from the twisted first
+sheaf to the second would be an isomorphism by irreducibility
+and equality of ranks.
+
+It follows by duality that $H_c^2$ of the twisted first pullback
+tensored with the dual of the second vanishes. Also $H_c^0=0$.
+The ranks and Swan conductors are bounded absolutely. Indeed
+the only poles have order three. For $p>3$ the local maps there
+are tame of index three. By \cite[1.13.1]{KatzGKM} a positive
+break is multiplied by three, so each pullback has Swan three
+there and zero elsewhere. On tensoring two break spaces of
+breaks $u,v$, inertia above $\max(u,v)$ is trivial. Summing
+dimensions gives a Swan bound $3\cdot3+3\cdot3=18$, unchanged
+by the tame twist. Smaller primes cost an absolute constant by
+the trivial bound. The Euler characteristic formula therefore
+bounds $\dim H_c^1$ absolutely. Purity of weight zero identifies
+the dual trace with the conjugate trace. The trace formula and
+the weight bound on $H_c^1$ \cite[Th\'eor\`eme~3.3.1]{WeilII}
+prove \eqref{ternary:curve}, uniformly in $a,\kappa$. This proves
+\eqref{ternary:both}.
+
+\subsection{Separation and the hybrid large sieve}
+\label{ternary:hybrid}
+Work for now on a dyadic interval $n\asymp Z$ and set
+$T=\max(1,R/(GZ))$.  On a nonempty block $GZT\asymp R$
+because $|\Delta|\ll P$ and $w(|\Delta|/(GnU))$ is supported
+where $|\Delta|\asymp GnU$.  The two signs are still separate.
+Write
+\[
+ y=\log((A/B)/(C/E)),\qquad \Delta=CB(\exp y-1).
+\]
+The weight as a function of $y,B/B_0,C/L,n/Z$ has $y$-support
+of length $O(1/T)$ inside a fixed compact set.  On each sign it
+vanishes near $y=0$.  A derivative in $y$ costs $O(T)$, and
+derivatives in the other rescaled variables cost $O(1)$ each,
+also in mixed derivatives.  Insert fixed smooth cutoffs on the
+rescaled boxes.  Fourier inversion in $y$ and the logarithms of
+the other three variables gives twists
+$(A/B)^{it}(C/E)^{-it}$ and separate bounded-scale twists.
+For any $J>0$ the absolute density is
+\[
+ \ll_J T^{-1}(1+|t|/T)^{-J}
+          \prod_{\nu=1}^3(1+|v_\nu|)^{-J}
+\]
+in $t$ and the other three frequencies $v_\nu$, by integration
+by parts.  Thus we may take $|t|\le x^\varepsilon T$ and
+$|v_\nu|\le x^\theta$ for any fixed $\varepsilon,\theta>0$, with
+a negligible tail. We choose $\theta$ after the time exponents,
+as specified in \S\ref{ternary:dual}.  In uses of
+this convention all subsequent small power losses can be made
+arbitrarily small by choosing the truncation exponents sufficiently
+small.  In particular any assertion of rapid decay for a large
+time uses a smaller truncation exponent on the other frequencies.
+
+We record the elementary form of the large sieve to be used.
+For $c_1\ge1$, $D_0\gg1$, $T\ge1$, coefficients $a_v$
+independent of the characters and time, and $V_0\ge1$,
+\begin{align}
+ &\sum_{\substack{r_0\asymp D_0\\(r_0,c_1)=1}}
+ \sum_{\xi\bmod r_0}^{*}\sum_{\kappa_1\bmod c_1}^{*}
+ \int_{-T}^T
+ \left|\sum_{v\le V_0}a_v(\xi\kappa_1)(v)v^{-it}\right|^2\,dt
+ \notag\\
+ &\hspace{35mm}\ll (c_1D_0^2T+V_0)\sum_{v\le V_0}|a_v|^2 .
+ \label{ternary:ls}
+\end{align}
+Indeed the product characters are distinct and primitive at
+$c_1r_0$.  By the primitive Gauss expansion in Lemma~\ref{bilinear:sieve},
+the transformation from evaluations at reduced fractions of
+denominator $q'$ to primitive character sums there has squared
+operator norm at most $\varphi(q')/q'\le1$. The case $q'=1$
+has one frequency $0$. The different fractions are spaced modulo
+one by $\gg(c_1D_0^2)^{-1}$, by their common denominator factor
+$c_1$. The interval argument in that lemma bounds the squared
+evaluation sum for $J_0$ consecutive frequencies by a constant
+times $c_1D_0^2+J_0$ times the squared coefficient norm.
+
+To integrate in time, take the sums with $\log v$ in a sliding
+interval $[z,z+a/T]$, where $a>0$ is a small absolute constant.
+The Fourier transform of its indicator has modulus $\gg1/T$ on
+$[-T,T]$ in the convention with phase $\exp(-it z)$.
+The sliding sum is a finite sum of translated indicators, in
+$L^1\cap L^2$. Hence Plancherel \cite[1.14.8]{DLMF} (with
+$dt/(2\pi)$ for the unnormalised transform) costs $O(T^2)$
+times the integral in $z$
+of the squared interval sums.  Apply the preceding sieve on
+each interval, which contains $O(1+V_0/T)$ consecutive integers
+after restriction to $v\le V_0$.  Each coefficient is present
+for length $a/T$.  This proves \eqref{ternary:ls}.  For one
+fixed character the same proof uses Cauchy's inequality in each
+interval and gives cost $O(T+V_0)$.
+
+\subsection{Three dual factors with a common time}
+\label{ternary:dual}
+Decompose the unit group by the Chinese remainder theorem.
+At $p^a\Vert n$ choose the least $0\le b\le a$ for which the
+local character is trivial on the kernel of reduction to units
+modulo $p^b$, with trivial target for $b=0$. Reduction is onto,
+so the factor is unique and primitive by minimality. Multiplying
+the $p^b$ gives $r_0$, including $r_0=1$. This works also at $2$.
+The same decomposition applies to $d_0$ and $Gd_1$ by coprimality,
+and each primitive factor has a unique lift to a specified multiple.
+Write $n=f r_0$, where the character modulo $n$ is induced by
+the primitive character $\xi$ modulo $r_0$.  We allow
+$(f,r_0)>1$.  After imposing the unit masks at $f$, all remaining
+$r_0$-unit conditions are exactly the zeros of $\xi$. For a ratio
+$A/B$ impose $\sum_{l\mid(f,A)}\mu(l)$ and
+$\sum_{l\mid(f,B)}\mu(l)$ before cancellation. A common prime
+can otherwise disappear. At primes also dividing $r_0$ the
+primitive character already vanishes on nonunits.
+One side of the separated form, up to conjugation or renaming
+the characters, is
+\begin{equation}\label{ternary:V}
+ V=\sum_{A,B}\beta(gjA)\alpha(gkB)
+  (\xi\kappa)(A/B)\rho(B)(A/B)^{it},
+\end{equation}
+with the fixed masks of \eqref{ternary:strata}, the $d$-unit
+conditions, the $f$ masks and the separated bounded-scale powers
+of $A,B$ understood.  For example in the expansion of the
+kernel one takes the output character on the first side and
+the conjugate input on the other.  The characters on the two
+ratios consequently differ by the permutation in
+\eqref{ternary:transition} after the second side is conjugated.
+The scalar $\rho(n)$ has modulus one.
+
+Fix $f,\rho,\kappa_0$ and the conductor $c_1\mid Gd_1$ of
+$\kappa_1$.  Let $c_0\mid d_0$ be the conductor of $\kappa_0$
+and $c=c_0c_1$.  We identify characters with their primitive
+representatives while retaining all $d$-unit masks.  For
+$\xi\kappa$ nonprincipal we claim
+\begin{align}
+ &\sum_{\substack{r_0\asymp Z/f\\(r_0,d)=1}}
+ \sum_{\xi\bmod r_0}^{*}
+ \sum_{\substack{\kappa_1\bmod c_1\\\mathrm{primitive}\\
+                    \xi\kappa\ne 1}}
+ \int_{|t|\le T}|V|^2\,dt
+ \notag\\
+ &\hspace{26mm}\lesssim
+ P\left[c_1(Z/f)^2T+
+   \frac{B_0}{L}\left(\frac{c Z T}{f}\right)^3\right].
+ \label{ternary:dualbound}
+\end{align}
+The two conductors play different roles. For fixed $\omega$
+each side runs through the ratio indices without multiplicity.
+The varying conductor in the spacing term is $c_1\le Gd_1$,
+so \eqref{ternary:mass} gives $(d_0/G)Gd_1=d$ after summing
+the fixed indices. The dual lengths must use the full conductor
+factor $c$, as we shall see below.
+
+For an enlarged
+time range $|t|\le T'=x^\varepsilon T$, replace $T$ by $T'$ on
+both sides and throughout the proof, including the dual cutoffs
+and the window of width $a/T'$ in \eqref{ternary:ls}.  The original
+Fourier density is still bounded by a constant times $1/T$.
+
+Use M\"obius inversion for $(A,B)=1$, with $z\mid A,B$, and
+Cauchy's inequality with weights $1/z$ on these pieces.  Put
+$B=z b$.  The requirement on the three smooth variables is now
+$gjz\mid h_1h_2h_3$.  To allocate this divisor, start with
+$D_1=gjz$ and successively put $a_i=(h_i,D_i)$,
+$D_{i+1}=D_i/a_i$, requiring $D_4=1$.  At fixed $a_i$ this is
+exactly $h_i=a_i h'_i$ with $(h'_i,D_{i+1})=1$.  In particular
+$A=z\prod_i h'_i$.  Every remaining noncharacter coprimality
+restriction on a product now separates into conditions on its
+individual factors.  A zero from a character at an extracted
+divisor may simply delete the corresponding term.  Invert the
+fixed coprimality conditions on the smooth variables by
+M\"obius inversion, and call the product of the extra extracted
+divisors $W'$.  The number of choices at fixed $z$ is subpower.
+With $X_i$ the resulting smooth scales and $Y$ the scale of $b$,
+\begin{equation}\label{ternary:lengths}
+  X=\prod_i X_i=\frac{L}{z W'},\qquad Y=B_0/z,\qquad
+  XY=\frac{P}{z^2 W'}.
+\end{equation}
+A scale too small for its original rescaled support to contain
+a positive integer contributes nothing.  The coefficients on
+$b$ are independent of the varying characters and time once
+the displayed character and time factors have been taken out.
+In particular the $f$ mask is fixed throughout the $r_0$ sum.
+
+The ratio character in \eqref{ternary:V} currently acts with
+opposite signs on numerator and denominator, as does the time
+twist.  Poisson summation in each smooth numerator factor will
+reverse both signs there.  This leaves the extra denominator
+character $\rho$ fixed and puts the four variables into one
+product, even though the denominator coefficient is arbitrary.
+
+Let $\psi$ be the primitive representative of $\xi\kappa$.
+Its conductor is $C_0=c r_0$ by coprimality.  At a smooth scale
+$X_i$ write $W$ for the rescaled weight, including the fixed auxiliary power twists, and use $\widehat F(u)=\int_{\mathbb R} F(y)e(-uy)\,dy$.
+Put $W_t(y)=W(y)y^{it}$ on the support and zero elsewhere.
+This is smooth with compact support away from zero. In Poisson
+summation \cite[1.8.14]{DLMF} the translate by $a/C_0$ gives
+$e(am/C_0)$ with a plus sign. Thus \cite[(9.6), Theorem~9.7]{MV}
+gives $\overline{\psi(m)}\tau(\psi)$ on summing in $a$, including
+zero for nonunits. For $C_0=1$ the complete sum is one. For
+nonprincipal $\psi$ the result is
+\[
+ \sum_{h\ge1} W(h/X_i) h^{it}\psi(h)
+ =
+ X_i^{it}\frac{X_i\tau(\psi)}{C_0}
+ \sum_{\sigma=\pm1}\sum_{m\ge1}\overline{\psi(\sigma m)}
+ \widehat{W_t}(\sigma m X_i/C_0).
+\]
+There is no zero mode for nonprincipal $\psi$.  We specify the
+cutoffs also for the principal case below.  Given the desired
+power loss, first take $\varepsilon,\nu>0$ sufficiently small.
+Use $T'=x^\varepsilon T$ for the enlarged time range and
+$T_0=x^\nu$ for the split at small time.  Next take
+$0<\theta<\tfrac12\min(\varepsilon,\nu)$ and restrict the three
+auxiliary frequencies to $|v_j|\le x^\theta$ using the rapid
+decay in \S\ref{ternary:hybrid}.  Write $\mathcal T$ for the
+actual time bound in use, $T$, $T'$ or $T_0$.  For each fixed $j$,
+\[
+ \|W_t^{(j)}\|_\infty
+ \ll_j x^{o(1)}\bigl(1+|t|+\textstyle\sum_{l=1}^3|v_l|\bigr)^j .
+\]
+Use the common cutoff $m\le x^\varepsilon C_*\mathcal T/X_i$,
+where $C_*$ is a fixed multiple of $cZ/f$ dominating $C_0$ on
+the block.  Beyond this cutoff each integration by parts gains
+$O(x^{\theta-\varepsilon})$ or better.  Taking the order last
+makes the summed tails negligible to any prescribed power.
+For $|t|>T_0$ a principal zero mode also decays rapidly, since
+the auxiliary shifts of $t$ are $O(x^\theta)=o(T_0)$.
+The three common cutoffs enlarge the product length relative to
+the scale $T$ by at most $x^{6\varepsilon}$ when using $T'$.
+For the separate small-time estimate the three square roots of
+the cutoffs and the time interval cost at most
+$x^{3\varepsilon/2+5\nu/2}$ beyond the unit-time bound.
+Both losses can thus be made arbitrarily small powers.
+In each use of $\lesssim$ here the desired loss is specified
+before choosing the auxiliary cutoff exponent $\theta$.
+
+Poisson has conjugated the character.  Its Fourier weight still
+depends on the conductor and time.  In Mellin inversion we will
+shift the imaginary variable by $t$, extracting $m^{-it}$ on
+each dual integer.  The remaining dependence on $t$ and the
+conductor is then common to all terms at fixed Mellin variables.
+Put
+\[
+ \mathcal MW(s)=\int_0^\infty W(y)y^s\,\frac{dy}{y},\qquad
+ \mathcal G_\sigma(s)=\Gamma(s)(2\pi)^{-s}
+                        \exp(-\sigma i\pi s/2).
+\]
+For $u>0$ the exact identity is
+\begin{align}
+ \widehat{W_t}(\sigma u)
+ &=u^{-1/2-it}\int_{\mathbb R}u^{-iv}
+ \mathcal G_\sigma\bigl(\tfrac12+i(t+v)\bigr)
+ \mathcal MW\bigl(\tfrac12-iv\bigr)\,\frac{dv}{2\pi}.
+ \label{ternary:mellin}
+\end{align}
+Indeed insert $\exp(-\epsilon u y)$, $\epsilon>0$, in the
+Fourier integral and take the Mellin transform in $u$ at
+$\Re s=1/2$.  The factors are
+$\Gamma(s)(\epsilon+2\pi i\sigma)^{-s}$ and
+$\mathcal MW(1+it-s)$. The damped integral is absolute by
+compact support away from zero and $\Re s=1/2$. Its transform
+is integrable on the line since the second factor decreases
+rapidly in $\Im s-t$ and the first is bounded independently
+of $\epsilon$ by \cite[5.9.1, 5.4.4]{DLMF}. The function of $u$
+is continuous, bounded at zero and exponentially decreasing at
+infinity for fixed $\epsilon$. Apply \cite[1.14.35]{DLMF} and set
+$s=1/2+i(t+v)$.  The limit as $\epsilon\downarrow0$ follows
+by dominated convergence \cite[3.31]{Axler}, since the argument of
+$\epsilon+2\pi i\sigma$ has modulus at most $\pi/2$ and
+$|\Gamma(1/2+i\tau)|^2=\pi/\cosh(\pi\tau)$.  In particular
+\[
+ |\mathcal G_\sigma(1/2+i\tau)|^2
+ =\frac{\exp(\sigma\pi\tau)}{2\cosh(\pi\tau)}\le1.
+\]
+The $L^1$ norms of the Mellin weights on the indicated line
+are subpower by integration by parts in $\log y$ before the
+auxiliary power twists, which just translate the Mellin variable.
+
+Since $|\tau(\psi)|=\sqrt{C_0}$, the prefactor after
+\eqref{ternary:mellin} has modulus $\sqrt{X_i}$ apart from
+the factor $m^{-1/2}$ and the bounded gamma multiplier.
+All $C_0$-dependent phases are independent of $m$ at fixed $v$.
+Apply Cauchy's inequality against the absolute Mellin weights
+and sum the finitely many signs. Keep the auxiliary frequencies
+$v_1,v_2,v_3$ fixed. Denote the three independent real integration
+variables $v$ in \eqref{ternary:mellin} by $s_1,s_2,s_3$. At fixed
+$s_1,s_2,s_3$ the three dual variables have factors
+$\overline{\psi(m_i)}m_i^{-it}m_i^{-1/2-is_i}$.
+The denominator variable has factor
+$\overline{\psi(b)}b^{-it}$ with the \emph{same} orientation.
+The remaining fixed $\rho$ and the fixed conjugate character
+$\overline{\kappa_0}$ can therefore be absorbed into the
+coefficients on the product $m_1m_2m_3 b$ after Poisson summation.
+The varying primitive character has conductor $c_1r_0$.
+This is why the spacing term in \eqref{ternary:dualbound}
+involves only $c_1$.
+
+More explicitly, at fixed Mellin variables the product polynomial
+has the form
+\[
+ \sum_a c_a\,\overline{(\xi\kappa_1)(a)}\,a^{-it},
+\]
+where the sum runs over distinct $a=m_1m_2m_3b$ and $c_a$ sums
+the coefficients of all their representations. The common
+phases, including those depending on $C_0$ and $t$, have been
+removed in absolute value. The polynomial has length
+$\lesssim Y(c Z T/f)^3/X$ and squared coefficient mass
+$\lesssim Y$ before the squared prefactor $X$.  For the latter
+bound use the divisor bound for representations of a product
+and the three sums of $1/m_i$.  Apply \eqref{ternary:ls}
+with $D_0=Z/f$ and use \eqref{ternary:lengths}.  The bound at
+fixed $z$ and fixed inversion choices is
+\[
+ \lesssim \frac{P}{z^2 W'}
+ \left[c_1(Z/f)^2 T+
+      \frac{W'B_0}{L}\left(\frac{c Z T}{f}\right)^3\right].
+\]
+The second term loses its $W'$ exactly.  The factor $z$ from
+Cauchy's inequality leaves a harmonic sum.  This proves
+\eqref{ternary:dualbound}.
+
+Two consequences will be useful when $\xi=1$.  For a single
+nonprincipal $\kappa$ of conductor $c$ and fixed $n$, the
+one-polynomial time estimate following \eqref{ternary:ls}
+gives
+\begin{equation}\label{ternary:fixed}
+ \int_{-T}^T |V|^2\,dt
+ \lesssim P\left[T+B_0(cT)^3/L\right].
+\end{equation}
+For $|t|\le T_0$ with $T_0\ge x^\theta$, the absolute sum of the dual
+coefficients at one smooth scale, including its prefactor, is
+$\lesssim\sqrt{cT_0}$ by summing $m^{-1/2}$ up to the cutoff
+with $T=T_0$.  Multiplying and summing $B_0/z$ over $z$ gives
+$|V|\lesssim B_0(cT_0)^{3/2}$.  We use this with $T_0=x^\nu$.
+For a principal character, on $x^\nu<|t|\le x^\varepsilon T$
+all products containing a Poisson zero mode are negligible.
+Indeed each such integral is bounded by the smooth length times
+an arbitrarily high negative power of $1+|t|$, since the auxiliary shifts are $o(x^\nu)$.  The other sums are
+polynomially bounded.  The all-nonzero product obeys
+\eqref{ternary:fixed} with $c=1$, by ordinary Poisson summation
+and the same argument.  We take $\nu>0$ arbitrarily small and
+require $\theta<\nu/2$ throughout this application.
+
+\subsection{Summing the nonprincipal terms in the direct estimate}
+\label{ternary:nonprincipal}
+Suppose both ratio characters, after multiplication by $\xi$,
+are nonprincipal.  Bound twice the absolute product of the two
+polynomials by the sum of their squares.  For each fixed $\omega$
+the ratio indices on either side can be summed by the permutation
+in \eqref{ternary:transition}.  Take the maximum of the absolute
+coefficient over $\kappa_1$ and extend the remaining nonnegative
+sum on that side to all primitive representatives at its own
+conductor $c_1\mid Gd_1$.  There are only divisor-many conductor
+choices.  Use \eqref{ternary:dualbound} before summing the fixed
+indices as in \eqref{ternary:mass}.  On $f\asymp F$ the factors
+$U$, $1/\varphi(n)\lesssim1/Z$, the time density and the
+$O(F)$ choices of $f$ give the bound
+\begin{align*}
+ &\lesssim\frac{U F P d_0}{G Z T}
+ \left[Gd_1(Z/F)^2T+\frac{B_0}{L}(Gd Z T/F)^3\right]\\
+ &\lesssim dP^2+\frac{d^4 B_0^2 P^2}{U}.
+\end{align*}
+Indeed the first term is $U P d Z/F$, and the second is
+$U d_0d^3 B_0^2(GZT)^2/F^2$.  Use $GZT\asymp P/U$.
+The sum over the ratio characters above the primes of $G$
+has already been paid for by varying $\kappa_1$ in the sieve.
+
+If exactly one side is principal, coprimality of $r_0$ and $d$
+forces $\xi=1$, so $r_0=1$ and $f=n$.  At each $n$ use the
+second bound of \eqref{ternary:mass}, since one ratio index
+is prescribed.  At $|t|>x^\nu$ use Cauchy's inequality in
+time and \eqref{ternary:fixed} on both sides with $c\le Gd$.
+Summing $1/\varphi(n)$ on the dyadic interval, the cost is
+\[
+ \lesssim \frac{\sqrt d\, U P}{G T}
+ \left[T+\frac{B_0}{L}(GdT)^3\right].
+\]
+The first term is bounded by a constant times $U^2P+dP^2$
+since $P\gg1$.  The second is
+$d^{7/2}U B_0^2(GT)^2$ and $GT\ll P/U$.  At $|t|\le x^\nu$
+use the trivial bound $\lesssim P$ on the principal polynomial
+and the absolute dual estimate on the other.  Up to a factor
+$x^{O(\nu)}$ the cost is
+\[
+ \lesssim \frac{\sqrt d\,U P B_0 (Gd)^{3/2}}{G T}
+ \lesssim U P B_0 d^2\sqrt R
+ =\sqrt{(U^2P)(d^4 B_0^2 P^2/U)}.
+\]
+Here $G\ll R$ on a nonempty block.  These bounds prove
+\eqref{ternary:target} for every term with a nonprincipal side
+in the direct estimate.
+
+\subsection{Keeping the short variables together}
+\label{ternary:operator}
+We turn to \eqref{ternary:averaged}. We still use the positive
+enlargement, the character expansion and the real separation
+of \S\S\ref{ternary:switch}--\ref{ternary:hybrid}. Now the
+sum over $\omega_0$ must be kept inside a matrix. We first
+identify that matrix, then bound the smooth vectors on which it
+acts. Throughout the argument the two principal ratios together
+are set aside for \S\ref{ternary:principal}.
+
+Fix $g,j,k$, one sign, one signed tensor term, the three auxiliary
+Fourier frequencies and $f\asymp F$. Put $V_*=Z/F$, so
+$r_0\asymp V_*$. Group $d,G,d_0,d_1$ by dyadic sizes
+$D,\mathcal G,D_0,D_1$, respectively. Thus $D\asymp D_0D_1$.
+Write $k_0=Gd_1$, $K_0=\mathcal G D_1$. Use a common time scale
+$T=\max(1,R/(\mathcal G Z))$ on this block. On nonempty blocks
+\begin{equation}\label{ternary:scales}
+ \mathcal G Z T\asymp P/U,\qquad
+ V_*\asymp P/(U\mathcal G T F).
+\end{equation}
+We use $dt/T$ with $|t|\le T'=x^\varepsilon T$ as above.
+The Fourier density after extracting this measure is bounded,
+with integrable decay in the auxiliary frequencies. It may
+depend on the modulus variables, and is kept outside the
+matrix and the two vectors. The powers $x^{O(\varepsilon+\nu)}$
+from truncation are understood until the end of the estimate.
+
+Invert $(C,E)=1$ and $(A,B)=1$ by M\"obius divisors $z,z'$
+respectively. In dyadic blocks $z\asymp I$, $z'\asymp J$ put
+\[
+ C=zc',\quad E=zm,\qquad A=z'a',\quad B=z'm'.
+\]
+Retain $z,z'$ as indices. For fixed $d,G,\omega_1$
+the character and time factors before this substitution are
+\begin{align*}
+ &(\xi\kappa\omega^{-2})(A/B)\,
+       \overline{(\xi\kappa)(C/E)}\,
+       \omega^3\left(\frac{fr_0}{BE}\right)
+       (AE/(BC))^{it},
+\end{align*}
+where $\kappa=\kappa_0\kappa_1$ and $\omega=\omega_0\omega_1$.
+Thus the two smooth vectors use the ratio characters
+$\xi\kappa$ and $\xi\kappa\omega^{-2}$ respectively. For example
+the first vector, up to conjugation, has coordinates
+\begin{equation}\label{ternary:vector}
+ \beta_z(\xi\kappa,t)
+   =\sum_{c'} \beta(gjzc')\,(\xi\kappa)(c')(c')^{it}\,w_z(c').
+\end{equation}
+Here $w_z$ contains the separate auxiliary power from Fourier
+inversion and the fixed unit masks. The auxiliary power of $c'$
+separates over its three smooth factors, with the same exponent
+for all $d,G$. The second vector has the
+same form with $z'$ and the output character. Signs, M\"obius
+weights and unit conditions on $z,z'$ can be placed on the
+vectors as contractions. In particular $z,z'$ must be units
+at $k_0d_0r_0$.
+
+The remaining factor on $m,m'$ is
+\[
+ (\xi\kappa_1)(m)\overline{(\xi\kappa_1)(m')}
+ (m/m')^{it}(\kappa_0\omega_0^{-3})(m)
+ (\kappa_0^{-1}\omega_0^{-1})(m')\,
+ \omega_0^3\left(\frac{r_0}{zz'}\right)
+\]
+apart from the following separated weights. Put $\omega_0^3(f)$
+into $c(\kappa_0,\omega_0)$ in \eqref{ternary:both}, preserving both
+estimates. Take $\omega_1^3(fr_0)$ outside the norm. The factors
+$\omega_1^{-3}(zz'm)\omega_1^{-1}(m')$ go into the short weights,
+along with the two $\alpha$ weights, unit masks at $f,j,d$ and
+the auxiliary powers. Indeed \eqref{ternary:strata} requires
+$(B E,j)=(A C,k)=1$ besides primitivity and the $n$ masks.
+All $r_0$ masks on $m,m'$ are supplied by $\xi$. The short
+weights for fixed $\omega_1$ are therefore independent of
+$r_0,\xi,\kappa_1,t$ and of the characters modulo $d_0$.
+
+This is \eqref{hybrid:matrix} with $B=B_0$, $V=V_*$,
+$r=r_0$, $\theta=\kappa_1$, input $\kappa_0$ and output
+$\kappa_0\omega_0^{-2}$, upon translating the character notation.
+In particular \eqref{ternary:envelope} may be used before
+summing the norm over \emph{all} $\kappa_1\bmod k_0$. For each
+$r_0,\xi,\kappa_1,\omega_1,t$ we can restrict either vector to
+its principal or nonprincipal coordinates by projection. We do
+this for each of the two single-principal cases separately,
+using them here only at $|t|>x^\nu$, and for the case where
+both are nonprincipal at all times. No restriction is made on
+the positive fourth moment of the matrix.
+
+\subsection{The moment of the smooth vectors}
+\label{ternary:eighth}
+For one fixed $z$ we claim, with these restrictions on the
+individual character and time in the vector,
+\begin{equation}\label{ternary:vectorbound}
+ \sum_{d,G}\ \sum_{\substack{r_0\asymp V_*\\(r_0,d)=1}}
+ \sum_{\xi\bmod r_0}^*\ \sum_{\kappa\bmod Gd}
+ \int |\beta_z(\xi\kappa,t)|^{8/3}\,\frac{dt}{T}
+ \lesssim
+ (L/z)^{4/3}D^2\mathcal G^2 V_*^2 T .
+\end{equation}
+In particular the principal character at small time is excluded.
+The measure includes each $G$ supported on the primes of $d$
+in the indicated dyadic block.
+
+Use the allocation of $gjz$ and the subsequent inversions in
+\eqref{ternary:lengths}. This produces three smooth factors.
+For one of them let $X_i$ be the scale after all extractions,
+and let $c\mid Gd$ now denote the conductor of $\kappa$. Sort
+$c$ by dyadic size $C'$, and write $C_*=C'V_*$ for the scale
+of the primitive conductor $cr_0$. Fix the extracted divisors.
+For each primitive $\psi$ modulo $a\asymp C_*$ write the
+corresponding factor, up to conjugation and a scalar of modulus
+at most one, as
+\[
+ P_i(\psi,t)=\sum_{h\ge1} W(h/X_i)\psi(h)h^{it},
+\]
+where $W$ includes the fixed auxiliary power. Let $\mathcal I_a$
+be the part of $1+|t|\asymp T_1$ in $[-T',T']$, omitting
+$|t|\le x^\nu$ if $a=1$. We claim
+\begin{equation}\label{ternary:eighthbound}
+ \sum_{a\asymp C_*}\ \sum_{\psi\bmod a}^*
+       \int_{\mathcal I_a}|P_i(\psi,t)|^8\,dt
+       \lesssim X_i^4 C_*^2 T_1^2 .
+\end{equation}
+When $X_i\le\sqrt{C_*T_1}$, take the
+fourth power of the polynomial. Its length is $O((C_*T_1)^2)$,
+with squared coefficient mass $\lesssim X_i^4$ by divisor
+counting. Use \eqref{ternary:ls} with $c_1=1$ and time bound
+a fixed multiple of $T_1$. The length term as well as the spacing
+term is covered by $C_*^2 T_1^2$.
+
+If $X_i>\sqrt{C_*T_1}$, apply the primitive Poisson formula and
+\eqref{ternary:mellin} with cutoff a fixed multiple of
+$x^\varepsilon C_*T_1/X_i$. The zero mode is absent or negligible
+by the time restriction and the choice of $\theta$ in
+\S\ref{ternary:dual}. At fixed Mellin variable, on a dual block
+$m\asymp H'$ take out $\sqrt{X_i/H'}$. The remaining coefficients
+are bounded independently of conductor and time, after removing
+common phases and the bounded gamma factor. The fourth power
+has length $O((H')^4)\ll x^{4\varepsilon}(C_*T_1)^2$ and squared
+mass $\lesssim(H')^4$. The sieve now gives \eqref{ternary:eighthbound},
+since $(X_i/H')^4(H')^4=X_i^4$. H\"older against the absolute
+Mellin weight and summation over the dyadic blocks cost subpowers.
+The smooth weights being common to all $d$ is essential here.
+
+For a given primitive character at $cr_0$ there are divisor-many
+splittings of its conductor. At fixed $c,r_0$ the number of
+admissible $d,G$ is
+\[
+ \lesssim D/\operatorname{rad}(c)\ \ll D\mathcal G/C' .
+\]
+Indeed $\operatorname{rad}(c)\mid d$, the choices of $G$ at
+fixed $d$ cost subpowers, and $c/\operatorname{rad}(c)\mid G$.
+The lift to $Gd$ is unique for the chosen primitive component.
+Sum \eqref{ternary:eighthbound} over time blocks, divide by $T$
+and insert this multiplicity. Since $C'\ll D\mathcal G$, the
+result is bounded, up to the stated losses, by
+\[
+ X_i^4 (D\mathcal G/C') (C')^2 V_*^2 T
+ \ \ll\ X_i^4 D^2\mathcal G^2 V_*^2 T .
+\]
+For precision, a unit mask on a smooth factor may vary with
+$d,G$. At each index first bound the eighth power of the sum
+over its inversion divisors by the sum of eighth powers times
+a divisor bound. For a fixed removed divisor $l$ one may now
+drop its divisibility test on the modulus and use the same
+smooth weight for the whole conductor family. The loss on
+summing $l$ is bounded by $\sum_l l^{-4}$, from the scale $X_i$
+shortened by $l$. Combine all such masks on a factor before
+inversion. The allocations of $gjz$ are common to the block and
+cost only a divisor bound. H\"older with three exponents $3$
+on the product to the power $8/3$, using the original product of
+allocated lengths $L/z$, proves \eqref{ternary:vectorbound}.
+
+\subsection{Combining the three moments}
+\label{ternary:coupling}
+For each $f$ sum over $d,G,r_0,\xi,\kappa_1,\omega_1$ with
+weight $b(\omega_1)$ and measure $dt/T$. Denote this sum and
+integral by $\int d\Pi$. Its total mass is
+$\lesssim L_0=D\mathcal G D_1 V_*^2$, by
+\eqref{ternary:envelope} and the divisor bound on the choices
+of $G$. We allow the same small truncation losses as before.
+Put $S_0=\mathcal S(D_0,B_0)$, comparable with
+\eqref{hybrid:saving} for the actual $d_0$. Proposition~\ref{hybrid:fourth}
+and \eqref{hybrid:bound} give
+\begin{equation}\label{ternary:opbound}
+ \int\|W\|_{\rm op}^4\,d\Pi
+ \lesssim L_0\frac{B_0^4}{S_0}
+                 \left(1+\frac{B_0^4}{K_0 V_*^2 T}\right).
+\end{equation}
+Here we applied the proposition at each $d,G,\omega_1$ with
+time bound $T'$, paying $T'/T$ to restore the original measure,
+and used $(YY')^2\le B_0^4$ up to constants. Only then did we
+sum the envelope in $\omega_1$.
+
+For either vector $\boldsymbol\beta$, with its indicated projection,
+\begin{equation}\label{ternary:vecnorm}
+ \int\|\boldsymbol\beta\|_2^{8/3}\,d\Pi
+ \lesssim L_0 (D_0 L)^{4/3}\mathcal G T .
+\end{equation}
+Indeed on the first side bound the power of the norm by
+$(D_0 I)^{1/3}$ times the sum of the $8/3$ powers of the
+entries. Use \eqref{ternary:vectorbound} and
+$\sum_{z\asymp I}z^{-4/3}\ll I^{-1/3}$. On the second side
+use $J$ in place of $I$. For each fixed $\omega_1$ the change
+$\kappa_1\mapsto\kappa_1\omega_1^{-2}$ is a permutation. Once
+we have discarded contractions the sum over $\kappa_1$ of
+the individual vector powers is independent of $\omega_1$,
+so we can sum the envelope at each $d,G$ before using
+\eqref{ternary:vectorbound}.
+
+Apply H\"older with exponents $4,8/3,8/3$ to the matrix norm
+and the two vector norms. Restore $U/\varphi(n)$, the factor
+$1/G$ from \eqref{ternary:envelope}, the $O(F)$ choices for
+$f$ and the normalization $1/D$. The resulting block costs
+\begin{align}
+ &\lesssim \frac{U F}{D Z\mathcal G}
+       L_0 P D_0(\mathcal G T)^{3/4}
+       \left(\frac{1+B_0^4/(K_0 V_*^2 T)}{S_0}\right)^{1/4}
+       \notag\\
+ &\lesssim D P^2\left[
+   \frac{1}{F(\mathcal G T S_0)^{1/4}}
+   +\frac{1}{(D_1 S_0)^{1/4}}
+               \sqrt{\frac{U B_0^2}{F P}}\right].
+ \label{ternary:combined}
+\end{align}
+The second line follows from \eqref{ternary:scales} and
+$K_0=\mathcal G D_1$. In the second summand both $\mathcal G$
+and $T$ cancel. This uses the same character modulo $Gd_1$
+and the same time on both short variables in the fourth moment.
+
+Now $\mathcal G\gg D_1$ and
+\[
+ D_1 S_0\gg \frac{\mathcal S(D,M)}{gk},\qquad
+ \frac{B_0^2}{P}=\frac{M j}{H k}.
+\]
+The first inequality follows directly by inserting $D_0\asymp D/D_1$
+and $B_0=M/(gk)$ in the minimum defining $\mathcal S$.
+With $gP^2=N^2/(g^3j^2k^2)$ even the additional factors
+$(gk)^{1/4}\sqrt j$ are summable in $g,j,k$. Thus
+\eqref{ternary:combined} gives the last term of
+\eqref{ternary:averaged}.
+
+It remains here to treat one principal ratio at $|t|\le x^\nu$.
+Then $r_0=1$ and $f=n$. The other ratio is $\omega^2$ or
+$\omega^{-2}$, with conductor at most $d$, even over primes
+of $G$. Use the improved sum of absolute coefficients
+$\lesssim 1/G$ after \eqref{ternary:both}, the trivial bound
+$\lesssim P$ on the principal side and the absolute dual bound
+after \eqref{ternary:fixed} on the other. The sum of $1/\varphi(n)$
+on this block costs subpowers. The total, up to the stated small
+losses, is
+\[
+ \lesssim U P B_0 d^{3/2}/(GT).
+\]
+Since $gP=N/(gjk)$, summation gives the middle term of
+\eqref{ternary:averaged}. The original determinant diagonal
+contributes $\lesssim U^2N$ in both estimates. We now complete
+the proof of both by treating the two principal ratios together.
+
+\subsection{The two principal characters and the missing diagonal}
+\label{ternary:principal}
+Two diagonals need distinguishing.  We have removed equality
+of the two rational numbers, $\Delta=0$.  Their reductions
+can still agree at a prime $p\mid d$.  Precisely then the two
+local Kloosterman arguments agree.  To recover independent
+unit averages, we must add the mass of these coincidences to
+that of the distinct pairs before estimating the means.
+
+Return to the original real cutoff on the off-diagonal.
+Both ratio characters are now trivial and $\xi=1$.  The
+projection is independent of the time separation, so all its
+pieces can be recombined before summing $n$.  At $p\mid G$,
+the last-digit average with $\kappa=1$ forces $\omega^3=1$.
+Since also $\omega^2=1$, only $\omega=1$ occurs there.  At
+$p\mid d_0$ the only other possibility is the quadratic character.
+
+For such a nontrivial quadratic $\omega$, let $J_p,L_p$ denote
+the two local functions of one signed tensor term.  Substituting
+$t_0=w/z$ in the fibre calculation gives, up to a unit scalar
+and $\omega(n)$, the coefficient
+\[
+ \frac1{(p-1)^2}\sum_{\substack{z,w\in\mathbb F_p^\times\\z\ne w}}
+ \omega^{-1}(z)\omega^{-3}(1-w/z)
+ J_p(z)\overline{L_p(w)}.
+\]
+The character factor is $\omega(z-w)$.  Extend the vectors by
+zero at zero.  Additive convolution with this character has
+counting $\ell^2$ norm $\sqrt p$ by the Gauss sum, while both
+vectors have norm $O(\sqrt p)$.  The coefficient is consequently
+$O(p^{-1/2})$.  The trivial character costs $O(1)$.
+Thus for fixed $B,E$ the dependence on unit $n$ is a sum
+of primitive characters $\eta$ of conductors $k'\mid d_0$,
+with subpower many terms and coefficient bounds
+\begin{equation}\label{ternary:quadratic}
+                  \lesssim \frac1{G\sqrt{k'}} .
+\end{equation}
+Indeed there is at most one nontrivial quadratic character at
+each prime, and the denominator characters evaluate to phases.
+
+For a fixed physical pair with $\Delta\ne0$ put
+$Y=|\Delta|/(UG)$, $W(y)=w(1/y)$ and $D_1=dABCE$.
+After the projection the remaining unit condition is
+$(n,D_1)=1$.  In particular no valuation restriction on the
+physical $\Delta$ is imposed again.  If $a_{G,\eta}$ denotes
+the coefficient just estimated, the whole contribution at this
+pair, apart from its original pair weights, is
+\[
+ U\sum_G\sum_\eta a_{G,\eta}
+       \sum_{(n,D_1)=1}\frac{\eta(n)}{\varphi(n)}W(n/Y).
+\]
+Here the signs and the denominator residues are already included
+in $a_{G,\eta}$.  For the inner sum we have
+\begin{align}
+ \sum_{(n,D_1)=1}\frac{\eta(n)}{\varphi(n)}W(n/Y)
+ &=
+ \mathbf1_{k'=1}\,\mathcal C(D_1)\int_0^\infty w(y)\,\frac{dy}{y}
+ +O_\varepsilon\left(\frac{x^\varepsilon\sqrt{k'}}{Y}\right).
+ \label{ternary:density}
+\end{align}
+To see this, write $\mathbf1_{(n,D_1)=1}n/\varphi(n)=\sum_{f\mid n}c_f$,
+where $c_f$ is multiplicative, supported on squarefree integers,
+with $c_p=-1$ on primes of $D_1$ and $c_p=1/(p-1)$ otherwise.
+Then $\mathcal C(D_1)=\sum_f c_f/f$.  For every fixed $\sigma>0$,
+$\sum_f|c_f|f^{-\sigma}\lesssim1$, by the convergent product
+off $D_1$ and the divisor bound on $D_1$.  Taking $\sigma$
+arbitrarily small shows that $\sum_{f\le x^C}|c_f|\lesssim1$
+for any fixed $C$, and $\sum_{f>Y}|c_f|/f\lesssim1/Y$ for
+polynomial $Y$, also for $Y<1$.
+For $k'>1$ the sum of $\eta$ on an interval is
+$O(\sqrt{k'}\log(2k'))$ by its additive Gauss expansion and
+the harmonic sum over nonzero frequencies.  For $k'=1$ count
+integers by length with error $O(1)$.  Partial summation at
+$n=fm$ against $W(fm/Y)/m$, including the factor $1/f$,
+gives error $\lesssim\sqrt{k'}/Y$ for each $f$ in range.
+Extending just the integral contribution using the tail bound
+proves \eqref{ternary:density}.
+
+By \eqref{ternary:quadratic} the error including $U$ is
+$\lesssim U^2/|\Delta|$ per $G$ and pair.  The total is
+$\lesssim U^2 P$, since $AE$ and $CB$ are positive integers
+$\ll P$ of divisor-bounded multiplicity, and at each fixed $AE$
+the reciprocal differences sum harmonically.  This argument
+allows all $G$ supported on $d$ up to a sufficiently large fixed
+power of $x$, even where the actual sum is empty.  The omitted
+tail of the means is negligible by the bound $1/G$ up to
+subpowers and the estimate for $\sum_G G^{-1/2}$ above.
+
+\smallskip
+\noindent\emph{Restoration of the local diagonal.}
+It remains to sum the means.  The density $\mathcal C(D_1)$
+and the real integral are independent of $G$.  The constant
+coefficient on $n$ is the average of the finite kernel over
+independent unit ratios $r,s$ and unit $n$, with $B,E$ fixed.
+At $p\nmid G$, $p\mid d$, fix $t_0=s/r\ne1$.  In
+\eqref{ternary:args} the first argument is uniform as $r,n$
+vary, since $n^3 r^{-2}$ is uniform, and the second is $t_0$
+times the first.  Thus the local measure gives each ordered
+pair of \emph{distinct} units its original mass $(p-1)^{-2}$.
+At $p^i\Vert G$ with $i\ge1$, the two arguments coincide and
+are uniformly distributed on the diagonal with total mass
+$p^{-i}$.  This follows also from $s=r(1-p^i z)$ above.
+Both measures are independent of the local unit in
+\eqref{ternary:args}, even though that unit involves the other
+prime powers of $G$.  Summing $i\ge1$ gives $1/(p-1)$, exactly
+the missing diagonal mass.  This includes $p=2$, where the
+distinct-pair measure is empty.  Multiplying the restored
+measures and combining the four signed terms gives
+\[
+       \left|\mathbb E_{z\bmod d}^{*}K_d^\circ(z)\right|^2=0.
+\]
+This cancellation occurs after summation over valuations.  It
+does not remove the original determinant diagonal, which was
+already bounded separately.
+
+Together these arguments prove \eqref{ternary:bound} and
+\eqref{ternary:averaged} for the centred kernel. For the scalar mean of
+$K_d$, the polynomial factors into an $\ell$ sum and an $m$
+sum with separate fixed masks.  Inside the absolute value
+conjugate the entire $m$ sum.  The product now has character
+$\chi$ on $\ell m$, length $O(N)$ and squared coefficient mass
+$\lesssim N$ by divisor counting.  The fixed-time sieve proved
+above, with $c_1=1$, gives $\lesssim N(U^2+N)$. Since
+$D/\mathcal S(D,M)^{1/4}\ge1$ and the scalar mean has subpower
+size, this proves the remaining assertion of
+Lemma~\ref{ternary:sieve}.
+
+\subsection{From the transformed sum to the progression estimate}
+\label{ternary:return}
+We now prove Proposition~\ref{ternary:prop}.  Return to its
+notation.  If $(m,q)>1$ both progression counts vanish.  For
+unit $m$ apply Poisson summation in the three smooth coordinates.
+Before subtraction of the mean, the complete factor is
+\[
+ S_q((h_1,h_2,h_3);a_q/m)=
+ \sum_{\substack{z_1,z_2,z_3\bmod q\\z_1z_2z_3=a_q/m}}
+ e_q(h_1 z_1+h_2 z_2+h_3 z_3).
+\]
+The required complete factor is its difference from its average
+as $a_q$ varies over all units.  This is precisely the coprime
+mean, since each triple of units determines one such $a_q$.
+The Fourier weight is
+\[
+ \frac{N_1N_2N_3}{q^3}\prod_{i=1}^3\widehat W_i(h_iN_i/q).
+\]
+A globally zero coordinate $h_i=0$ makes the complete factor
+independent of the class by solving for $z_i$, so its difference
+vanishes.
+
+Normalize the complete sums by dividing by $q$.  At each $p\mid q$
+the additive frequencies are $h_i/(q/p)$ modulo $p$.
+If they are all units, rescaling the three $z_i$ gives the
+normalized local sum
+$K_p((a_q/m)h_1h_2h_3/(q/p)^3)$.  If exactly $j\ge1$ frequencies
+vanish modulo $p$, solve for one of their coordinates.  The
+other zero frequencies contribute $p-1$ each and the nonzero
+ones $-1$ each.  The normalized sum is then
+\begin{equation}\label{ternary:bad}
+             (-1)^{3-j}(p-1)^{j-1}/p ,
+\end{equation}
+independent of $a_q$.  These local formulas multiply because
+$q$ is squarefree.
+
+Put $H_0=Q^3 M/x$.  The outside factor after normalization is
+$\asymp Q/H_0$, up to a bounded weight in $q$.  Thus it suffices
+to save a fixed power against $M Q^2$ for the sum with normalized
+complete factors, since $(Q/H_0) M Q^2=x$.
+One can insert arbitrary phases on $q$ to take the absolute
+values in the proposition.  The fixed divisor powers cost
+$x^{o(1)}$.  Partition the nonzero frequencies by sign and smooth dyadic
+boxes. Keep whole boxes meeting $0<|h_i|\le x^\varepsilon Q/N_i$
+in each variable. This enlarges the cutoffs by at most fixed
+factors, and rapid decay makes the discarded boxes negligible.  On a box $|h_i|\asymp H_i$ use Fourier inversion
+in $y=q/Q$ separately for each factor
+$\widehat W_i(\pm t H_iN_i/(Qy))$, with $t=|h_i|/H_i$.
+Insert compact smooth cutoffs on the rescaled $t,y$ intervals.
+Every mixed derivative of fixed orders costs fixed log powers,
+since each derivative of $\widehat W_i$ decays faster than any
+power of its argument with such costs.  At Fourier frequency
+$v_i$ in $y$, two integrations by parts thus give a smooth
+weight in $t$ whose rescaled derivatives cost fixed log powers
+times $(1+v_i^2)^{-1}$.  Take these integrable factors outside
+the sums.  The remaining weights in $t$ are uniform and independent
+of $q$, and $e(v_i q/Q)$ goes into the modulus weight.
+
+Let $b_i$ be the full part of $|h_i|$ supported on primes of
+$q$, and in this subsection put
+\[
+ P=b_1b_2b_3,\qquad b=\operatorname{rad}(P),\qquad
+ A=\prod_{i=1}^3\operatorname{rad}(b_i),\qquad
+ \ell=\prod_{i=1}^3(|h_i|/b_i).
+\]
+Fix $b_1,b_2,b_3$.  Require $(m\ell,q)=1$ and $b\mid q$.
+These conditions recover the full supported parts, even for
+large prime powers in the frequencies.  By \eqref{ternary:bad}
+the factors at $b$ cost at most $A/b^2$, and at $q/b$ the
+argument in the $K_{q/b}$ convention is
+$\pm a_q P\ell/(b^3m)$.  Write
+\[
+ b_d=(b,d_*),\qquad b_u=b/b_d,\qquad d=d_*/b_d,\qquad
+ q=b d v u .
+\]
+Here $v,u$ are determined by the following character expansion
+at the primes of $q/(bd)$.  For each such prime, on the unit
+group,
+\[
+ \sum_{z\bmod p}^{*} K_p(z)\chi(z)
+       =\frac1p\left(\sum_{y\bmod p}^{*}\chi(y)e_p(y)\right)^3
+\]
+by opening the product constraint.  Thus the normalized
+character coefficients have moduli $1/[p(p-1)]$ for the trivial
+character and $\sqrt p/(p-1)$ otherwise.  Let $v$ be the
+product of the primes with trivial character and $u$ the
+product of the others.  The cost at $v$ is $\lesssim v^{-2}$.
+On $u$ the characters are exactly the primitive characters,
+since $u$ is squarefree, and the coefficient modulus is
+$\sqrt u/\varphi(u)$.  The additional unit factors coming
+from the class, the sign and the Chinese remainder theorem
+enter only as phases outside the character polynomial.
+
+If $u>1$, averaging over $a_q$ kills the term at a nontrivial
+character, so the kernel left on $d$ is $K_d$.  If $u=1$,
+subtraction of the full unit average leaves $K_d^\circ$.
+At $p\mid d$ the argument in the $K_d$ convention is
+$\lambda\ell/(m u^3)$, where
+\[
+                \lambda=\pm a_q P/(bv)^3\pmod d.
+\]
+For given $d,v,b_i$ and signs, $\lambda$ is fixed because
+coherence fixes $a_q\bmod d$ as $u$ varies.  The restrictions
+at $bv$ are fixed coprimality masks.  The $d$-unit conditions
+are explicit, and those at $u$ are enforced by the primitive
+character.  Thus neither the coefficients nor the smooth
+supports used in Lemma~\ref{ternary:sieve} depend on $u$.
+
+Set
+\[
+ D'=D/b_d,\qquad U'=Q/(D b_u v),\qquad
+ N'=x^{O(\varepsilon)}H_0 M/P.
+\]
+Then $d\asymp D'$, $u\asymp U'$ and $N'$ bounds the product of
+the four new lengths.  On nonempty boxes scales within fixed
+factors of one may be replaced by one.  At each fixed $d$ apply
+Cauchy's inequality over $u>1$ and the primitive characters.
+The squared coefficient cost is
+$\lesssim\sum_{u\asymp U'}u/\varphi(u)\lesssim U'$.
+We may discard the selection of $d_*$ and other restrictions
+on $u$ in the resulting sum of squares, retaining $(u,d)=1$.
+Lemma~\ref{ternary:sieve} and the sum over $d$ now give, for
+fixed removals,
+\begin{equation}\label{ternary:three}
+ \lesssim\frac{A}{b^2 v^2}
+ \left[D'(U')^{3/2}\sqrt{N'}
+       +(D')^{3/2}\sqrt{U'}\,N'+(D')^3 M N'\right].
+\end{equation}
+For $u=1$ we have $U'\asymp1$ and the trivial inner bound
+$\lesssim N'$ fits the second term.  This includes $d=1$.
+
+For comparison put $U=Q/D$, $N=H_0M$.  Relative to the three
+expressions in brackets with $D,U,N$ in place of $D',U',N'$,
+the factors in \eqref{ternary:three}, including its prefactor,
+are bounded, up to $x^{O(\varepsilon)}$, by
+\[
+ \frac1{v^2}\left(
+ \frac{A}{b^2\sqrt P\, b_d b_u^{3/2}},\
+ \frac{A}{b^2P b_d^{3/2}b_u^{1/2}},\
+ \frac{A}{b^2P b_d^3}\right)
+ \le \frac1{v^2}\left(b^{-3/2},b^{-5/2},b^{-2}\right)
+\]
+componentwise, using $A\le P$, $A\le b^3$.  For fixed $b$
+there are subpower many choices of the $b_i$ by the same
+Euler product argument as for $G$, and $b_d\mid b$.  The
+sums over $b,v$ converge with these bounds.  Finally, dividing
+the three unprimed expressions by $M Q^2$ gives respectively
+the exponents
+\[
+ \frac{2t-1-\delta}{2},\qquad
+ \delta+\tfrac32t+\mu-1,\qquad 3\delta+t+2\mu-1.
+\]
+All are negative with fixed slack in \eqref{ternary:conditions}.
+
+For the averaged estimate take $H'$ to be the actual product of
+the three reduced smooth scales, and $N'=H'M$ in this paragraph,
+so $H'\ll x^{3\varepsilon}H_0/P$. The separation in $q/Q$
+made the three smooth weights common to all $d$ at fixed
+$b_i,b_d,v$ and fixed Fourier frequencies. Thus we may apply
+Cauchy's inequality over $d$ as well, and use
+\eqref{ternary:averaged}. The resulting bound is
+\begin{equation}\label{ternary:returnavg}
+ \begin{aligned}
+ \lesssim\frac{A}{b^2v^2}\bigg[&
+ D'(U')^{3/2}\sqrt{N'}+
+ (D')^{7/4}U'\sqrt{MN'}\\
+ &+\frac{(D')^{3/2}\sqrt{U'}\,N'}{\mathcal S(D',M)^{1/8}}
+       \left(1+\left(\frac{U'M}{H'}\right)^{1/4}\right)\bigg].
+ \end{aligned}
+\end{equation}
+Indeed the sum of the squared outside coefficients costs
+$\lesssim D'U'$ before the common factor from $b,v$, and the
+sum of the inner squares is bounded by $D'$ times the right
+side of \eqref{ternary:averaged} at the reduced scales. At
+$u=1$ the cost $D'N'$ inside the bracket fits the last line
+since $\mathcal S(D',M)\le D'$ for $D'\ge1$.
+
+All four terms are increasing in $H'$, including the mixed term
+with net exponent $3/4$. Substitute the upper bound and use
+$\mathcal S(D',M)\gg\mathcal S(D,M)/b_d$. Relative to the
+unreduced expressions at $D,U,H_0,N$, the four factors including
+the prefactor in \eqref{ternary:returnavg} are bounded up to
+$x^{O(\varepsilon)}$ by
+\[
+ \frac1{v^2}\bigl(b^{-3/2},\,b^{-3/2},\,b^{-5/2},\,b^{-2}\bigr)
+\]
+in order of appearance. Indeed the first was checked above,
+and for the other three the bounds before simplifying, with
+$v^{-2}$ removed, are
+\[
+ \frac{A}{b^2\sqrt P\, b_d^{7/4} b_u},\qquad
+ \frac{A}{b^2 P b_d^{11/8} b_u^{1/2}},\qquad
+ \frac{A}{b^2 P^{3/4} b_d^{11/8} b_u^{3/4}} .
+\]
+Use $A\le\min(P,b^3)$ again. This permits the same summation
+over removals. At full scales $UM/H_0=x/(D Q^2)$ saves a
+power by $t>1/2$ and $\delta>2t-1$. The three remaining terms
+after division by $M Q^2$ have exponents
+\[
+ \frac{2t-1-\delta}{2},\qquad
+ \frac{3\delta}{4}+\frac{t+\mu-1}{2},\qquad
+ \delta+\frac32t+\mu-1-\frac{s}{8}.
+\]
+These are negative under \eqref{ternary:alternative}.
+For either test fix the power margins first, take the losses
+in the large sieve and dyadic truncations sufficiently small,
+and choose the auxiliary Fourier cutoff as in
+\S\ref{ternary:dual}. This proves Proposition~\ref{ternary:prop}.
+
+\subsection{Divisors on the required rows}
+\label{ternary:rows}
+We check the two tests in units of $10^{-6}$. In the notation
+of \S\ref{spec:rows} let $t_0$ be the nominal level,
+$t_+=t_0+2$ the upper end of its band and $\mu_+$ the stated
+cap on the residual exponent. Use the target
+\[
+                    y=2t_0-10^6+10 .
+\]
+The core in \S\ref{arithmetic:section} has exponent at least
+$525858-379800=146058$ up to negligible losses. This exceeds
+every target here. Lemma~\ref{arithmetic:split} gives a divisor
+with exponent in $[y-2,y]$.
+Indeed the first exponent after return is at most
+$(2(t_0+2)-10^6-(y-2))/2=-2$ in our units, counting both the
+band and the width loss. Reserving one unit for the combined
+auxiliary power losses and dyadic errors leaves a strict saving. For the direct test the two other margins are at least
+\[
+ b_2=10^6-y-\tfrac32t_+-\mu_+,\qquad
+ b_3=10^6-3y-t_+-2\mu_+ .
+\]
+The following table gives the endpoint checks for the $77$
+direct rows. On $\mathrm S_1$ through $\mathrm S_{73}$ both
+$t_0$ and $\mu_+$ increase, so we show the last.
+\[
+\begin{array}{c|r r r|r r}
+ &t_+&\mu_+&y&b_2&b_3\\ \hline
+ \mathrm P&525860&199997/2&51726&118971/2&118965\\
+ \mathrm S_{73}&531824&276113/2&63654&1107/2&1101\\
+ \mathrm C_1&532890&130000&65786&4879&9752\\
+ \mathrm C_2&534042&130000&68090&847&1688\\
+ \mathrm C_3&535194&120000&70394&6815&13624
+\end{array}
+\]
+The P cap includes the expansion of the prime slot.
+The last two C rows do not require T.
+
+Already on $\mathrm S_{74}$ we have $b_2=-535/2$ and
+$b_3=-541$. For $\mathrm S_{74}$ through $\mathrm S_{81}$
+use \eqref{ternary:alternative}. Both new upper constraints
+are worst at $t_+,\mu_+,y$. Indeed the slope of $s$ in $\delta$
+is at most one and in $\mu$ at most $2/3$, even when the
+minimum changes branch. At these endpoints $2\mu_+\ge4y$ on
+all eight rows, so $s=y$. The two margins are at least
+\[
+ 10^6-\tfrac78 y-\tfrac32t_+-\mu_+,\qquad
+ \frac{2\cdot10^6-3y-2t_+-2\mu_+}{4}.
+\]
+Both decrease with the row index. At $\mathrm S_{81}$ we have
+$(t_+,\mu_+,y)=(532483,284693/2,64972)$, giving respectively
+$4157/2$ and $455425/4$. Dyadic sorting of the selected divisors
+costs only logarithms, and fixed changes in scales give $o(1)$
+changes of exponent. The strict margins thus give a common
+power saving for all $85$ uses of T.

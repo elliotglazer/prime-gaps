@@ -1,0 +1,629 @@
+\section{Bilinear discrepancy for the terminal moduli}\label{bilinear}
+
+A subset of factors of total exponent in $[a,1-a]$ supplies the
+two lengths for estimate B. We use this both in the full label law
+and when the short factors of \eqref{signed:rough} bring a product
+into that interval. The first dispersion leaves a short translation
+of the shorter sequence. A second square removes both copies of that
+sequence. The difference of the two resulting frequencies will play
+the role of $y$ in Lemma~\ref{local:incidence}. It matters that the
+coefficients of a given frequency can be collected before applying
+that lemma.
+
+\subsection{Small moduli and a weak character condition}
+Let $\alpha_m,\beta_n$ be supported on $m\asymp M$, $n\asymp N$
+with $MN\asymp x$, $\min(M,N)\ge x^{b_*}$ for fixed $b_*>0$.
+Assume a bound $\tau(k)^C(\log x)^C$ on each sequence at $k$, up to
+a fixed constant, where $\tau$ is the divisor function. Write
+$\mathcal L=\log x$. We require that, for every $A,D>0$ and every
+primitive nonprincipal character $\chi$ of conductor $d\le\mathcal L^D$,
+\begin{equation}\label{bilinear:sw}
+ \left|\sum_{(n,v)=1}\beta_n\chi(n)\right|
+    \ll_{A,D} N\tau(v)^{C_1}\mathcal L^{-A}
+ \qquad(1\le v\le x^{O(1)}),
+\end{equation}
+where $C_1$ is independent of $A,D$. As usual the constant may
+depend on the fixed polynomial bound. We write
+$\Delta_q(\alpha*\beta)$ for the sum in a chosen unit class minus
+the sum on units divided by $\varphi(q)$.
+
+\begin{lemma}[Multiplicative large sieve]\label{bilinear:sieve}
+For $a_n$ supported on an interval of $L$ consecutive integers,
+\[
+ \sum_{d\le H}\frac d{\varphi(d)}
+ \sum_{\chi\bmod d}^{*}\left|\sum_n a_n\chi(n)\right|^2
+ \ll (H^2+L)\sum_n|a_n|^2 ,
+\]
+where the star restricts to primitive characters.
+\end{lemma}
+\begin{proof}
+Put $P(t)=\sum a_ne(nt)$. For primitive $\chi$,
+$\sum_{u\bmod d}\overline{\chi(u)}e_d(un)=\chi(n)G$ with
+$|G|=\sqrt d$. Indeed substitution proves the identity on units.
+If $p\mid(n,d)$, multiply $u$ by a unit congruent to one modulo
+$d/p$ on which $\chi$ is nontrivial, available by primitivity.
+This gives zero, and Parseval supplies $|G|$. Thus extending the
+character sum after this transformation to all characters and using
+orthogonality gives the upper bound
+$\sum_{d\le H}\sum_{u\bmod d}^{\times}|P(u/d)|^2$.
+The points are separated on the circle by at least $H^{-2}$.
+Take disjoint intervals of that length centred on them. On each,
+$|P|^2$ at the centre is bounded by its mean plus the integral of
+$|(|P|^2)'|$. Shift the frequencies into $[0,L)$ by a modulation,
+which preserves $|P|$. Summing the bounds and applying Cauchy and
+Parseval gives $(H^2+4\pi L)\sum|a_n|^2$.
+\end{proof}
+
+\begin{proposition}\label{bilinear:below}
+Under \eqref{bilinear:sw}, for fixed $c>0$, $K\ge0$ and all $A>0$,
+\[
+ \sum_{\substack{q\le x^{1/2-c}\\q\ {\rm squarefree}}}
+ \tau(q)^K |\Delta_q(\alpha*\beta)|\ll_A x\mathcal L^{-A}
+\]
+uniformly in arbitrary unit classes. This remains true upon imposing
+coprimality to the same $j\le x^{O(1)}$ on both variables, provided
+every $p\mid j$ exceeds $Z_0=\exp(\mathcal L^{1/3})$.
+\end{proposition}
+\begin{proof}
+The extra restriction on $\beta$ changes its character sum by at most
+$O(N\mathcal L^{O(1)}\sum_{p\mid j}1/p)$ by writing $n=pu$ and
+using $\tau(pu)\le2\tau(u)$. The prime sum is $O(\mathcal L/Z_0)$.
+This gives \eqref{bilinear:sw} uniformly, without a divisor loss in $j$.
+We use the ordinary estimates
+$\sum_{n\le L}\tau(n)^B\ll L\log^{O_B(1)}(2L)$ and their harmonic
+versions. For instance $\tau(n)^B$ is bounded for integer $B\ge0$
+by the $2^B$-fold divisor function, by comparing successive prime
+powers, and summing the convolution suffices.
+
+We can take $K=0$. Indeed Cauchy with weights $|\Delta_q|$ restores
+$\tau(q)^K$ using the progression bound
+$|\Delta_q|\ll (x/q)\mathcal L^{O(1)}$ from the arithmetic reduction
+and the harmonic divisor sums. The convolution is itself bounded by
+fixed divisor and log powers. The principal character cancels.
+For $q=vd$ with $d$ the primitive conductor, each remaining product
+of character sums is taken with the two unit restrictions at $v$
+and has multiplier of modulus $1/\varphi(vd)$.
+For $d\le\mathcal L^D$ use \eqref{bilinear:sw} and the absolute
+mass of $\alpha$. Summing at most $\varphi(d)$ terms for each $d$
+and using $\sum_{v\le x}\tau(v)^{C_1}/\varphi(v)\ll\mathcal L^{O(1)}$
+costs only fixed log powers for fixed $D$.
+
+For larger $d\asymp H$, fix $v$. Cauchy and
+Lemma~\ref{bilinear:sieve} give a bound, divided by $x$, of
+\[
+ \ll \frac{\mathcal L^{O(1)}}{vHx}
+       \sqrt{(H^2+M)M(H^2+N)N}
+ \ll \frac{\mathcal L^{O(1)}}v
+       \left(\frac1H+\frac1{\sqrt N}+\frac1{\sqrt M}
+                         +\frac H{\sqrt x}\right).
+\]
+Here $d,v$ are coprime and $q/\varphi(q)\ll\mathcal L^{O(1)}$.
+Sum over $v$ and dyadic $H\ll x^{1/2-c}$. First choose $D$
+large enough for this range, then the accuracy in \eqref{bilinear:sw}
+for the small conductors.
+\end{proof}
+
+\subsection{The character condition for convolution factors}
+Suppose $\beta$ is a convolution of a bounded number of factors on
+fixed-factor intervals whose scales multiply to $\asymp N$, with
+absolute masses at most their lengths times fixed log powers. It
+suffices that one factor of length $L\ge x^{b}$, $b>0$ fixed, be
+a weight of supremum and total variation $\ll\mathcal L^{O(1)}$
+or such a weight times $\mu$. Sharp interval truncations are allowed.
+Indeed both $\chi$ and the unit restriction are completely
+multiplicative, so we sum on that factor first. Without $\mu$,
+invert the unit restriction over divisors of $v$, use cancellation
+over full periods of $\chi$, and apply partial summation. The bound
+is $\ll\tau(v)d\mathcal L^{O(1)}$.
+
+For the $\mu$ factor use \cite[(1.1) and Appendix~A,
+Proposition~A.1]{GT}. At every $U\ge2$ put $J=\lfloor U\rfloor$.
+In the Gauss expansion of $\chi$ in Lemma~\ref{bilinear:sieve},
+each frequency $u/d$ is covered by the uniform additive estimate
+(1.1) on $[J]$. Thus the sum up to $U$ for this primitive character
+is bounded by
+\[
+ \frac{\varphi(d)}{\sqrt d}
+    \max_{u\bmod d}\left|\sum_{k\le J}\mu(k)e_d(uk)\right|
+       \ll_B \sqrt d\,J(\log J)^{-B}.
+\]
+The same bound follows by multiplying the published mean in
+Proposition~A.1 by $J$, taking the character there to be
+$\overline{\chi}$ since the formula conjugates its value. The
+constant may be ineffective. Fix
+$D$ first and choose $B$ large enough to absorb the loss of
+$D/2$ logarithmic powers at polynomial scales.
+To obtain uniformity in $v$ use
+$\mu\,1_{(\cdot,v)=1}=\mu*1_{\{e:\,p\mid e\Rightarrow p\mid v\}}$,
+as is seen at prime powers. For $e\le\sqrt L$ partial summation
+at scale $L/e\gg x^{b/2}$ gives arbitrary log saving after absorbing
+$d^{1/2}$ and the variation. The harmonic sum over supported $e$
+is $v/\varphi(v)$. For $e>\sqrt L$ use the absolute bound
+$\ll (L/e)\mathcal L^{O(1)}$ and
+\[
+ \sum_{\substack{e>\sqrt L\\p\mid e\Rightarrow p\mid v}}\frac1e
+ \le L^{-1/4}\prod_{p\mid v}(1-p^{-1/2})^{-1}
+ \le L^{-1/4}\tau(v)^2.
+\]
+This proves \eqref{bilinear:sw}, also for the separated smooth
+twists of polylogarithmic variation used on marked factors.
+
+\subsection{Statement and choice of divisors}
+\begin{proposition}[Estimate B]\label{bilinear:terminal}
+Take any row of the level table and all its squarefree terminal
+moduli with the reserve and core described in the arithmetic
+reduction. For coherent unit classes, the conclusion of
+Proposition~\ref{bilinear:below} holds with this family replacing
+the range $q\le x^{1/2-c}$, provided the shorter length
+$N=x^\gamma$ has $a\le\gamma\le1/2$ and satisfies
+\eqref{bilinear:sw}. Fixed factors in the scales are harmless.
+\end{proposition}
+
+\begin{proof}
+Write $T$ for the lower endpoint of the row in
+\S\ref{spec:rows} and $t$ for the exponent of the modulus scale in
+its terminal interval. We first use ordinary exponents, so that
+$T\le t\le T+.000002$. Let $\delta=.000002$ and choose
+$\varepsilon>0$ sufficiently small after fixing the numerical
+margins below. All choices of divisors in the initial split are
+those of Lemma~\ref{arithmetic:allocation} and
+\eqref{bilinear:split}. In particular we have
+\[
+ q=rj,\qquad r\asymp R=x^{\gamma-\sigma},\qquad
+ j\asymp J,\qquad RJ\asymp x^t,\qquad
+ 10\varepsilon\le\sigma\le\delta+O(\varepsilon).
+\]
+The factor $j$ has no prime at most $Z_0$. At fixed scales $R,J$
+we take just one $d\mid r$ for each $r$ and group by its scale
+$\Delta$. Thus
+\[
+ H=x^\varepsilon RJ^2/M,\qquad
+ x^{-\delta-o(1)}\Delta_0\le\Delta\ll\Delta_0,\qquad
+ \Delta_0=x^{-20\varepsilon}N/H^2 .
+\]
+The first square gives $O(N/R)$ translations. Keeping $R$ a little
+below $N$ makes their diagonal negligible and allows the use of
+Proposition~\ref{bilinear:below} on the common factor. After
+completion the frequencies have length $H$. In the second square
+their differences have at most $O(H^2)$ possible values. This
+explains the upper bound on $\Delta$ in view of the support
+condition of Lemma~\ref{local:incidence}. Its lower bound limits
+the size of the complementary modulus in that lemma.
+\subsection*{First dispersion and the cost of overlaps}
+For the prescribed residue system $A$ write
+$I_b=1_{mn\equiv A\bmod b}$ and $U_b=1_{(mn,b)=1}/\varphi(b)$.
+Since $(r,j)=1$,
+\[
+ I_{rj}-U_{rj}=I_r(I_j-U_j)+U_j(I_r-U_r).
+\]
+The second term gives $1/\varphi(j)$ times a discrepancy modulo $r$
+with both sequences restricted to units at $j$. Sum first over $r$
+for fixed $j$ using Proposition~\ref{bilinear:below}, valid since
+$R\le x^{1/2-10\varepsilon}$, and then use the harmonic divisor
+sum over $j$. For the first difference represent the $j$ mean by
+one independent uniform unit $z_p$ at each prime, fixed across all
+moduli and independent of any previous choices. Indeed
+$\mathbb E\,1_{mn\equiv z\bmod j}=1_{(mn,j)=1}/\varphi(j)$.
+Fix a realization before squaring. Use coefficients $c_{rj}$ bounded by $\tau(rj)^K$
+to incorporate all selections and complex signs. Cauchy in $r,m$
+with a fixed nonnegative smooth majorant $\Psi(m/M)$ of the box
+costs $\ll RM\mathcal L^{O(1)}$ in squared units. It remains to
+save arbitrary log powers against $xN/R$ in
+\begin{equation}\label{bilinear:first}
+ \sum_{r,m}\Psi(m/M)
+ \left|\sum_{j,n}c_{rj}\beta_n 1_{mn\equiv A\bmod r}
+       (1_{mn\equiv A\bmod j}-1_{mn\equiv z\bmod j})\right|^2 .
+\end{equation}
+
+Write $n'=n+\ell r$ in the square. We first bound all terms with
+$\ell=0$ or $(j_1,j_2)>1$ by
+\begin{equation}\label{bilinear:overlap}
+ \ll x\mathcal L^{O(1)}(1+N/(RZ_0)).
+\end{equation}
+Write $u\sim j$ if at each $p\mid j$ the number $u$ hits $A_p$ or
+$z_p$. Let $F_r(u)=\sum_{j\asymp J}\tau(rj)^{C_2}1_{u\sim j}$
+over eligible $j$, and $F_{r,p}$ the restriction to $p\mid j$,
+where $C_2$ dominates all fixed divisor exponents here. The diagonal
+costs at most a log power times
+\begin{equation}\label{bilinear:count}
+ \sum_{r,m,n}1_{mn\equiv A\bmod r}\tau(n)^{2C_2} F_r(mn)^2
+\end{equation}
+on the enlarged fixed-factor boxes. For overlaps specify a common
+prime $p>Z_0$. Bound the two factors by
+$\tau(n)^{C_2}F_{r,p}(mn)$ and the primed version up to log powers.
+Use twice the product bounded by the sum of squares, retaining the
+support conditions on both. For the first square, the primed
+condition at $p$ restricts $\ell$ to at most two residues since
+$p\nmid mr$. This gives $O(1+N/(RZ_0))$ choices, and conversely
+for the second square. Finally
+$\sum_p F_{r,p}(u)^2\le F_r(u)\sum_p F_{r,p}(u)
+ \ll\mathcal L F_r(u)^2$ by counting prime divisors of $j$.
+
+Group \eqref{bilinear:count} by $u=mn$. The multiplicity with the
+weight is at most $\tau(u)^{2C_2+1}$. Apply the short-divisor bound
+of the arithmetic reduction to dominate this by a constant times
+$\sum_{a\mid u,\ a\le x^{.2}}\tau(a)^{C_3}$. Expand $F_r^2$ and
+put $L=r[j,j']$, with brackets denoting least common multiple.
+There are at most $2^{\omega(L)}$ unit classes and
+\[
+ L\ll RJ^2\le x^{.69},
+ \qquad 2(.541222)-.399999+.000008<.69.
+\]
+Only $(a,L)=1$ contributes, and $aL\le x^{.89}$, so the count is
+$\ll 2^{\omega(L)}x/(aL)$. Each prime of $L$ is in $r$, in just
+one of $j,j'$, or in both of the latter. Hence at most
+$4^{\omega(L)}$ triples occur, and their weights are bounded by
+a fixed divisor power of $L$. Harmonic summation proves
+\eqref{bilinear:overlap}, which suffices since $N/R\ge x^{10\varepsilon}$.
+
+\subsection*{Completion and the second square}
+Now $\ell\ne0$, $(j_1,j_2)=1$. For each of the four choices
+$A_1,A_2\in\{A,z\}$ the residue of $m$ modulo $rj_1j_2$ is
+\[
+ A/n\bmod r,\qquad A_1/n\bmod j_1,\qquad
+ A_2/(n+\ell r)\bmod j_2 .
+\]
+The unit requirements coincide for all four. In \eqref{local:poisson}
+the zero term cancels, and we may keep $0<|h|\le H$ with an error
+smaller than any fixed inverse power of $x$ by rapid decay. Extract
+$M/(RJ^2)$, leaving the weight
+\[
+ W(r,j_1j_2,h)=\frac{RJ^2}{rj_1j_2}
+           \widehat\Psi\left(\frac{hM}{rj_1j_2}\right).
+\]
+For each $\ell,A_1,A_2$ it suffices to save a power against $RJ^2N$
+in the resulting sum over $r,j_1,j_2,n,h$, since
+$(N/R)(M/(RJ^2))RJ^2N\asymp xN/R$.
+
+Colour primes independently red or blue with equal probability.
+Require $j_1$ red and $j_2$ blue and multiply by $2^{\omega(j_1j_2)}$
+inside the expectation. This recovers each disjoint pair exactly.
+We can now afford subpower losses. Fix the colouring. In the second
+square equal lifted frequencies will cost $H/V$ relatively, while
+the complementary modulus for unequal frequencies grows with $V$
+at fixed overlap. We therefore keep $V$ just above $H$, subject
+to the available divisor width. Factor
+$j_1j_2=sv$ with $s\asymp S$, $v\asymp V$, $SV\asymp J^2$.
+By Lemma~\ref{arithmetic:allocation} we may take $v$ from the
+product of the two dense remainders, with
+\[
+ Hx^{5\varepsilon}\ll V\ll Hx^{\delta+5\varepsilon+o(1)} .
+\]
+In particular any extra prime assigned to a private factor is
+left in $s$. This choice precedes the second square.
+Fix one split per pair and sort dyadically. The colours recover the
+ordered pair from $sv$. Write $a_{rsv}$ for all coefficients except
+the two $\beta$ factors, the weight $W$, the phase and its unit
+masks. In particular the selection of the split lies in $a_{rsv}$.
+Cauchy in $r,s,n$ removes $\beta_n\overline{\beta_{n+\ell r}}$ at
+squared cost $\lesssim RSN$. With $\Phi$ a fixed smooth majorant
+of the $n$ box, we need a power saving against $RSNV^2$ in
+\[
+ \sum_{r,s,n}\Phi(n/N)
+ \left|\sum_{v,h}a_{rsv}W(r,sv,h)\,
+                    e_{rsv}(h\,u_{rsv}(n))\right|^2 ,
+\]
+where $u_{rsv}(n)$ is the displayed class of $m$ and the summand
+is zero if it is undefined.
+
+\subsection*{The lifted difference}
+For the two samples set
+\[
+ v_0=(v_1,v_2),\qquad y=(h_1v_2-h_2v_1)/v_0.
+\]
+The case $y=0$ costs $\lesssim H/V$ relatively. For each $h_1,v_2$
+there are only divisor-many factorizations of $h_1v_2=h_2v_1$.
+For $y\ne0$, write $r=dr_1$ as chosen above. Fix $r_1,s,v_1,v_2$
+and set
+\[
+ m_0=r_1s[v_1,v_2]\asymp RJ^2 V/(\Delta v_0).
+\]
+This is squarefree and coprime to $d$ on the support. The phase,
+including its domain, is exactly
+\begin{equation}\label{bilinear:lift}
+ F_d(Ay,m_0 n) F_{m_0}(A'y,d(n+Bd)).
+\end{equation}
+Indeed on lifting to $dm_0$ the two numerators acquire multipliers
+$v_2/v_0$ and $v_1/v_0$. At a prime missing from one sample its
+lifted numerator vanishes. At a common prime both fractions have
+the same prescription by coherence and the fixed colouring. Take
+$(A',B)=(A,0)$ on $r_1$, $(A_1,0)$ on the red primes of
+$s[v_1,v_2]$ and $(A_2,\ell r_1)$ on the blue ones. On $d$ the
+prescription is $A/n$. The Chinese remainder formula now gives
+\eqref{bilinear:lift}, with $A',B$ independent of $d$ and with
+unit conditions retained even where $y$ vanishes locally.
+
+It suffices to save a power against $\Delta Nv_0$ for the sum on
+$d,n,h_1,h_2$. Indeed $r_1\asymp R/\Delta$ and
+\[
+ \sum_{v_1,v_2\asymp V}v_0
+ \ll\sum_{e\ll V}e(V/e)^2\ll V^2\log(2V).
+\]
+Expand the product of the two weights $W$ in a Fourier series in
+$d/\Delta$, using a fixed smooth extension on a slightly larger
+positive box. All derivatives in that variable are bounded uniformly
+in $h_1,h_2$, since $t^i\widehat\Psi^{(i)}(t)$ is bounded for every
+$i$. Thus the mode bounds are summable uniformly. In each mode
+the coefficient of $d$ is separate, of subpower size, and the pair
+of frequencies has a bounded weight after extracting this summable
+majorant. On $|y|\asymp Y\ll HV/v_0$ collect these weights as $c_y$.
+We have
+\[
+ \#\operatorname{supp}c\ll H^2,\qquad |c_y|\ll v_0,\qquad
+ E_2\ll v_0 H^2.
+\]
+In a fibre the steps in $h_1,h_2$ are $v_1/v_0,v_2/v_0$,
+so the multiplicity is $O(1+Hv_0/V)=O(v_0)$. Sum absolute
+weights before using this maximum to bound $E_2$.
+
+\subsection*{The three costs of completion}
+We can now use Corollary~\ref{local:refined}. Its support condition
+holds since $\Delta H^2/N\ll x^{-20\varepsilon}$. We have
+\[
+ \frac{YN}{m_0\Delta}\ll\frac{HN}{RJ^2}
+      =x^\varepsilon N/M\ll x^\varepsilon,\qquad
+ J_*:=1+Y\Delta/N\ll 1+\frac{HV\Delta}{v_0 N}.
+\]
+In this application $J_*$ is the quantity denoted by $J$ in
+\eqref{local:refinedI}. Use $q=m_0/g$ for each $g\mid m_0$,
+reusing the letter $q$ locally. Divide the relative bound in
+\eqref{local:refinedI} by $v_0^2$ to normalize by the square of
+$\Delta N v_0$. Up to a factor $x^{\varepsilon+o(1)}$ and the
+arbitrarily small powers allowed in $\lesssim$, the three costs
+are bounded by the maxima over $g$ of
+\begin{equation}\label{bilinear:cost}
+ \frac{\Delta H^2}{N},\qquad
+ \frac{\sqrt q\,H^2 J_*}{Nv_0},\qquad
+ \frac{q^{3/2}H^2 J_*}{N\Delta v_0}\,S(q).
+\end{equation}
+The first has a power saving with the indicated loss. In the last,
+the two periods of \eqref{local:factor} will be chosen separately
+for each $g$. Replacing $q$ by its upper bound $m_0$ too early
+would lose the compensation for primes removed from the periods.
+
+For the remaining power checks, measure exponents in millionths.
+Write $[W]=10^6\log_x W$ for a scale $W$ and rescale
+$T,t,a,\gamma,\sigma$ accordingly. We suppress additive
+$O(10^6\varepsilon)+o(1)$ errors in these units. Thus the
+intervals below refer to limiting exponents. One may project the
+actual $\sigma,c,\beta$ onto their displayed intervals and use
+these projected values in $E$ and the test $E<-1$. The changes
+are of the suppressed size by \eqref{bilinear:split} and the
+bounds on $v$ in Lemma~\ref{arithmetic:allocation}. The affine
+expressions and maxima have bounded slopes, and all ceilings
+below involve only the fixed row data. Define
+\[
+ \begin{aligned}
+ z&=t-525000, & y_\gamma&=\gamma-400000, &
+ h&=50000+2z+\sigma,\\
+ c&=\gamma-2h-[\Delta], & \beta&=[V]-h, &
+ \xi&=[v_0],\qquad G=[g].
+ \end{aligned}
+\]
+Here $y_\gamma$ is an exponent, distinct from the frequency $y$ in
+\eqref{bilinear:lift}. Then $[H]=h$, $0\le\sigma,c,\beta\le2$
+and $\xi,G\ge0$. Set $U_*=q/\Delta$ and $Z_*=YN/(g\Delta)$
+as in Corollary~\ref{local:refined}. Substitution of $m_0$ and
+$Y\ll HV/v_0$ gives
+\begin{equation}\label{bilinear:scales}
+ \begin{aligned}
+ [q]&=400000+8z-2y_\gamma+4\sigma+c+\beta-\xi-G,\\
+ [Z_*]&\le 200000+8z+4\sigma+c+\beta-\xi-G,\\
+ [J_*]&\le\max(0,\beta-\xi-c).
+ \end{aligned}
+\end{equation}
+With $d_0=4z-y_\gamma=4t-1700000-\gamma$, the middle exponent in
+\eqref{bilinear:cost} is at most $-100000+2d_0+12$.
+Before $S(q)$ the last exponent is at most
+\begin{equation}\label{bilinear:last}
+ E=20z-5y_\gamma+10\sigma+\tfrac32(c+\beta)
+    +\max(c,\beta-\xi)-\tfrac52\xi-\tfrac32G .
+\end{equation}
+In particular $E\le5d_0+28$. On $\mathrm C_4,\mathrm C_5$ the
+largest possible $d_0$ is $-112$ on each row. Thus $E\le-532$,
+and $S(q)=1$ suffices.
+
+\subsection*{When two periods are needed}
+On $\mathrm P$ and the $81$ rows $\mathrm S_i$ set $a_0=a$.
+On $\mathrm C_1,\mathrm C_2,\mathrm C_3$ take respectively
+$429998,434998,439998$ for $a_0$, two units below the stated
+thresholds. For each of these $85$ rows define
+\[
+ \begin{gathered}
+ A=4T-1700000-a_0,\qquad e=5A+68,\\
+ z_0=T+2-525000,\qquad y_0=a_0-400000,\qquad h_0=2T-1000000 .
+ \end{gathered}
+\]
+The letter $A$ here no longer denotes the progression classes.
+We have $d_0\le A+8$, so the middle cost saves by at least
+$100000-2(A+8)-12$ units. From \eqref{bilinear:last},
+\begin{equation}\label{bilinear:guards}
+ E\le e-5(y_\gamma-y_0)-\tfrac52\xi-\tfrac32G,\qquad
+ [U_*]\ge 99999+\tfrac35 E-\tfrac1{10}G .
+\end{equation}
+For the second inequality subtract $3E/5$ from $[q]-[\Delta]$.
+Apart from $100000+\xi/2-G/10$ the difference is
+$11c/10+\beta/10-3\max(c,\beta-\xi)/5\ge-1$.
+
+If $E<-1$, use $S(q)=1$. In the remaining range define
+\[
+ \begin{gathered}
+ y_+=y_0+\lceil(e+1)/5\rceil,\qquad
+ \xi_+=\lceil 2(e+1)/5\rceil,\qquad
+ G_+=\lceil 2(e+1)/3\rceil,\\
+ q_-=400000+8(z_0-2)-2y_+-\xi_+-G_+,\qquad
+ U_-=99998-\lceil G_+/10\rceil .
+ \end{gathered}
+\]
+Then $y_\gamma\le y_+$, $\xi\le\xi_+$, $G\le G_+$,
+$[q]\ge q_-$ and $[U_*]\ge U_-$. In particular
+$U_*\ge1$ and $Z_*\le q$ by the checks below. The target
+exponents for the periods are
+\[
+ L_1=99988-\lceil 2e/5\rceil,\qquad
+ L_2=99988-\lceil 7e/5\rceil .
+\]
+The first differencing step in Lemma~\ref{local:periods} costs
+$a_1/U_*$ and the second costs $\sqrt{a_2/U_*}$. This explains the
+different allowances in $L_1,L_2$. The four remaining factors in
+the local product are estimated together in \eqref{local:gain}.
+
+\subsection*{Constructing the two periods}
+Write $j_L j_R=sv_1$ for the two original factors in the first
+sample, ordered by the colouring. Then
+\[
+ m_0=r_1 j_L j_R(v_2/v_0).
+\]
+The support information used here is fixed before estimating the
+incidence sum. Indeed $r_1,s,v_1,v_2$ and the colours determine
+$j_L,j_R$. If some coefficient survives, fix any witness for their
+dense remainders and possible extra factors from
+Lemma~\ref{arithmetic:allocation}. This witness is a statement
+about divisors of the fixed integers. It need not be reselected as
+$d$ varies. In particular neither period depends on a varying dual
+frequency.
+
+Put
+\[
+ \begin{gathered}
+ j_-=T-400000-y_+,\qquad j_+=T-a_0+4,\\
+ u_+=\min\{83299,\max(179800/3,179800-(2h_0-1))\}.
+ \end{gathered}
+\]
+Each of $j_L,j_R$ has exponent between $j_-$ and $j_+$ since
+$[J]=t-\gamma+\sigma$. Each $v_i$ has exponent in
+$[h_0,h_0+8]$. Any extra factor outside a dense remainder has
+exponent at most $u_+$ and on the C rows there is none.
+First regard $v_2$ as an additional copy of its prime factors,
+even if some also occur in $v_1$. In the next two constructions
+each fill is from below to within two units, using the density of
+the indicated remainder.
+
+On $\mathrm P$ and $\mathrm S_i$ put the extra factor of $j_L$,
+if present, into the first period. Fill to $L_1$ from its dense
+remainder. Put $v_2$ into the second period and fill to $L_2$
+from the dense remainder of $j_R$. The required room follows from
+\begin{equation}\label{bilinear:early}
+ u_++3<L_1<j_--3,\qquad h_0+9<L_2<j_--u_++h_0-4 .
+\end{equation}
+On $\mathrm C_1$ through $\mathrm C_3$ put $v_2$ into the first
+period and fill to $L_1$ from $j_L$. Put the entire unused part of
+$j_L$ into the second period and fill to $L_2$ from $j_R$. The
+unused part has exponent at most $j_++h_0+10-L_1$, and together
+with $j_R$ it has exponent at least $2j_-+h_0-L_1$. Here we use
+\begin{equation}\label{bilinear:late}
+ \begin{aligned}
+ h_0+9&<L_1<h_0+j_--4,\\
+ j_++h_0+11-L_1&<L_2<2j_-+h_0-L_1-4 .
+ \end{aligned}
+\end{equation}
+
+Delete from the formal copy of $v_2$ the primes of $v_0$, and
+then remove all primes of $g$ from the selected products.
+The first deletion suffices for all repetitions since $(s,v_2)=1$
+and $(r_1,v_2)=1$. At the second deletion the products are already
+disjoint. Thus the resulting $a_1,a_2$ are coprime with
+$P=a_1a_2\mid q$ and
+\begin{equation}\label{bilinear:periodmass}
+ [a_i]\le L_i,\qquad [P]\ge L_1+L_2-4-\xi-G .
+\end{equation}
+This uses no bound on individual primes of $r_1$.
+
+\subsection*{Checking the powers}
+For the last term of \eqref{bilinear:cost} with
+\eqref{local:factor} it is enough to have
+\[
+ \begin{gathered}
+ [U_*]-L_i-2^{i-1}E>0\quad(i=1,2),\qquad [U_*]-4E>0,\\
+ [q]-L_1-L_2-8E>0,\qquad [q]+[P]-2[Z_*]-8E>0 .
+ \end{gathered}
+\]
+We also require $[U_*]\ge L_i$. For the first two period
+inequalities use \eqref{bilinear:guards}. Since
+$E\le e-3G/2$, the lower bounds are
+$99999-L_i-(2^{i-1}-3/5)e$, with the loss $G/10$ absorbed.
+For the fit when $-1\le E<0$ these same bounds less $2^{i-1}$
+suffice. The next two margins are at least $U_--4e$ and
+$q_--L_1-L_2-8e$. Finally \eqref{bilinear:scales} gives
+\[
+ [q]-2[Z_*]\ge -8z-2y_\gamma-12+\xi+G .
+\]
+The last two terms cancel the loss in
+\eqref{bilinear:periodmass}. The coefficient of $y_\gamma-y_0$
+after subtracting $8E$ is nonnegative by
+\eqref{bilinear:guards}. Hence a lower bound for the final
+margin is $L_1+L_2-4-8z_0-2y_0-12-8e$.
+Explicitly, subtract this bound from $[q]+[P]-2[Z_*]-8E$.
+By the scale and period bounds the remainder is at least
+\[
+  8(z_0-z)+38(y_\gamma-y_0)+(12-4\sigma-c-\beta)
+     +8\bigl(e-E-5(y_\gamma-y_0)\bigr).
+\]
+All four summands are nonnegative, including at the upper
+endpoint of the modulus interval.
+
+For reproducibility, the following are lower bounds obtained by
+substituting the $85$ pairs $(T,a_0)$ above. In the last two lines
+take the minimum of the four differences between adjoining sides
+of the indicated strict inequalities on their respective rows.
+All entries can be checked using integer arithmetic, with
+$\lceil n/d\rceil=\lfloor(n+d-1)/d\rfloor$ for positive integers.
+\[
+\begin{array}{@{}lr@{}}
+\text{Quantity}&\text{Lower bound}\\ \hline
+100000-2(A+8)-12&93024\\
+q_--(200000+8z_0+12)&114227\\
+\min_{i=1,2}\{5(99999-L_i)-(5\cdot2^{i-1}-3)e\}&59\\
+U_--4e&29083\\
+q_--L_1-L_2-8e&73280\\
+L_1+L_2-4-8z_0-2y_0-12-8e&1\\
+\text{Differences in \eqref{bilinear:early}}&5966\\
+\text{Differences in \eqref{bilinear:late}}&17185
+\end{array}
+\]
+The second line verifies the asserted condition on $Z_*$.
+Here is a shorter check of the whole table. Writing $g_*=\lceil10A/3\rceil$,
+the integer formulas give
+\[
+ \begin{gathered}
+ G_+=46+g_*,\qquad q_-=399898-2A-g_*,\qquad j_-=1699986-3T,\\
+ L_1=99960-2A,\quad L_2=99892-7A .
+ \end{gathered}
+\]
+On P we have $A=3433$. On S we have
+$A=\min(3474,\lfloor(8599275-16T)/47\rfloor)$, decreasing
+weakly from $3474$ to $1693$. On the first three C rows the
+values are $1554,1162,770$. In lines one, four and five the
+bounds follow by setting $A=3474$ since each expression decreases
+with $A$. On line three $2e$ and $7e$ are both $1$ modulo $5$,
+so each ceiling contributes a surplus of $4$ after multiplication
+by $5$. Both expressions thus equal $5\cdot11+4=59$ identically.
+On P and S the second line follows by using $T\le532481$ and
+$A\le3474$ simultaneously. On C the three values are
+$128478,121352,114227$. Line six reduces exactly to
+\[
+                8599276-16T-47A,
+\]
+positive by the floor on S, equal to $24197$ on P and to
+$30,22,14$ on C. In \eqref{bilinear:early} the four differences
+are at least $9710,5966,10603,9714$ respectively, using the
+bounds on $T,A$ just given and $T+u_+\le602227$. The latter
+follows by considering the two branches of the maximum in $u_+$.
+The four differences in \eqref{bilinear:late} have respective
+row minima $17185,22257,27329$ on the three C rows.
+The minimum of one unit in the sixth line occurs on
+$\mathrm S_{18}$ and $\mathrm S_{79}$. Even after division by
+eight in the third cost, this is a fixed positive margin.
+For example, reserve $1/16$ of one unit for the sum of the
+absolute errors in the exponent of that cost after division.
+First take $\varepsilon<10^{-8}$ sufficiently small in terms of
+all fixed implicit constants, then choose the remaining auxiliary
+losses small enough and finally $x$ large enough to meet this
+reserve uniformly on the finite list.
+All margins persist for sufficiently small fixed $\varepsilon$
+and then sufficiently small losses in $\lesssim$. This includes
+the factor $x^\varepsilon$ in \eqref{bilinear:cost}. Summing the
+dyadic pieces, reversing the two Cauchy inequalities and restoring
+the terms estimated with arbitrary logarithmic savings proves
+the proposition.
+\end{proof}

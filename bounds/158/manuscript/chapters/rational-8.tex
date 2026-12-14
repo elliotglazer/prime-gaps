@@ -1,0 +1,170 @@
+\subsection{Separating the switched remainder}\label{rat:r8}
+
+In the second term of \eqref{rat:cut} we need only
+$ras\ll M/(Qk)$ or $rsD\le J$, by \eqref{rat:difference} and
+the support of $B$. Thus all discrete parameters have polynomial
+size in $W$. Truncate at these bounds using $M$, independently
+of the two columns for fixed $g_1,g_2$. Divide $s$ into blocks
+$S/2<s\le S$, $S\ge1$, and split each block by $rsD\le J$ or
+$rsD>J$. Here $S$ denotes a dyadic endpoint. Put
+\begin{equation}\label{rat:scales}
+ H=\frac{J}{g r a S},\qquad L=Q k r a S=\frac{M}{TH},
+ \qquad \frac{S^2 K T}{P}=\frac{d}{g^2 r a H^2}.
+\end{equation}
+The outside factor in \eqref{rat:switch}, with $T$ from the
+time integral restored, is bounded up to subpowers by
+\[
+               \frac{QT}{r D S}=\frac{F}{N}\frac{gH}{d}\,T .
+\]
+Inside the cutoff $J/(gras)\ge d/g$, hence $H\ge d/(2g)$.
+Outside it $H<d/g\le1$.
+
+\paragraph{The Fourier estimate needed.}
+Use variables $\xi_i=\log(n_i/M)$, $z=\log(X/Z)$, and insert
+fixed smooth compact cutoffs equal to one for
+$-\log2\le\xi_i\le0$, $|z|\le\log4$. In these variables the
+argument of $B$ is
+\begin{equation}\label{rat:u}
+ u=\frac{S}{s}\frac mL
+   =\frac{S}{s}\,HT\, e^{(\xi_1+\xi_2)/2}2|\sinh(z/2)|.
+\end{equation}
+Consider the remaining kernel, including $G(Tz)$, after separating
+the Euler factors as in \eqref{rat:overlap} and taking out the
+scalar Mellin weight. Suppose its Fourier transform in
+$(z,\xi_1,\xi_2)$ has a majorant
+\begin{equation}\label{rat:fourier}
+      C\frac A U (1+|t|/U)^{-8}
+                   \prod_{i=1}^2(1+|\lambda_i|)^{-2},
+           \qquad U=Th,\quad h\ge1 ,
+\end{equation}
+uniformly in $s/S$. The constant may grow polynomially in
+$1+|\Im v|$ under the rapidly decreasing Mellin weight.
+It suffices for each mixed derivative of orders
+$j\le8$, $j_1,j_2\le2$ respectively to have $L^1$ norm
+$O(A U^{j-1})$, by integration by parts.
+
+Inversion with angular frequencies gives the two opposite
+ratio phases with the same time $t$, since
+$z=\log(u_1/v_1)-\log(u_2/v_2)$. At fixed $\lambda_1,\lambda_2$
+it gives independent unit twists of the two coefficient vectors
+by powers of $n_i/M$. First form the two character sums at
+fixed $s,\theta,\chi,t,\lambda_1,\lambda_2$. Then bound the
+Fourier multiplier, which can depend on $s$, by
+\eqref{rat:fourier}. Apply Cauchy over the characters, $s$ and
+time, using $\mathcal B(\nu)$ at $(S,K,U,M)$ on $|t|\le U$.
+The coprimality $(s,K)=1$ holds, and the two squares may be
+enlarged to the full dyadic family. On
+$2^{j-1}U<|t|\le2^j U$ use $2^j U$ instead, paying at most
+$2^{j(\nu+\eta)}$ for the sieve bound including its small-power
+loss. The factor $O(2^{-8j})$ makes this summable. Integration
+in the two $\lambda_i$ costs a constant.
+
+It follows that the contribution, apart from the product of side
+norms, integrable Mellin majorants and arbitrary small powers, is
+at most a constant times
+\begin{equation}\label{rat:cost}
+ \frac{F}{N}\frac{gH}{d}\frac{A}{h}
+   \left\{P^\nu\left(\frac{d h}{g^2 r a H^2}\right)^\nu+M\right\}.
+\end{equation}
+In fact the two terms in braces are $(S^2 K U)^\nu$ and $M$.
+All the choices of $U$ below have polynomial size in $W$.
+
+\paragraph{Blocks with $H\le1$.}
+For $B$ in \eqref{rat:B} move right to $\Re v=14$,
+crossing no pole. This formula holds also at zero with the
+power set to zero. Take $U=T$, $A=H^{13}$. To verify
+\eqref{rat:fourier}, scale $z$ by $T$. The factor
+$2\sinh(z/2)/z$ extends smoothly and is bounded away from zero
+on the fixed support. After extracting $H^{13}$ in absolute
+value, the only possible nonsmooth power is $|Tz|^{13+i\Im v}$.
+Its first eight derivatives in $Tz$ extend continuously at zero.
+Their growth is polynomial at infinity, with polynomial cost in
+$1+|\Im v|$. The factor $G(Tz)$ and all its derivatives absorb
+this growth. The $\xi_i$ derivatives of the remaining factors
+are bounded by the same type of polynomial. This proves the
+required mixed derivative integrals. The separate constant when
+present has $A=1$, $U=T$.
+
+Inside the cutoff use $A=1$ for the combined estimate. In
+\eqref{rat:cost} the coefficient of $M$ after removing $F/N$
+is at most $g$, and that of $P^\nu$ is
+\[
+ \frac{gH}{d}\left(\frac{d}{g^2raH^2}\right)^\nu
+       \ll (d r a)^{-\nu}
+\]
+by $H\ge d/(2g)$ and $1-2\nu<0$. Outside the cutoff use
+$A=H^{13}$, so that the analogous coefficient of $P^\nu$ is
+$H^{14-2\nu}g^{1-2\nu}d^{\nu-1}(ra)^{-\nu}\le1$ since
+$d\le g$ and $\nu\le2$. The coefficient of $M$ is at most $g$
+there too.
+
+\paragraph{Blocks with $H>1$.}
+Only the inside of the cutoff occurs. Split with a smooth cutoff
+supported on $m/L\le1/8$, equal to one near zero, and a smooth
+dyadic partition on $m/L\asymp B_0$ starting at a fixed positive
+constant. The central cutoff is constant near zero as a function
+of $m/L$, so it is smooth also in $z$. Since $S/s<2$, on it
+only $-C_s$ survives. Use $A=1$, $U=TH$. The support in $z$
+has length $O(1/U)$, and scaling by $U$ gives the stated
+derivative bounds directly from \eqref{rat:u}.
+
+On each annulus move \eqref{rat:B} to $\Re v=\delta$. Its only
+residue is exactly $C_s$, since $\widehat w(2-1)=\widehat w(1)$.
+This removes the subtracted constant. Take
+\[
+             A=B_0^{-1+\delta},\qquad
+             U=T\max(1,H/B_0).
+\]
+If $B_0\le H$, then $|z|\asymp B_0/(HT)=1/U$, and $u/B_0$
+on the support is bounded above and below by positive constants.
+In variables $Uz,\xi_1,\xi_2$ the cutoff and this quotient have
+uniformly bounded derivatives of the required orders by
+\eqref{rat:u}. Differentiating the Mellin power costs polynomial
+factors in $1+|\Im v|$. The scaled derivatives of $G(Tz)$
+are bounded since $T\le U$. In particular, writing $\mathcal K$
+for the annular kernel, for $0\le j_1,j_2\le2$ we have
+\[
+ \int_{\mathbb R^3}
+ \left|\partial_z^8\partial_{\xi_1}^{j_1}
+             \partial_{\xi_2}^{j_2}\mathcal K\right|
+          dz\,d\xi_1\,d\xi_2
+ \ll_\delta (1+|\Im v|)^{12}B_0^{-1+\delta}U^7 .
+\]
+Indeed each of eight $z$ derivatives costs $O(U)$ before
+the polynomial factor, the scaled support has bounded volume
+and the Jacobian contributes $1/U$.
+For $B_0>H$ use the variable $Tz$.
+Now $|Tz|\asymp B_0/H>1$ and the derivatives of $u/B_0$ and
+the cutoffs in the scaled variables are bounded since
+$H/B_0<1$. The rapid decrease of $G$ and its derivatives gives
+the uniform $L^1$ estimates also on these longer intervals.
+This proves \eqref{rat:fourier} in all cases.
+
+There are $O(\log W)$ nonempty annuli since $m\ll M$ and
+$L\ge1$. In the central and annular estimates
+$HA/h\ll W^{O(\delta)}$ and $h\ll H$. Hence the length term
+of \eqref{rat:cost} costs $\ll F W^{O(\delta)}$, using $gM=N$.
+The coefficient of $(F/N)P^\nu$ is at most a constant times
+\[
+       W^{O(\delta)}\frac gd
+         \left(\frac d{g^2 r a H}\right)^\nu
+              \ll W^{O(\delta)} .
+\]
+This includes the negative constant on the original diagonal.
+
+Sum by the side-norm count following \eqref{rat:overlap}
+and absorb the logarithms and small powers by choosing
+$\delta,\eta$ sufficiently small. Together with
+\eqref{rat:low}--\eqref{rat:cut} this bounds \eqref{rat:enlarged}
+on the indicated box by
+\begin{equation}\label{rat:switchbound}
+       \preccurlyeq \left(F+(F/N)(N^2/F)^\nu\right)\|\alpha\|^2
+              \qquad (F\ge4N,\ N>QkT).
+\end{equation}
+For general parameters increase $T$ if necessary to
+$T'=\max(T,4N^{2-1/\nu}/(Q^2 k))$ before applying these
+bounds. Then $F'=Q^2kT'\ge4N$ and $(N^2/F')^\nu\le N$.
+If $N\le QkT'$ use the spacing estimate of \S\ref{rat:r6},
+otherwise use \eqref{rat:switchbound}. Both cost
+$\preccurlyeq F'\|\alpha\|^2$ and $F'\ll F+N^{2-1/\nu}$.
+Summing over the boxes and height blocks proves \eqref{rat:ba}.

@@ -1,0 +1,107 @@
+\subsection{Two Mellin integrals with the same residue}\label{rat:r4}
+
+Assume $\mathcal A(\lambda)$ for $1<\lambda\le3/2$.
+For now take $2F<N<F^2$ and work on the block $(N/2,N]$.
+In this implication a restricted side function may depend on
+its own row (including its time), the fixed stratum and parity,
+a detector index, the interval and Euler expansion indices,
+and the Mellin and Fourier frequencies. It does not depend on
+the other row or the variable reduced pair. Apart from scalar
+bounds taken outside, its multipliers are masks, unit phases or
+weights of subpower size. We verify the separations below.
+
+Let $w$ be a nonnegative smooth function supported in $(1/4,2)$
+and at least one on $[1/2,1]$. Put
+\[
+                        Y=F^2/N,\qquad 1<Y<N/2 .
+\]
+In the dual inequality \eqref{rat:dual}, extend the expression
+to all positive integer pairs, with exactly the same convention
+at nonunits. Write $S_\infty$ for the sum of the squares with
+weight $w(ab/N)$ and $S_{\le Y}$ for the part with
+$ab/(a,b)^2\le Y$. The target is bounded above by
+$S_\infty-S_{\le Y}$ by positivity \emph{before} expansion.
+Every required reduced pair remains in the difference.
+
+All the following integral identities hold for each pair of rows,
+including its two times. Suppress the factor
+$\beta_1\overline{\beta_2}$ and the integration and summation
+over these rows. Use $C,D,\phi,\tau$ of \eqref{rat:cond} and
+\eqref{rat:mask}. Set
+\begin{align*}
+ M(s)&=\prod_{p\mid D}
+  (1-\phi(p)p^{-s+i\tau})(1-\bar\phi(p)p^{-s-i\tau}),\\
+ Z(s)&=\zeta(2s)\prod_{p\mid CD}(1-p^{-2s}),\\
+ B_J(s)&=\sum_{\substack{ab\in J,\ (a,b)=1\\(ab,D)=1}}
+       [a,b]_{\phi,\tau}(ab)^{-s}.
+\end{align*}
+For $\Re s>1$,
+\begin{equation}\label{rat:local}
+          M(s)L_\tau(s)=Z(s)B_{(0,\infty)}(s).
+\end{equation}
+Indeed the left side sums over both positive coordinates with
+the omitted primes excluded. Putting a common divisor prime to
+$CD$ back into a reduced pair costs exactly $Z(s)$.
+
+Use $\int_{(\sigma)}$ for the upward integral with measure
+$ds/(2\pi i)$ on the line $\Re s=\sigma$. The short term is
+\begin{equation}\label{rat:short}
+             \int_{(2)}\widehat w(s)N^s Z(s) B_{(0,Y]}(s).
+\end{equation}
+Moving to $0<\delta<1/4$ crosses only $s=1/2$. For the unrestricted
+term move the integral of $\widehat w(s)N^s M(s)L_\tau(s)$
+from 2 to $-1$. There are possible poles at $1\pm i\tau$ only
+for $C=1$. In the new integral substitute $1-s$ for $s$, use
+\eqref{rat:fe} and then \eqref{rat:local}. The result is
+\begin{equation}\label{rat:dualint}
+ \int_{(2)}\widehat w(1-s)N^{1-s} C^{2s-1}\gamma_s(\tau)
+       \frac{M(1-s)}{M(s)} Z(s)B_{(0,\infty)}(s).
+\end{equation}
+These moves follow from the strip bounds and rapid Mellin decay.
+The two reflected $L$-factors exchange order.
+
+Keep $ab>Y$ on the line 2. Split $ab\le Y$ into the disjoint
+blocks $(H/2,H]$ with $H=2^{-j}Y\ge1$, $j\ge0$. For each move
+to a line strictly between 0 and $1/2$. The choices will be made
+in \S\ref{rat:r5}. The blocks are finite, $M(s)$ is nonzero on
+$\Re s>0$, and no gamma pole lies there. At the only pole crossed,
+\[
+ \gamma_{1/2}(\tau)=1,\qquad
+ \left.\frac{M(1-s)}{M(s)}\right|_{s=1/2}=1,\qquad
+ C^{2s-1}\big|_{s=1/2}=1 .
+\]
+Consequently the sum of the residues in \eqref{rat:dualint}
+and the residue in \eqref{rat:short} are both
+\begin{equation}\label{rat:common}
+ \tfrac12\widehat w(1/2)\sqrt N
+       \prod_{p\mid CD}(1-p^{-1})B_{(0,Y]}(1/2).
+\end{equation}
+They cancel in the difference, with the same characters, phases
+and coprimalities. A partition of the time difference for the
+shifted integrals does not change this identity since its cutoffs
+sum to one at each $\tau$.
+
+\paragraph{The poles for $C=1$.}
+In this case the varying primitive characters have the same
+conductor and agree, and the fixed characters modulo $k$ agree
+as well. Thus only the times may differ. Write
+$b(z,\tau)=\widehat w(z)N^{z-1}M(z)$ with the dependence of $M$
+on $\tau$ understood. For $\tau\ne0$ the extra residue sum is
+\[
+ N\left\{b(1+i\tau,\tau)\zeta(1+2i\tau)
+        +b(1-i\tau,\tau)\zeta(1-2i\tau)\right\}.
+\]
+For $|\tau|\le1$ subtract the two principal parts of zeta.
+Their combined contribution divided by $N$ is the divided
+difference of $b$ in its first variable at fixed $\tau$.
+On this segment $|M|\le\prod_{p\mid D}(1+1/p)^2$ and the
+logarithmic derivative of $M$ costs $O(1+\log D)$, so the sum
+is $\ll_\eta NW^\eta$, also at zero by the double-pole formula.
+For $|\tau|\ge1$ Mellin decay and the strip bound give
+$\ll_\eta NW^\eta(1+|\tau|)^{-2}$. This is a kernel diagonal in the finite
+rows within each parity. Schur's test in the two time variables
+costs $\preccurlyeq N\|\beta\|^2$ by the
+integrability of this majorant in the difference variable and
+$2|\beta_1\beta_2|\le|\beta_1|^2+|\beta_2|^2$. The same
+estimate thus holds on summing both parities with the initial
+factor two from Cauchy.

@@ -1,0 +1,426 @@
+\section{One smooth variable in the prime and ordinary comparisons}\label{smooth}
+
+Estimate L treats the free variable left in the marked test of
+Proposition~\ref{signed:null}(ii) when there is no bilinear cut.
+Estimate O treats the integer left after fixing marks and auxiliary divisors
+in Lemma~\ref{costs:ordinary}. Both estimates stop at the coprime
+mean in \eqref{smooth:goal}. After applying L or B to the separate
+terms of the marked test, we combine their coprime means to
+recover the rough label. Only then can we neglect common prime
+factors with $q$, leaving $1/\varphi(q)$. In O the remaining integer runs
+freely. For $(m,q)=1$ its coprime density $\varphi(q)/q$ leaves
+$1/q$. This is why the second application gives an ordinary average
+over residues, including zero, away from prescribed marks and the wheel.
+
+When the smooth variable is long enough, completing twice and
+using the rank-two bound suffices.
+For shorter lengths we keep a divisor of the modulus free and apply
+Lemma~\ref{local:incidence}. Its entry estimate is useful for L and
+its norm estimate for O.
+
+\begin{proposition}[Estimates L and O]\label{smooth:terminal}
+Let $MN\asymp x$, $n=\log_x N$ and $Q=x^t$. Let $q\asymp Q$
+run through any subfamily of the squarefree moduli specified below,
+with coherent unit classes $A$. For arbitrary separate coefficients
+$|\alpha_m|,|\lambda_q|\le x^{o(1)}$ and a smooth function $W$ of
+fixed compact support with each fixed derivative, including order
+zero, bounded by a fixed log power, one has for some $\kappa>0$
+\begin{equation}\label{smooth:goal}
+ \sum_{m\asymp M,q,v}\alpha_m\lambda_q W(v/N)
+ \left(1_{mv\equiv A\bmod q}
+              -\frac{1_{(mv,q)=1}}{\varphi(q)}\right)
+ \ll x^{1-\kappa}.
+\end{equation}
+The two ranges are as follows.
+\begin{itemize}
+\item For L use any S or C row, $t$ in its terminal band, $n\ge I$,
+and the reserve and core of \S\ref{arithmetic:packing}.
+Here $I=1-a-\zeta$ for the row in \S\ref{spec:rows}, with the
+exponents expressed in ordinary units.
+\item For O take $.573204\le t\le .573210$, $n\ge .448000$.
+The primes of $q$ of exponent at least $.000002$ can be partitioned
+between two lists, each with individual exponents at most $.149$
+and total exponent at and above $v$ bounded by
+$\max(.200,.2866-1.5v)$ for $v\ge .000002$.
+\end{itemize}
+Fixed factors in the scales are allowed. The estimate is uniform in
+the residue system and has polynomial cost in finitely many
+seminorms of $W$.
+\end{proposition}
+
+\begin{proof}
+We may take $M\gg1$. Throughout we use $\lesssim$ to allow subpower
+losses. In this section $t$ is the exponent in the terminal band,
+including any padding, and $h$ below is local to this proof. The discrepancy of a smooth progression from its integral
+divided by its modulus is bounded by the total variation, by comparing
+the integral on each mesh interval with its endpoint value. Thus for
+$n>t+\varepsilon$ the bound $\lesssim MQ$ suffices, by averaging
+over unit classes for the mean. Take $\varepsilon>0$ sufficiently
+small and henceforth $n\le t+\varepsilon$. In particular $M$ is
+of fixed positive exponent.
+
+\subsection*{Preparations for the factorization}
+Choose $q=rj$, $r\asymp R$, $j\asymp J$, $RJ\asymp Q$ with
+$\rho=\log_x R$ below $n$ by a fixed margin. Indeed the common
+residue in the square \eqref{smooth:square} will cost $R/N$
+after averaging. For the other modes the largest combined modulus
+has size $Q^2/R$, and completing twice leads to the cost
+$(Q^2/R)^{3/2}/x$. Thus we would like $2t-\rho<2/3$ as well.
+We use $.660$ as a convenient upper bound when there is room.
+Call the range
+$n\ge 2t-.659$ long. There choose $j$ from below at target exponent
+$.660-t$ to width $.000002$. For L the core is dense to this width
+and has mass at least $t-.379800+o(1)$. This suffices since
+$2\cdot .525858-.379800>.660$.
+For O use all primes of exponent below $.057$ as a core. Its mass
+is at least $t-.4022+o(1)$ since $\max(.200,.2866-1.5\cdot .057)
+=.2011$. For $.000002\le v<.057$ the joint tail is at most
+$.5732-3v$, leaving at least $3v$ in strictly smaller primes.
+Thus the same dense divisor rule applies, and this core also has
+enough mass, since $2\cdot .573204-.4022>.660$. In either case
+\[
+ 2t-.660\le \rho\le 2t-.659998
+\]
+up to vanishing errors. In particular $n-\rho\ge .000998+o(1)$.
+
+In the short range write $r=dr_1$ with $d\asymp\Delta$ and set
+\begin{equation}\label{smooth:scales}
+ b=\log_x\Delta,\quad h=2t-1,\quad G=Q^2/(R\Delta),\quad
+ c=\log_xG,\quad H=x^\varepsilon Q^2/(RM).
+\end{equation}
+We will need $\rho-b-h>\varepsilon$ with fixed slack, equivalently
+$H\Delta/N\ll x^{-c_1}$ for some $c_1>0$.
+Choose one $r$ per $q$ and group dyadically. After grouping, choose
+a single suitable divisor $d$ for each $r$ and sort again by scale.
+For fixed $Q,R,M,N$ the conditions on $d$ depend only on $r$ and
+these scales. For L this is \eqref{smooth:Ltargets}. For O fix
+one witnessing packing for a modulus in the group with this $r$.
+The two exponents $b$ and $\rho-b$ of $d$ and $r/d$ then remain
+fixed for the entire group. In particular $e_1=D-b$ and
+$e_2=F-\rho+b$ in \eqref{smooth:Obins} have the same bounds for
+every such modulus, up to the dyadic $O(1/\log x)$ error. The
+original two lists are no longer used. In the short range $n<.423444$ for L and
+$n<.487420$ for O up to vanishing errors.
+
+\subsection*{Packing for short L}
+Use $\delta=.000008$ and the targets
+\begin{equation}\label{smooth:Ltargets}
+ \begin{split}
+ n-3\varepsilon-\delta&\le \rho\le n-3\varepsilon,\\
+ n-h-2\delta-20\varepsilon&\le b\le n-h-\delta-20\varepsilon .
+ \end{split}
+\end{equation}
+Here and below we allow $O(1/\log x)$ changes from passing to boxes.
+In particular $\rho-b-h\ge17\varepsilon$ up to these changes.
+For the reserve in $d,j$ the capacities are respectively
+\[
+ D=n-h-.000017,\qquad E=t-n-.000001.
+\]
+Here is the numerical check for these capacities. For the S rows,
+$a\le .428231$, $\zeta=a/2$ and $t\le .532483$, so
+$I-3t\ge -1.2397955$.
+For the five C rows the lower bounds on $I-3t$ at the respective
+upper endpoints, in millionths, are
+\[
+ -1248670,\quad -1247126,\quad -1245582,\quad
+ -1247416,\quad -1248666 .
+\]
+Thus $n-3t\ge-1.248670$ and $.350\le I\le n\le .424$.
+In particular
+\[
+ \begin{split}
+ D&\ge .350-.082444-.000017=.267539,\\
+ E&\ge .525858-.424-.000001=.101857,\\
+ D+E&=1-t-.000018\ge .458760.
+ \end{split}
+\]
+Let $w$ be the total reserve exponent. If $w\le D$, put the
+whole reserve in $d$. Otherwise we need a subset of mass between
+$w-D$ and $E$ for $j$. Call a prime eligible if its exponent is
+at most $E$. There is at least $w-D$ eligible mass. Indeed, when
+$E\le .149$ we have $D\ge .309760$ and the mass above $E$ is at
+most $.2965$ since each parent has at most one fragment above
+$.100$ and the individual cap is $.148250$. When $E>.149$ all
+are eligible.
+
+If $D+E/2\ge w$, a single eligible prime of size at least $w-D$
+works, and if none exists, the first crossing of $w-D$ among the
+eligible primes has size below $2(w-D)\le E$. This proves the
+ordinary case $w\le .3475$ since
+\[
+ E-2(.3475-D)=1.304965+n-3t>0.
+\]
+For an exceptional reserve put $S_*=.379800$, $V_*=.048686$.
+Here $w\le S_*$ and all members have exponents above $V_*$.
+If $E\ge .179800$ put the inner list in $j$ and the other list
+in $d$, using $.200\le D$. If $E<2S_*/5$, the preceding crossing
+works since $.458760>6S_*/5$ gives $D+E/2>S_*$.
+
+It remains to handle $2S_*/5\le E<.179800$. There are two useful
+inequalities
+\[
+ D-3S_*/4\ge .002049,\qquad D+2V_*-S_*\ge .004471.
+\]
+For verification take the maximum of $I-2t+1-.000017$ and
+$1-t-.000018-.179800$ as a lower bound on $D$. On S the second
+alone gives $.287699$. On $\mathrm C_1,\ldots,\mathrm C_5$ this
+maximum at the upper endpoints is respectively
+\[
+ .287292,\quad .286899,\quad .289595,\quad .290039,\quad .292539.
+\]
+Every member is eligible. Unless a single one suffices, each has
+size below $w-D<w/4$. There are then at least five members, so the
+two smallest together have size at most $2w/5\le E$ and greater
+than $2V_*>w-D$. This completes the reserve allocation.
+
+With $a_d,a_j$ the respective allocations to $d,j$,
+split the remaining core at $n-3\varepsilon-a_d$. The target is
+positive and at most the core mass $t-a_d-a_j+o(1)$ by the two
+capacities. Add the selected part to $a_d$ for $r$, leaving the
+other part with $a_j$ for $j$. In the selected part take a divisor at
+target $n-h-\delta-20\varepsilon-a_d$ for the rest of $d$.
+This is positive by $a_d\le D$ and below even the lower endpoint
+for $\rho$ less $a_d$. The core splitting and divisor rules work
+to width $\delta$, proving \eqref{smooth:Ltargets}. Here we take
+$20\varepsilon<.000001$ so that even the full capacity $D$
+leaves a positive target.
+
+\subsection*{Packing for short O}
+Use three capacities
+\[
+ F=.149050,\qquad J_0=.125400,\qquad D=t-F-J_0\ge .298754 .
+\]
+Each list has at most two primes of exponent at least $.068$,
+since their total is at most $.200$. Place those of the first
+list in $D$. For the second, place the larger in $F$ and the smaller,
+if present, in $J_0$. A sole member goes in $F$. This fits because
+each exponent is at most $.149$ and the smaller is at most $.100$.
+Insert the remaining primes down through $.000002$ in decreasing
+order in any bin with room. At exponent $v$ the mass already placed
+is at most
+\[
+ 2\max(.200,.2866-1.5v)-v\le .5732-3v .
+\]
+For the constant branch use $.400+2\cdot .068<.5732$.
+Failure would require mass greater than $t-3v$.
+
+Fill $D$ and $F$ from below with the smaller primes to within
+$.000002$ each and put all remaining primes in $j$. There is enough
+mass since the capacities sum to the exponent of $q$, with only
+dyadic errors (one may take the exact exponent here). The first bin
+gives $d$ and the second $r_1$. The last bin may absorb both
+shortfalls. Thus with $0\le e_1,e_2\le .000002$ up to vanishing errors,
+\begin{equation}\label{smooth:Obins}
+ \begin{split}
+ b&=D-e_1,\qquad \rho-b=F-e_2,\qquad \rho\le .447810,\\
+ \rho-b-h&\ge .002628,\qquad
+ c=F+2J_0+2e_1+e_2\in[.399850,.399856].
+ \end{split}
+\end{equation}
+In particular $n-\rho\ge .000190$ to this accuracy.
+
+\subsection*{Dispersion and the common residue}
+Define the integral and the progression sum by
+\[
+ W_0=N\int_{\mathbb R} W(t)\,dt,\qquad
+ P_q(m)=\sum_{mv\equiv A\bmod q}W(v/N).
+\]
+For $(m,q)=1$
+the mean in \eqref{smooth:goal} can be replaced by $W_0/q$ at
+error $\lesssim1/q$ per $m,q$, by inverting the unit restriction
+on $v$ and using the variation estimate. The total error is
+$\lesssim M$. For nonunits both terms vanish. Put
+\[
+ D_q(m)=1_{(m,q)=1}(P_q(m)-W_0/q).
+\]
+Cauchy in $r,m$ costs $\lesssim RM$ in squared units. Thus with
+$\Psi$ a fixed nonnegative smooth majorant of the $m$ box, we seek
+a fixed power saving against $RMJ^2N^2/Q^2$ in
+\begin{equation}\label{smooth:square}
+ \sum_{r,m}\Psi(m/M)\left|\sum_j \lambda_{rj}D_{rj}(m)\right|^2,
+\end{equation}
+where the coefficients include the choice of factorization.
+
+Fix $r,j,j'$, put $q=rj$, $q'=rj'$, $g=(j,j')$, $L=r[j,j']$
+and $a=rg=(q,q')$. The zero mode in $m$ modulo $L$ is $M\int\Psi$
+times the complete average of $D_q\overline{D_{q'}}$. Condition
+on $m$ a unit modulo $L$, an event of probability at most one,
+and then on $A/m\equiv u\bmod a$. Here $A$ is coherent, so $u$
+is uniform on units. The two extensions of $u$ to unit classes
+at $q,q'$ are independent since $q/a,q'/a,a$ are pairwise
+coprime. The conditional expectation of $P_q$ is
+\[
+ B_q(u)=\frac{\varphi(a)}{\varphi(q)}
+ \sum_{\substack{v\equiv u\bmod a\\(v,q/a)=1}}W(v/N).
+\]
+Inverting the last condition gives
+$B_q(u)=W_0/q+O(x^{o(1)}a/Q)$, since the main term before
+normalizing is $(W_0/a)\varphi(q/a)/(q/a)$.
+Also $\mathbb E_u|B_q(u)|\lesssim N/Q$ by summing $|W|$ over all
+$v$ and dividing by $\varphi(q)$. The same holds for $q'$.
+Use the uniform deviation for one factor and the mean absolute
+deviation for the other. This bounds the zero mode by
+$\lesssim MrgN/Q^2$, also when $j=j'$. Since
+\begin{equation}\label{smooth:gcd}
+ \sum_{j,j'\asymp J}(j,j')\ll
+ \sum_{e\ll J} e(J/e)^2\ll J^2\log(2J),
+\end{equation}
+the relative cost in \eqref{smooth:square} is $\lesssim R/N$.
+
+\subsection*{A two-variable completion}
+We give the auxiliary estimate used for the other modes.
+For squarefree $b_0$, unit $a_0\bmod b_0$ and any integral $c_0$,
+the nonzero modes in $m'$ of
+\[
+ \sum_{m'(v+c_0)\equiv a_0\bmod b_0}
+            \Psi(m'/M')W(v/N)
+\]
+have total contribution in modulus $\lesssim\sqrt{b_0}+N/b_0$
+uniformly for polynomial scales $M'>0$.
+After Poisson in both variables the expression for these modes is
+\[
+ \frac{M'N}{b_0^2}\sum_{k\ne0,\,l\in\mathbb Z}
+ \widehat\Psi(kM'/b_0)\widehat W(lN/b_0)e_{b_0}(-lc_0)
+ \sum_{u\bmod b_0}^{\times}e_{b_0}(ka_0/u+lu).
+\]
+For $l\ne0$ the complete sum is
+$\lesssim\sqrt{b_0}(k,l,b_0)^{1/2}$. At each prime use
+\eqref{local:kloosterman} in rank two when both coefficients are
+units, $-1$ when exactly one is zero, and $p-1$ when both vanish.
+For $l=0$ the product is bounded by $(k,b_0)$ by the same elementary
+evaluation. For $0\le\theta\le1$ and $T>0$,
+\[
+ \sum_{u\ne0}(u,b_0)^\theta(1+|u|/T)^{-3}
+ \ll T\sum_{e\mid b_0}e^{\theta-1}\lesssim T .
+\]
+Indeed sum first over nonzero multiples of $e$. Apply this to
+$l$ with $\theta=1/2$ for $l\ne0$ and to $k$ with $\theta=0$
+there, using $T=b_0/N,b_0/M'$ respectively. For $l=0$ apply
+it to $k$ with $\theta=1$. This proves the auxiliary estimate.
+
+For the two constant factors in the expansion of
+$D_q\overline{D_{q'}}$ the off-zero modes cost $\lesssim N^2/Q^2$
+per triple. Indeed the unit sum on $m$ differs from its complete
+mean times $M\int\Psi$ by $\lesssim1$ by divisor inversion.
+For one progression modulo $q$ and one constant, invert the extra
+unit restriction on $m$ over $e\mid L/q$ and set $m=em'$.
+The zero mode subtracted on each such term is precisely the new
+zero mode, since the density of $e\mid m$ is $1/e$ and
+$(e,q)=1$. Apply the auxiliary estimate with
+$b_0=q$, $a_0=A/e$, $M'=M/e$, $c_0=0$.
+Including the constant the cost is
+$\lesssim (N/Q)(\sqrt Q+N/Q)$, and likewise in the other order.
+Relative to $MN^2/Q^2$ these bounds save by $1/M$ and $Q^{3/2}/x$.
+
+\subsection*{The two progressions}
+Necessarily $v'=v+\ell rg$, $|\ell|\ll N/(Rg)$, including zero.
+Conversely choose $c_0$ congruent to zero modulo $rj$ and to
+$\ell rg$ modulo $rj'$. These prescriptions agree modulo $rg$.
+The conditions reduce exactly to $m(v+c_0)\equiv A\bmod L$.
+The weight $W(v/N)\overline{W((v+\ell rg)/N)}$ has the same
+type of derivative bounds. Thus in the long range the relative
+off-zero cost per triple, summed over $\ell$, satisfies
+\[
+ \frac{|\text{off-zero contribution}|}{MN^2/Q^2}
+ \lesssim \frac{(1+N/(Rg))(\sqrt L+N/L)}{MN^2/Q^2}
+ \asymp (1+Rg/N)\frac{L^{3/2}+N}{x},
+\]
+using $Lrg=qq'\asymp Q^2$. Now
+$L\ll Q^2/R\le x^{.660+o(1)}$ and $n\le t+\varepsilon$.
+The first factor has subpower mean by \eqref{smooth:gcd}, proving
+the long case.
+
+In the short range Poisson in $m$ gives $M/L$ and we may keep
+$0<|k|\ll H/g$ by rapid decay, with error smaller than any
+prescribed inverse power. Write $m_0=r_1[j,j']\asymp G/g$.
+Fix $r_1,j,j',\ell$. The phase with its domain is
+\begin{equation}\label{smooth:phase}
+ F_d(Ak,m_0v)F_{m_0}(Ak,d(v+Bd)),
+ \qquad
+ B\equiv\begin{cases}0\bmod r_1j,\\
+          \ell r_1g\bmod (j'/g).\end{cases}
+\end{equation}
+Indeed $L=dm_0$, $(d,m_0)=1$, and $c_0$ vanishes at $d$
+and equals $Bd$ modulo $m_0$. In particular $B$ and the unit
+$A\bmod m_0$ are fixed as $d$ varies. Squarefreeness and all
+factor selections are restrictions on the $d$ coefficient.
+
+Extract $M/(\Delta m_0)\asymp M/L$. The remaining smooth weight
+is a function of $d/\Delta,v/N$ with parameter $k$, built from
+$\Delta/d$, $\widehat\Psi(kM/(dm_0))$ and the two $W$ factors.
+All rescaled derivatives cost only log powers uniformly in $k$,
+by Schwartz decay and $|\ell|Rg\ll N$. We use common outer bounds
+on $k,\ell$ throughout the block. Expand in the two rescaled
+variables with fixed smooth cutoffs on slightly larger boxes,
+retaining a smooth cutoff on $v/N$ equal to one on the support.
+Each mode then gives separate weights on $d,k$ and a smooth
+weight on $v/N$. Integration by parts yields summable bounds
+uniformly in $k$ even after the fixed polynomial derivative cost
+in the $v$ mode from Lemma~\ref{local:incidence}.
+
+It suffices to save a power against $\Delta N$ in the sum over
+$d,k,v$ in \eqref{smooth:phase} for each fixed block. In fact
+there are $O(R/\Delta)$ choices of $r_1$, and the remaining
+normalization per $r,j,j'$ is
+\[
+ \frac{(1+N/(Rg))(M/L)N}{MN^2/Q^2}\asymp 1+Rg/N .
+\]
+Again \eqref{smooth:gcd} suffices after averaging, including the
+full diagonal of the $j$ pair.
+
+\subsection*{Incidences and numerical margins}
+On $|k|\asymp Y\ll H/g$ the coefficient of $k$ has squared mass
+$\lesssim H/g$ after separation. Its support has size $\ll H/g$.
+We have $Y\Delta/N\ll x^{-c_1}$ and
+\[
+ \frac{YN}{m_0\Delta}\ll\frac{HN}{G\Delta}
+     =x^\varepsilon N/M\ll1
+\]
+since $n<.488$. Hence both $J$ and $\mathcal C$ of
+Lemma~\ref{local:incidence} are bounded. With $m_0\ll G$ it
+bounds the separated sum $S$ of \eqref{smooth:phase} by
+\begin{equation}\label{smooth:end}
+ \frac{|S|^2}{(\Delta N)^2}\lesssim\frac H{N\Delta}
+ \left[\Delta^2+
+ \min\left\{\sqrt G\,\Delta+G^{3/2},
+                          (G+\Delta)HN/\Delta\right\}\right].
+\end{equation}
+The area term saves since $\rho-b-h>\varepsilon$ with fixed slack.
+The norm terms have exponents
+$\varepsilon+h-\rho+c/2$ and
+$\varepsilon+h-\rho-b+3c/2$ up to vanishing errors.
+For O the margins before $\varepsilon$ are at least
+\[
+ \begin{split}
+ \rho-h-c/2&\ge 1-.573210-.125400-.000004-.399856/2
+                  =.101458,\\
+ \rho+b-h-3c/2&\ge 1-F-2J_0-.000006-1.5\cdot .399856
+                  =.000360
+ \end{split}
+\]
+by \eqref{smooth:Obins}.
+
+For L the entry terms are $H^2G/\Delta^2$ and $H^2/\Delta$.
+From \eqref{smooth:Ltargets},
+$\log_x H\le h+\delta+4\varepsilon+o(1)$ and
+$c\le1+2h-2n+3\delta+23\varepsilon+o(1)$.
+Their exponents, apart from $O(\varepsilon)+o(1)$, are at most
+\[
+ \begin{split}
+ 1+6h+9\delta-4n&=-5-4(n-3t)+9\delta\le-.005248,\\
+ 3h+4\delta-n&\le 3\cdot .082444+4\delta-.350=-.102636 .
+ \end{split}
+\]
+The two choices in \eqref{smooth:end} matter even before the small
+retreats. At the top of $\mathrm C_5$, put $n=\rho=.375$ and
+$b=n-h$ for this comparison of limiting scales. Then $c=.414888$
+and $h-\rho-b+3c/2=.037220$, so the last norm bound would lose.
+At the top of O, $n=.448$ and $e_1=e_2=0$ in
+\eqref{smooth:Obins} give $2(n+h-\rho)+c-2b=.095550$, so the
+first entry bound would lose there.
+
+With the choices proved above, take $\varepsilon$ sufficiently small
+for all the fixed inequalities. The logarithmically many dyadic
+splits and the summable Fourier expansions preserve a fixed power
+saving in \eqref{smooth:square}, hence also in \eqref{smooth:goal}.
+\end{proof}

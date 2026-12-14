@@ -1,0 +1,98 @@
+\section{Proof of Theorem~\ref{intro:theorem}}\label{end}\label{enclosure:result}
+We bring the two calculations together on the same integers.
+In this section $B,C$ always denote the removed parts of the arrays,
+and $n$ in the list $m,n,j$ denotes a squared norm rather than a
+translate. Use $\omega_x$ equal to $\psi$ on the progression of
+\S\ref{arithmetic:weight} and zero elsewhere, with $\psi$ evaluated
+at the translate divided by $x$. Thus $w_x=\omega_x/C_0$ as in
+\eqref{arithmetic:actual}. Write
+$[L]_x=\sum_t w_x(t)L(t)$ for the normalized mean of
+a function of the translate $t$. In particular a hit contributes the
+same leading scale as the ordinary sum, since
+\[
+           \frac{x}{\varphi(W)\log x}\,B_0^{-34}
+                    =\frac{x}{WB_0^{35}}.
+\]
+
+\subsection{The loss on the prime side}
+For each fixed choice of smooth approximations,
+\eqref{arithmetic:hit} and \eqref{comparison:hits} give
+$[rH]_x\ge\mathcal P(G,Z)+o_x(1)$
+for those inputs. We give the estimates below for the printed
+trial. The cost of passing between the two, on both sides of
+the comparison, can be made arbitrarily small by \S\ref{probes}.
+The prime estimate uses the exact erasure at
+each hit. The square of the shorter test is subtracted using
+\eqref{comparison:inner}. Thus the lower bound is for the signed
+score on the original integers.
+
+Put $f=EF$, $u=EU$, $b=EB$, $c=EC$. By expansion,
+\begin{align*}
+ \mathcal P(F,U)-\mathcal P(G,Z)
+  ={}&2\langle b,u-qf\rangle+2\langle c,f-u/p\rangle\\
+    &+\|\sqrt q\,b\|^2+\|c/\sqrt p\|^2-2\langle b,c\rangle .
+\end{align*}
+The second pairing is restricted to the inner range. Use
+$m=\|B\|^2$, $n=\|C\|^2$ and $j=\|B-C\|^2$ as in
+Proposition~\ref{slabs:bounds}. The two linear terms cost at most
+\[
+                 2\sqrt{35Y\,m S_F}+2\sqrt{35X'\,n S_U}
+\]
+by \eqref{virtual:def} and the adjoint inequality following it.
+This uses the common event on the full tuple, including the
+coordinate integrated out of the pairing. For the quadratic terms
+use $-2\langle b,c\rangle\le\|b-c\|^2$ and
+\eqref{prices:operators}. They cost at most
+$1.216m+1.50n+1.05j$.
+
+\subsection{The loss on the ordinary side}
+Let $D_0=(F-VR)^2+(VF)^2$ be the cost before restriction. Expanding
+the squares at each translate gives
+\[
+ D-D_0=(B-C)^2+2B^2-2BF+2BVR+2(B-C)VF.
+\]
+By the ordinary isometry, $[B^2]_x$ and $[BF]_x$ both tend to
+$m$, since $B=F\mathbf1_{\mathcal B}$ on arrays. Also
+$[(B-C)^2]_x\to j$. Bound the two mixed terms involving $V$
+before passing to the limit, using
+\[
+     2BVR+2(B-C)VF\le13B^2+25(B-C)^2
+              +\tfrac1{13}(VR)^2+\tfrac1{25}(VF)^2.
+\]
+After adding $D_0$ and taking means, we obtain
+\[
+ \limsup_{x\to\infty}[D]_x
+ \le \|F\|^2-Q+13m+26j
+\]
+up to the arbitrarily small approximation error of \S\ref{probes}.
+Thus $Q$ only needs $V$ on \emph{unrestricted} inputs. This also
+explains the coefficients $14/13$ and $26/25$ in $Q$.
+
+\subsection{The sign of the excess}
+By Propositions~\ref{slabs:bounds} and~\ref{virtual:bounds}, the
+loss left after including the two fractions in $Q$ is at most
+\begin{align*}
+ &2\sqrt{35Y\,m S_F}+2\sqrt{35X'\,n S_U}
+              +14.216m+1.50n+27.05j\\
+ &\quad <10^{-6}\bigl(96.390+13.159
+            +14.216(10.77)+1.50(10.891)+27.05(7.704)\bigr)\\
+ &\quad <.000487386 .
+\end{align*}
+The two square roots use $10^6 S_F<21.5$ and $10^6 S_U<.432$.
+
+\begin{samepage}
+For any $\varepsilon>0$, fix the approximations of \S\ref{probes}
+with total loss below $\varepsilon$, preserving the strict support
+margins there. Propositions~\ref{unmarked:bound} and~\ref{marked:bound}
+give the bounds for the prime comparison and the ordinary multiplier, respectively. Hence
+\begin{align*}
+ \liminf_{x\to\infty}[rH-D]_x
+ &\ge \mathcal P(F,U)-\|F\|^2+Q-.000487386-\varepsilon\\
+ &>-.008867+.009600-.000487386-\varepsilon\\
+ &=.000245614-\varepsilon .
+\end{align*}
+With \eqref{hybrid:young} proved in Appendix~\ref{rat:appendix},
+taking $\varepsilon=.0001$ gives
+\eqref{intro:excess} for all large $x$.
+Apply Proposition~\ref{intro:criterion}. \hfill$\square$
+\end{samepage}

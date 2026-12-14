@@ -1,0 +1,240 @@
+\section{The trial and the ranges of distribution}\label{spec}
+Write $|m|_x=\log m/\log x$. All terminating decimals specifying
+parameters are rational numbers. Put
+\[
+\begin{gathered}
+ Y=.286600,\quad h=Y/3477,\quad X'=3189h,\\
+ X=.262920,\quad X_0=.262938,\quad P_0=X+X_0=.525858.
+\end{gathered}
+\]
+Shell $j$ has upper label $jh$. For $0\le z\le Y$ its index is
+$\min(3477,1+\lfloor z/h\rfloor)$. Thus only the last shell
+includes its right endpoint. The inner range ends at $X'<X$.
+As $\lfloor P_0/h\rfloor=6379$, exterior shells through $3190$
+can be paired freely with every inner shell. The first pair outside
+this guarantee is $(3189,3191)$. Moving the exterior endpoint up
+one shell at a time adds at most one inner shell to the range
+that needs another estimate. We exploit this nesting in
+\S\ref{comparison:main}.
+
+\subsection{Two arrays on the same positions}\label{intro:trial}\label{enclosure:trial}
+Let $x_i=|r_i|_x$, with $r_i$ the divisor at position $i$, and
+$s=\sum x_i$. A fragment at that position is $|p|_x$ for a
+prime $p\mid r_i$. In both arrays the total product of the
+divisors must be squarefree, prime to $W$, and every fragment
+must be at most $.14825$. This is a bound on individual prime
+factors, not on $x_i$. On this support put
+\[
+\begin{aligned}
+ g(u)&=c\,e^{-bu/2}
+   \left(\frac{.982}{1+164u/Y}+\frac{.018}{1+.1u/Y}\right),
+ & \phi_a(u)&=\mathsf{P}_a\left(\frac{2u}{.01+u}-1\right),\\
+ F(\mathbf r)&=\left(\prod_{i=1}^{35}g(x_i)\right)
+   \sum_{a=0}^3 F_a(s)\frac1{35}\sum_{i=1}^{35}\phi_a(x_i).
+\end{aligned}
+\]
+Here $\mathsf{P}_a$ is the Legendre polynomial with $\mathsf{P}_a(1)=1$.
+Use the identical formula with $U_a$ for $U$ and $R_a=F_a-U_a$
+for $R$. The parameters are
+$c=23.680632001327476$ and $b=12.950966720631120$.
+Appendix~\ref{data:hats} gives the piecewise linear profiles
+exactly. Extend each by zero off its knot interval.
+The last knots for $F$ and $U$ are $Y$ and $.262231135502821<X'$
+respectively. Thus the last possibly occupied inner shell is
+actually $3182$. The first pair that can require payment for this
+particular trial is $(3182,3198)$. We keep the larger inner range
+through $3189$ in the comparison, with zero entries where necessary.
+
+The product of the $g$ favours small divisors. The term $a=0$
+can adjust that preference according to their total alone. The
+other three terms distinguish configurations with the same total
+but different distributions among the sites. Taking a mean over
+sites preserves symmetry. For the proof it suffices to exhibit
+one choice of the profiles.
+
+\subsection{A common restriction before erasure}\label{intro:mask}\label{intro:root}
+We want enough small factors to split each resulting modulus.
+For a list of fragments let its tail at $v$ be the sum of the
+fragments at least $v$. Define $\mathcal B$ to be the union of the
+following failures, tested on the original tuple. Throughout take
+$A=.1798$, $O=.200$. A test fails only on a strict excess.
+
+\emph{Small cuts.}
+For each possible omitted site use the retained total $z$ and
+retained tail $T(v)$, at $.000002\le v<.007$. Test the outer
+condition in all cases and also the inner one when $s\le X'$.
+The upper bounds on $T(v)$ are
+\[
+\begin{aligned}
+ \text{inner}\quad &\max\{A,\min\{\max(z,P_0-Y)-1.5v,
+                  P_0-O-3v,P_0/2-1.5v\}\},\\
+ \text{outer}\quad &\max\{O,\min\{\max(z,P_0-X)-1.5v,
+                  P_0-A-3v\}\}.
+\end{aligned}
+\]
+Waive the inner test if $z\le .213300$ and the outer test if
+$z\le .236980$. Only a finite list of fragment values and
+one-sided limits need be tested, by monotonicity between jumps.
+
+\emph{Large cuts.}
+Define
+\[
+\begin{aligned}
+ d_i(v)&=\max\{A,\min\{X-.010-1.5v,P_0-O-3v\}\},\\
+ d_o(v)&=\max\{O,\min\{X_0+.010-1.5v,P_0-A-3v\}\}.
+\end{aligned}
+\]
+For $v_j=.007+.0015j$, $0\le j\le28$, let $M_j$ be the
+sum over \emph{all} sites of the tail at that site at $v_j$,
+each rounded up separately to a multiple of $.0005$.
+For $0\le j<28$ require
+\begin{equation}\label{intro:slab}
+ M_j\le
+ \begin{cases}
+ d_i(v_{j+1}),&.213300<s\le X',\\
+ d_o(v_{j+1}),&X'<s\le Y .
+ \end{cases}
+\end{equation}
+There is no large-cut requirement for $s\le.213300$.
+The left tail dominates every retained tail until the next
+cut. The right threshold is the smaller one on that interval.
+Besides, $d_i\le d_o$, so the inner test suffices for both.
+The floors are reached by $.049$, since
+$(P_0-A-O)/3=.048686$. The limit from below at $.007$ and
+the test starting at $.007$ are both included. This gives the
+required support for every erasure of $G,Z$. The role of the two
+slopes in making divisors available is proved in
+\S\ref{arithmetic:masks}.
+
+\subsection{The rows}\label{spec:rows}
+
+A row of level $t$ covers a sum of two upper labels at most $t$.
+The associated estimate is proved after adjoining small primes to
+the modulus, in the terminal interval $[t,t+.000002]$. The threshold
+$a$ serves both to stop a factorization and to exclude products
+having a subset of exponent in $[a,1-a]$. The extra marked prime
+has cutoff $\zeta$ and the short member of a partition into three
+factors has cutoff $r$. On S there is no short-block restriction.
+On $\mathrm C_1$--$\mathrm C_3$ one block must be below $r$.
+On $\mathrm C_4,\mathrm C_5$ we omit the three-block test.
+The P row has a separate three-variable case from expanding prime
+slots and uses no extra mark. Estimate B concerns a bilinear sum with shorter exponent at
+least $a$. Estimate L needs one smooth factor of exponent at least $I$.
+Estimate T needs three smooth factors with remaining exponent at
+most $\mu$.
+
+Here is how to read the parameters. Break a factorization of
+$N$ into variables, with exponents summing to one up to a
+vanishing error. A subset in $[a,1-a]$ gives the two groups
+for B. To find one, we can add short factors of exponents
+at most $1-2a$ until we first reach $a$. We cannot jump across
+the interval. If the partial sum stays below $a$ and we have
+set aside just one prime below $\zeta$, the remaining free
+variable has exponent at least $1-a-\zeta$. This gives L.
+
+Alternatively, start from three small blocks and leave one
+smooth variable free in each. If every pair of these variables
+has total above $1-a$, adding the three inequalities bounds
+the exponent of everything else by $(3a-1)/2$. Requiring one
+block below $r$ improves the bound to $r+2a-1$ when this is
+smaller, by adding just the two inequalities involving its free
+variable. These are the caps for T. The decompositions producing
+the short factors are proved in \S\S\ref{arithmetic:labels}
+and~\ref{signed:operations}.
+
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Row & $t$ & $a$ & $\zeta$ & $r$ & $I$ & $\mu$\\
+\midrule
+$\mathrm P$ &525858&399999&0&0&---&$199997/2$\\
+$\mathrm S_1$ &525887&400074&200037&0&399889&100111\\
+$\mathrm S_{81}$ &532481&428231&$428231/2$&0&$715307/2$&$284693/2$\\
+$\mathrm C_1$ &532888&430000&220000&270000&350000&130000\\
+$\mathrm C_2$ &534040&435000&210000&260000&355000&130000\\
+$\mathrm C_3$ &535192&440000&200000&240000&360000&120000\\
+$\mathrm C_4$ &537470&450000&185000&0&365000&---\\
+$\mathrm C_5$ &541220&465000&160000&0&375000&---\\
+\bottomrule
+\end{tabular}\\[3pt]
+All six numerical columns are in millionths.
+\end{center}
+For $1\le i\le81$, row $\mathrm S_i$ has, in the same units,
+\[
+ t=\left\lceil286600(6379+i)/3477\right\rceil,\quad
+ \zeta=a/2,\quad r=0,\quad I=10^6-3a/2,\quad \mu=(3a-10^6)/2 .
+\]
+Read the successive thresholds $a$ from left to right down this table.
+\[
+\setlength{\arraycolsep}{2.5pt}\begin{array}{@{}r|rrrrrrrrr@{}}
+1\!-\!9&400074&400406&400734&401062&401394&401722&402054&402382&402714\\
+10\!-\!18&403042&403370&403702&404030&404362&404690&405022&405350&405691\\
+19\!-\!27&406052&406408&406768&407124&407484&407840&408196&408556&408912\\
+28\!-\!36&409272&409628&409989&410344&410700&411061&411417&411777&412133\\
+37\!-\!45&412493&412849&413205&413565&413921&414281&414637&414997&415353\\
+46\!-\!54&415709&416069&416425&416786&417142&417502&417858&418214&418574\\
+55\!-\!63&418930&419290&419646&420006&420362&420718&421078&421434&421794\\
+64\!-\!72&422150&422511&422867&423222&423583&423939&424299&424655&425015\\
+73\!-\!81&425371&425727&426087&426443&426803&427159&427519&427875&428231\\
+\end{array}
+\]
+On the S and C rows, $I=1-a-\zeta$ in ordinary units.
+Estimate O uses a different set of moduli with terminal interval
+$[.573204,.573210]$ and a smooth factor of exponent at least $.448$.
+It bounds a nonnegative sum over integers. These are estimates on
+specified factorizations and moduli. They do not give a general
+level of distribution for primes.
+
+\subsection{Why the estimates change}
+Increasing $a$ makes the bilinear estimate easier, but fewer
+products now have a subset of size in $[a,1-a]$. Already at
+$a>.4$, five prime factors each close to exponent $.2$ can avoid
+this entire interval. On the S rows $7a<3$, which keeps this
+exception particularly simple (\S\ref{signed:five}). The C rows
+give up that simplification in return for a larger range of moduli.
+
+There are two further changes within these ranges. On P, S and
+$\mathrm C_1$ through $\mathrm C_3$ we use two disjoint periods in
+the bilinear estimate. The last two C rows can use a direct norm
+bound. For the three-variable estimate, P, the first $73$ S rows
+and the first three C rows admit the direct argument. The final
+eight S rows require the fourth moment of \S\ref{hybrid}.
+The same character and the same real frequency occur in two
+factors there. Preserving this dependence makes it possible to use
+a large sieve for fractions instead of separate absolute estimates.
+
+\subsection{Order of the estimates}
+The progression argument first specifies the three estimates B, L
+and T that it needs. The proofs of B and L share a bound for a
+complete matrix over a prime field. The two useful bounds on the
+matrix come from its entries and its operator norm. T instead
+changes the modulus by switching to a complementary divisor of a
+determinant. After these estimates we apply the resulting laws to
+signed factorizations, derive positive upper bounds using O, and
+combine them on the rectangle. For a first reading one can take the estimates listed in
+\S\ref{arithmetic:inputs} as given, finish \S\ref{arithmetic:labels},
+then turn to \S\ref{signed:section} to see how they are used.
+The finite calculation specifies
+the trial and evaluates the resulting inequalities.
+
+Throughout, a residue chosen coherently is obtained by fixing one
+unit at each prime and using the Chinese remainder theorem. The
+symbol $\lesssim$ in power estimates allows a factor
+$C_\varepsilon x^\varepsilon$ for every $\varepsilon>0$.
+First fix all tests and their cutoffs, then choose the auxiliary
+exponent losses sufficiently small, and finally let $x$ tend to
+infinity. Implied constants need not be effective.
+
+\subsection{Classical inputs}
+We use the prime number theorem \cite{Zagier} and the Mertens
+estimates \cite[Theorems~5, 6, 8]{RS}
+$\sum_{p\le y}(\log p)/p=\log y+O(1)$ and
+$\sum_{p\le y}1/p=\log\log y+c+O(1/\log y)$.
+In particular the reciprocal mass on $x^a<p\le x^b$ tends
+to $\log(b/a)$ uniformly for $a,b$ in a compact subinterval of
+$(0,\infty)$ with $a\le b$, and
+$\prod_{p\le y}(1-1/p)^{-1}\asymp\log y$.
+We state the forms of the character estimates, finite-field
+estimates and large sieve bounds where they are used.
