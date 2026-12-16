@@ -20,6 +20,8 @@ For this project, **Proposed** means a proof has been submitted. **Internally re
 
 ## The 158 edition
 
+The [cumulative research guide](https://github.com/elliotglazer/astra-6-3-math/blob/7f7d61aeedf3d201b7f13b9c028fdc8cf52cf064/research/prime-gaps/RESEARCH.md) traces the conditional first edition and the proposed proof in the second. Its [edited mathematical extracts](https://github.com/elliotglazer/astra-6-3-math/tree/7f7d61aeedf3d201b7f13b9c028fdc8cf52cf064/research/prime-gaps/notes) include early attempts, corrections and a record of the material available for publication.
+
 The [release of record](https://github.com/elliotglazer/astra-6-3-math/tree/prime-gaps-v2.0.0/prime-gaps) is the tag `prime-gaps-v2.0.0` in `elliotglazer/astra-6-3-math`. The 147 files under `bounds/158/` match that edition byte for byte.
 
 The [first edition](https://github.com/elliotglazer/astra-6-3-math/tree/prime-gaps-v1.0.0/prime-gaps) assumed a hybrid large sieve estimate. [Appendix D](bounds/158/manuscript/chapters/rational-1.tex) supplies a proof following Young’s method. See [the estimate and its role](bounds/158/SCOPE.md), [the eight source questions](bounds/158/verification/YOUNG.md) and [the findings](bounds/158/verification/FINDINGS.md).
